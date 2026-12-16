@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đọc &amp; tra – học tiếng Anh qua hội thoại</title>
-<meta name="description" content="Dán hội thoại tiếng Anh, bôi đen để xem nghĩa tiếng Việt, phiên âm IPA và giải thích theo ngữ cảnh. Sổ từ lưu trên trình duyệt, sao chép và xóa được.">
+<meta name="description" content="Dán hội thoại tiếng Anh, bôi đen để xem nghĩa tiếng Việt, phiên âm IPA và giải thích theo ngữ cảnh. Hội thoại BA lồng ghép lý thuyết, lộ trình 18 tuần, sổ từ và ôn từ theo lịch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@ a{color:var(--acc)}
 <header class="top"><div class="in">
   <div>
     <h1>Đọc &amp; <span>tra</span></h1>
-    <p>Đọc hội thoại tiếng Anh, bôi đen chỗ chưa hiểu để xem nghĩa. Tạo hội thoại BA, ôn từ theo lịch và học theo lộ trình 8 tuần.</p>
+    <p>Đọc hội thoại tiếng Anh, bôi đen chỗ chưa hiểu để xem nghĩa. Tạo hội thoại BA, ôn từ theo lịch và học theo lộ trình 18 tuần khớp chương trình học BA với Claude.</p>
   </div>
   <div class="st"><span><b id="dot"></b><span id="eng">Dịch miễn phí</span></span><button id="bSet">Cài đặt</button></div>
 </div></header>
@@ -93,13 +93,14 @@ a{color:var(--acc)}
 
 <section id="gen" class="panel" aria-label="Tạo hội thoại" hidden>
   <h2>Tạo hội thoại BA</h2>
-  <p class="tag">Chọn tình huống, ngành và trình độ. Hội thoại tạo xong sẽ mở ở tab Đọc, kèm phần bài học: BA đã xử lý thế nào, giải pháp công nghệ trong đó và thuật ngữ.</p>
+  <p class="tag">Chọn tình huống, ngành và trình độ. Mở từ tab Lộ trình thì tình huống và phần lý thuyết của tuần được điền sẵn. Hội thoại tạo xong mở ở tab Đọc, kèm phần bài học: lý thuyết trong hội thoại, BA đã xử lý thế nào, giải pháp công nghệ, thuật ngữ và câu hỏi tự kiểm tra có đáp án.</p>
   <div class="form">
     <label>Tình huống<select id="gScen"></select></label>
     <label>Ngành<select id="gInd"></select></label>
     <label>Trình độ tiếng Anh<select id="gLvl"><option>B1</option><option>B2</option><option>C1</option></select></label>
     <label>Độ dài<select id="gLen"><option value="12">Ngắn, khoảng 12 lượt lời</option><option value="18" selected>Vừa, khoảng 18 lượt</option><option value="24">Dài, khoảng 24 lượt</option></select></label>
     <label class="wide">Công nghệ muốn đưa vào (không bắt buộc)<input id="gTech" type="text" maxlength="200" placeholder="Ví dụ: OCR, webhook, SSO, low-code"></label>
+    <label class="wide">Lý thuyết BA cần lồng ghép vào hội thoại (không bắt buộc, mỗi ý một dòng)<textarea id="gTheory" maxlength="1500" placeholder="Ví dụ: Daily Scrum dành cho Developers&#10;Việc chưa đạt DoD quay về Product Backlog"></textarea></label>
   </div>
   <div class="bar">
     <button id="gAI" class="pri">Tạo bằng Gemini</button>
@@ -117,12 +118,16 @@ a{color:var(--acc)}
 </section>
 
 <section id="plan" class="panel" aria-label="Lộ trình" hidden>
-  <h2>Lộ trình 8 tuần</h2>
-  <p class="tag">Học BA và tiếng Anh ngành song song, mỗi tuần một chủ đề. Tích vào việc đã làm để theo dõi tiến độ. Tiến độ lưu trên trình duyệt này.</p>
+  <h2>Lộ trình 18 tuần</h2>
+  <p class="tag">Khớp với chương trình học BA cùng Claude. Mỗi tuần: đọc hội thoại có lồng ghép lý thuyết trước, rồi học và trả lời câu hỏi hiểu bài với Claude, đạt mới làm bài thực hành. Tuần chỉ tính là đạt khi điểm thực hành từ 8/10. Tiến độ lưu trên trình duyệt này.</p>
   <div class="form"><label>Trình độ tiếng Anh hiện tại<select id="pLvl"><option>B1</option><option>B2</option><option>C1</option></select></label></div>
   <div id="prog" role="progressbar" aria-label="Tiến độ lộ trình" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progBar"></div></div>
   <p class="tag" id="progTxt"></p>
+  <div class="bar"><button id="bRep" class="pri" type="button">Sao chép báo cáo tuần cho Claude</button></div>
   <div id="weeks"></div>
+  <h3 class="exh">Chủ đề mở rộng</h3>
+  <p class="tag">Các chủ đề bạn đã vững theo bài đánh giá đầu vào. Đọc thêm khi rảnh để ôn và mở rộng vốn từ.</p>
+  <div id="extra"></div>
 </section>
 
 <section id="rev" class="panel" aria-label="Ôn từ" hidden>
@@ -241,6 +246,11 @@ dialog .chk input{width:20px;height:20px;accent-color:#cf310b}
   <select id="model"><option value="">Chưa có, bấm Kiểm tra và lưu</option></select>
   <label class="chk"><input type="checkbox" id="aiAll"> Dùng AI cho mọi lần tra (tắt thì chỉ dùng khi bấm "Giải thích bằng AI")</label>
   <p class="tag">Key chỉ lưu trên trình duyệt này và chỉ gửi tới Google. Không lưu key trên máy dùng chung. Gói miễn phí của Gemini giới hạn số lượt mỗi ngày, và Google có thể dùng dữ liệu gói miễn phí để cải thiện sản phẩm.</p>
+  <h3>Hồ sơ học viên</h3>
+  <p>Dán hồ sơ năng lực (điểm mạnh, lỗ hổng, lỗi hay lặp lại, mục tiêu). Gia sư và lời nhắc cho Claude sẽ dựa vào đây để kèm đúng chỗ. Chỉ lưu trên trình duyệt này, không nằm trong mã nguồn công khai.</p>
+  <label for="prof">Hồ sơ</label>
+  <textarea id="prof" spellcheck="false" placeholder="Ví dụ: Mục tiêu Senior BA rồi PO/PM. Vững: khảo sát, mô hình hóa, API (lý thuyết). Hổng: Scrum, viết AC, lập kế hoạch BA. Lỗi hay lặp: Given viết thành thao tác, thiếu điều kiện biên…"></textarea>
+  <p class="tag" id="profMsg" aria-live="polite"></p>
   <h3>Dữ liệu</h3>
   <div class="row"><button id="bExp">Xuất sổ từ (.json)</button><button id="bImp">Nhập sổ từ</button><input id="fImp" type="file" accept=".json,application/json" hidden></div>
   <div class="row" style="justify-content:flex-end;margin-top:22px"><button id="bClose">Đóng</button></div>
@@ -289,6 +299,15 @@ details.how li{margin:4px 0}
 .wb label.tk{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:6px 0;cursor:pointer}
 .wb label.tk input{width:22px;height:22px;flex:none;accent-color:#cf310b;margin-top:2px}
 .wb .acts{margin-top:12px}
+.wb .mod{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);background:var(--accbg);border-radius:99px;padding:1px 10px;margin-bottom:6px}
+.wb .pass{font-size:14px;color:var(--mute)}
+.wb .sc{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px}
+.wb .sc label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.wb .sc input{width:76px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.wk .gt{font-weight:600;font-size:12px;color:var(--mute);margin-left:6px}
+.exh{margin:28px 0 2px;font-size:18px}
+.form textarea{display:block;width:100%;min-height:88px;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:15px;font-weight:400;resize:vertical}
+dialog textarea{width:100%;min-height:160px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px;line-height:1.5;resize:vertical}
 .card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:28px 22px;text-align:center;max-width:560px;margin:18px 0}
 .cterm{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
 .cipa{color:var(--acc);margin-top:6px}
@@ -739,6 +758,11 @@ function go(t){
 }
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)go(b.dataset.t)});
 
+/* ===== hồ sơ học viên ===== */
+let PROF=get('dt_prof');
+$('#prof').value=PROF;
+$('#prof').addEventListener('input',e=>{PROF=e.target.value.trim();put('dt_prof',PROF);$('#profMsg').textContent=PROF?'Đã lưu hồ sơ trên trình duyệt này.':'Đã xóa hồ sơ.'});
+
 /* ===== level ===== */
 let LVL=get('dt_lvl')||'B2';
 function setLvl(v){LVL=v;put('dt_lvl',v);$('#gLvl').value=v;$('#pLvl').value=v}
@@ -766,12 +790,19 @@ function renderNotes(){
   el.innerHTML=notesTxt.trim()?`<details class="nt"><summary>Bài học BA, giải pháp và thuật ngữ (mở sau khi đọc xong)</summary><div class="ntb">${notesHtml(notesTxt)}</div></details>`:'';
 }
 function setConv(d,n){
+  try{const L=JSON.parse(get('dt_glog')||'[]');const m=String(d).match(/^\s*#\s*(.+)$/m);L.unshift({t:Date.now(),title:m?m[1].trim().slice(0,90):String(d).trim().slice(0,60)});put('dt_glog',JSON.stringify(L.slice(0,60)))}catch(e){}
   text=d;notesTxt=n||'';isSample=false;put('dt_text',text);put('dt_notes',notesTxt);
   renderDoc();renderNotes();
 }
 
 /* ===== tạo hội thoại ===== */
 const SCEN=[
+{id:'scrum',label:'Các sự kiện Scrum: daily, review, retro',hint:'Một team Scrum gồm Product Owner, Scrum Master, BA, developer và tester đi qua daily scrum, sprint review với bên liên quan và retrospective. BA gỡ vướng nghiệp vụ và ghi phản hồi thành mục backlog mới. Daily scrum chỉ dành cho Developers, việc chưa đạt Definition of Done không được demo như việc đã xong.'},
+{id:'amigos',label:'Three amigos: BA, dev và QA soát một story',hint:'BA, developer và tester cùng đọc một story trước khi vào sprint, chỉ ra chỗ mơ hồ, bổ sung trường hợp biên, yêu cầu phi chức năng và thống nhất tiêu chí chấp nhận.'},
+{id:'plan',label:'Khởi động dự án: bên liên quan và kế hoạch BA',hint:'BA họp với nhà tài trợ dự án để xác định vấn đề và thước đo thành công, ai bị ảnh hưởng, ai quyết định, RACI, kỹ thuật khơi gợi phù hợp và lịch làm việc.'},
+{id:'data',label:'Kiểm chứng số liệu báo cáo do AI viết truy vấn',hint:'BA và chuyên viên dữ liệu soát một báo cáo mà truy vấn SQL do AI viết, phát hiện lỗi lọc khoảng ngày, JOIN làm nhân dòng hoặc đếm trùng, rồi thống nhất định nghĩa chỉ số.'},
+{id:'prod',label:'Khám phá sản phẩm: kiểm chứng giả định',hint:'Product Owner và BA cùng nhà thiết kế và vài người dùng tìm giả định rủi ro nhất, chọn một thử nghiệm nhỏ và chỉ số để biết tính năng có tạo ra kết quả hay không.'},
+{id:'poroad',label:'PO bảo vệ roadmap trước yêu cầu chen ngang',hint:'Giám đốc muốn chen một tính năng vào quý này. Product Owner và BA dùng dữ liệu ưu tiên (RICE, chi phí của sự chậm trễ) để thương lượng, nói rõ đánh đổi và giữ quan hệ.'},
 {id:'disc',label:'Khảo sát yêu cầu với khách hàng',hint:'BA phỏng vấn người dùng nghiệp vụ để hiểu vấn đề, số liệu và mục tiêu.'},
 {id:'asis',label:'Workshop làm rõ quy trình hiện tại (as-is)',hint:'BA dẫn dắt workshop vẽ lại quy trình hiện tại, tìm điểm nghẽn và nguyên nhân gốc.'},
 {id:'story',label:'Làm rõ user story và tiêu chí chấp nhận',hint:'BA, product owner và developer thống nhất user story, acceptance criteria dạng Given/When/Then và các trường hợp biên.'},
@@ -795,17 +826,17 @@ function initGen(){
   }
   $('#gLvl').value=LVL;
 }
-function openGen(id,tech){go('gen');$('#gScen').value=id;$('#gTech').value=tech||''}
+function openGen(id,tech,theory,ind){go('gen');$('#gScen').value=id;$('#gTech').value=tech||'';$('#gTheory').value=theory||'';if(ind)$('#gInd').value=ind}
 function genPrompt(){
   const sc=SCEN.find(s=>s.id===$('#gScen').value)||SCEN[0];
-  const ind=$('#gInd').value,lvl=$('#gLvl').value,len=$('#gLen').value,tech=$('#gTech').value.trim();
+  const ind=$('#gInd').value,lvl=$('#gLvl').value,len=$('#gLen').value,tech=$('#gTech').value.trim(),theory=$('#gTheory').value.trim();
   return `Bạn là một business analyst (BA) giàu kinh nghiệm triển khai phần mềm thực tế, đồng thời là giáo viên tiếng Anh chuyên ngành.
 Hãy viết MỘT hội thoại tiếng Anh để người học Việt Nam luyện đọc và học cách làm việc của BA.
 
 Tình huống: ${sc.label}. ${sc.hint}
 Ngành: ${ind}
 Trình độ tiếng Anh của người học: ${lvl}. Dùng từ vựng và cấu trúc câu phù hợp trình độ này, giọng nói tự nhiên như đồng nghiệp đi làm.
-Độ dài: khoảng ${len} lượt lời.${tech?'\nCông nghệ cần đưa vào hội thoại: '+tech+'.':''}
+Độ dài: khoảng ${len} lượt lời.${tech?'\nCông nghệ cần đưa vào hội thoại: '+tech+'.':''}${theory?'\nKiến thức BA cần lồng ghép tự nhiên vào hội thoại (nhân vật áp dụng đúng hoặc giải thích ngắn khi tình huống cần, không giảng bài khô):\n'+theory:''}${PROF?'\nHồ sơ người học (để chọn chi tiết sát với lỗ hổng của họ, không nhắc tới hồ sơ trong hội thoại):\n'+PROF:''}
 
 Yêu cầu nội dung:
 - Có 2 đến 4 người nói, mỗi người có tên và vai trò rõ ràng. Nhân vật BA thể hiện kỹ năng nghề thật: câu hỏi mở, hỏi số liệu, tóm tắt để xác nhận, tách vấn đề khỏi giải pháp, chốt phạm vi, ghi nhận quy tắc nghiệp vụ, hẹn bước tiếp theo.
@@ -818,14 +849,16 @@ Tên (Vai trò): lời thoại
 Tên (Vai trò): lời thoại
 (mỗi lượt lời một dòng, tiếp tục cho đủ độ dài)
 === GHI CHÚ ===
-BA ĐÃ XỬ LÝ THẾ NÀO:
+${theory?`LÝ THUYẾT TRONG HỘI THOẠI:
+- Mỗi kiến thức được yêu cầu lồng ghép một gạch: trích câu thoại thể hiện nó, giải thích bằng tiếng Việt và nói nhân vật đã làm đúng chuẩn ở điểm nào.
+`:''}BA ĐÃ XỬ LÝ THẾ NÀO:
 - 4 đến 6 gạch đầu dòng bằng tiếng Việt. Mỗi gạch trích một cụm tiếng Anh ngắn trong hội thoại rồi giải thích kỹ thuật BA đằng sau.
 GIẢI PHÁP CÔNG NGHỆ TRONG HỘI THOẠI:
-- Tên giải pháp: dùng khi nào, hạn chế hoặc rủi ro thực tế (tiếng Việt).
+- Tên giải pháp: khi nào nên dùng; khi nào không nên; rủi ro thực tế; một câu nên hỏi nhà cung cấp (tiếng Việt).
 THUẬT NGỮ:
 - thuật ngữ tiếng Anh: nghĩa tiếng Việt (8 đến 12 mục)
 CÂU HỎI TỰ KIỂM TRA:
-- 4 câu hỏi tiếng Việt về nội dung hội thoại`;
+- 4 câu hỏi tiếng Việt về nội dung và lý thuyết trong hội thoại, ưu tiên câu tình huống. Mỗi câu kèm đáp án ngắn sau dấu →`;
 }
 $('#gCopy').onclick=()=>copy(genPrompt(),'Đã sao chép lời nhắc. Dán vào một cuộc trò chuyện mới của Claude.');
 $('#gAI').onclick=async()=>{
@@ -843,97 +876,250 @@ $('#gAI').onclick=async()=>{
 
 /* ===== lộ trình ===== */
 let PLAN={};try{PLAN=JSON.parse(get('dt_plan')||'{}')||{}}catch(e){PLAN={}}
+let SCORE={};try{SCORE=JSON.parse(get('dt_score')||'{}')||{}}catch(e){SCORE={}}
 const TK=(spec)=>["Tạo 2 hội thoại theo tình huống của tuần này (nút bên dưới), đọc và bôi đen tra các từ chưa biết.","Lưu các cụm tiếng Anh của tuần vào sổ từ và ôn từ ít nhất 3 buổi.",spec,"Hỏi gia sư ít nhất 3 câu về nội dung tuần này."];
+const T4=(prac)=>["Trước buổi học: tạo và đọc 2 hội thoại của tuần (đã lồng ghép lý thuyết), bôi đen tra từ, đọc phần ghi chú và tự trả lời câu hỏi tự kiểm tra.","Lưu cụm tiếng Anh của tuần vào sổ từ và ôn ít nhất 3 buổi.","Học lý thuyết tuần với Claude và trả lời câu hỏi hiểu bài (đạt từ 7/8 mới sang thực hành).",prac];
+const HR='Nhân sự và tuyển dụng';
 const WEEKS=[
-{t:"Tuần 1: Khảo sát yêu cầu",scen:"disc",tech:"",goal:"Biết chuẩn bị và dẫn dắt một buổi phỏng vấn khảo sát, nghe ra vấn đề thật thay vì giải pháp khách tự nghĩ sẵn.",
+{t:"Tuần 1: Agile và Scrum căn bản",mod:"M1 · M5",scen:"scrum",tech:"",goal:"Hiểu Scrum đúng bản chất: ai chịu trách nhiệm gì, mỗi sự kiện để làm gì, và BA đóng góp ở đâu trong một sprint.",
+ ba:["Tuyên ngôn Agile: 4 giá trị, coi trọng vế trái hơn chứ không bỏ vế phải","Scrum 3–3–5–3: 3 trụ cột, 3 trách nhiệm, 5 sự kiện, 3 artifact kèm cam kết","Product Owner sắp xếp backlog; Daily Scrum dành cho Developers; refinement là hoạt động, không phải sự kiện","Việc chưa đạt Definition of Done quay về Product Backlog, không demo như việc đã xong","Story theo 3C: Card, Conversation, Confirmation; viết chi tiết đúng lúc, trước khi vào sprint","Công cụ quản lý việc (Jira, Linear, ClickUp…): epic, story, sub-task, board, trạng thái"],
+ ph:[["Sprint Goal","mục tiêu duy nhất của sprint"],["Definition of Done","định nghĩa hoàn thành"],["Let's take this offline.","Mình bàn riêng việc này sau buổi họp."],["Is anything blocking you?","Có việc gì đang chặn bạn không?"],["It's not done until it meets the DoD.","Chưa đạt DoD thì chưa tính là xong."],["Let's put it back in the backlog.","Đưa nó về lại backlog."]],
+ tasks:T4("Bài thực hành với Claude: dựng board cho app đặt lịch spa và phân loại đúng epic, story, sub-task (đạt từ 8/10)."),
+ pass:"Câu hỏi hiểu bài từ 7/8 và bài thực hành từ 8/10.",
+ q:"Giải thích bằng ví dụ: điều gì xảy ra với một story chưa test xong khi sprint kết thúc, và ai quyết định khi nào làm tiếp?"},
+{t:"Tuần 2: Backlog, story map và ước lượng",mod:"M1",scen:"sprint",tech:"",goal:"Biến ý tưởng thành backlog có thứ tự, tách story theo lát cắt giá trị và dự báo phát hành bằng velocity.",
+ ba:["Story mapping: hoạt động, bước, lát cắt phát hành","INVEST và tách story theo lát cắt dọc: luồng chính trước, biến thể sau","Story point, velocity, dự báo bằng một khoảng thấp – cao","Definition of Ready và Definition of Done","BA giúp PO ưu tiên bằng dữ kiện: giá trị, rủi ro, phụ thuộc"],
+ ph:[["walking skeleton","bộ khung tối thiểu chạy được"],["Can we slice this thinner?","Mình cắt nhỏ hơn được không?"],["happy path","luồng chính thuận lợi"],["What's the dependency here?","Ở đây phụ thuộc vào việc gì?"],["Based on our velocity, …","Dựa trên velocity của team, …"],["ready for development","sẵn sàng để phát triển"]],
+ tasks:T4("Bài thực hành với Claude: story map app spa (3 hoạt động, 12 story, cắt bản phát hành đầu) và dự báo số sprint từ velocity."),
+ pass:"Mọi story qua INVEST; dự báo đưa ra một khoảng.",
+ q:"Cho ví dụ tách story 'Thanh toán đơn hàng' theo 3 cách khác nhau. Cách nào tốt nhất, vì sao?"},
+{t:"Tuần 3: Tiêu chí chấp nhận kiểm thử được",mod:"M2",scen:"story",tech:"",goal:"Viết tiêu chí chấp nhận mà tester đọc là kiểm được, đủ luồng chính, thay thế, ngoại lệ và biên.",
+ ba:["Given là trạng thái, When là một hành động, Then là kết quả quan sát được","Mỗi kịch bản một hành vi; không viết 'nếu có', 'phù hợp', 'nhanh'","Phân tích giá trị biên và phân vùng tương đương","Bảng quyết định cho quy tắc nhiều điều kiện","Tách quy tắc nghiệp vụ khỏi AC và đánh mã BR"],
+ ph:[["boundary value","giá trị biên"],["What happens at exactly 24 hours?","Đúng mốc 24 giờ thì sao?"],["observable outcome","kết quả quan sát được"],["business rule","quy tắc nghiệp vụ"],["precondition","điều kiện tiên quyết"],["Can QA test this as written?","QA có kiểm được với cách viết này không?"]],
+ tasks:T4("Bài thực hành với Claude: viết lại T1 (hủy lịch spa) và lập bảng quyết định hoàn cọc khi có hạng khách VIP."),
+ pass:"Mỗi AC có trạng thái, hành động, kết quả đo được; mỗi ngưỡng có kịch bản biên.",
+ q:"Sửa giúp mình AC này cho đúng chuẩn và giải thích từng lỗi: Given tôi mở lịch hẹn, When bấm hủy, Then hoàn tiền nếu có."},
+{t:"Tuần 4: Yêu cầu phi chức năng và chất lượng yêu cầu",mod:"M2",scen:"amigos",tech:"",goal:"Viết yêu cầu phi chức năng đo được và tự soát chất lượng yêu cầu trước khi giao cho dev.",
+ ba:["Mô hình chất lượng ISO/IEC 25010: hiệu năng, bảo mật, khả dụng, độ tin cậy…","Mẫu viết NFR: đo gì, trong điều kiện nào, ngưỡng bao nhiêu","9 tiêu chí chất lượng yêu cầu của BABOK","Bảng thuật ngữ để mọi người hiểu chung một nghĩa","Buổi three amigos: BA, dev và QA cùng soát story"],
+ ph:[["non-functional requirement","yêu cầu phi chức năng"],["under peak load","khi tải cao điểm"],["95th percentile","phân vị 95"],["ambiguous","mơ hồ, hiểu được nhiều nghĩa"],["Let's define that term.","Mình định nghĩa rõ thuật ngữ đó."],["testable","kiểm thử được"]],
+ tasks:T4("Bài thực hành với Claude: 10 NFR có số đo cho app spa và soát 15 yêu cầu lỗi do Claude đưa."),
+ pass:"Không còn yêu cầu nào thiếu số đo hoặc điều kiện đo.",
+ q:"Viết lại câu 'hệ thống phải nhanh và bảo mật' thành 3 yêu cầu phi chức năng đo được."},
+{t:"Tuần 5: Dữ liệu cho BA thời AI",mod:"M3",gate:"Kiểm tra 1",scen:"data",tech:"",goal:"Đặt đúng câu hỏi dữ liệu, nhờ AI viết SQL, rồi tự phát hiện khi kết quả sai.",
+ ba:["Biến câu hỏi kinh doanh thành yêu cầu dữ liệu: chỉ số, công thức, bộ lọc, nguồn","Đọc SELECT, JOIN, GROUP BY, HAVING đủ để soát","Lỗi AI hay mắc: lọc khoảng ngày thiếu, JOIN làm nhân dòng, bỏ quên NULL, đếm trùng","Kiểm chéo bằng một con số tổng","Đặc tả báo cáo"],
+ ph:[["source of truth","nguồn dữ liệu chuẩn"],["Does this number reconcile?","Con số này có khớp khi đối chiếu không?"],["double counting","đếm trùng"],["filter criteria","điều kiện lọc"],["sanity check","kiểm tra nhanh xem có hợp lý không"],["data definition","định nghĩa dữ liệu"]],
+ tasks:T4("Bài thực hành với Claude: bắt lỗi 3 câu SQL do AI viết, rồi làm Kiểm tra 1 (Scrum, viết yêu cầu)."),
+ pass:"Tìm đúng lỗi trong 3 câu SQL; Kiểm tra 1 mỗi bài từ 8/10.",
+ q:"Vì sao JOIN hai bảng có thể làm tổng doanh thu bị nhân đôi? Giải thích bằng ví dụ, không cần code."},
+{t:"Tuần 6: Tích hợp API và webhook",mod:"M4",scen:"integ",tech:"REST API, webhook",goal:"Biến kiến thức API thành đặc tả tích hợp ở mức nghiệp vụ mà dev làm được.",
+ ba:["API, REST và JSON ở mức BA cần hiểu","Mã trạng thái, xác thực, giới hạn số lần gọi","Webhook và xử lý bất đồng bộ","Idempotency: gọi lặp không gây trùng","Xác thực chữ ký và khớp số tiền"],
+ ph:[["endpoint","điểm cuối của API, địa chỉ để gọi"],["payload","dữ liệu gửi kèm trong một yêu cầu"],["webhook","cơ chế hệ thống gọi ngược để báo sự kiện"],["authentication","xác thực"],["idempotent","gọi lặp nhiều lần vẫn cho cùng kết quả"],["signature verification","kiểm tra chữ ký"]],
+ tasks:T4("Bài thực hành với Claude: làm lại T6 (webhook thanh toán), rồi đọc một tài liệu webhook mẫu và tóm thành bảng trường kèm 10 câu hỏi cho đối tác."),
+ pass:"Đủ xác thực, khớp tiền, xử lý trùng, trạng thái lạ, đơn không tồn tại.",
+ q:"Giải thích API, webhook và idempotency cho người không biết lập trình bằng ví dụ thanh toán online."},
+{t:"Tuần 7: Đặc tả tích hợp: lỗi và đối soát",mod:"M4",scen:"integ",tech:"cổng thanh toán, đối soát cuối ngày",goal:"Đặc tả trọn một luồng tích hợp, gồm cả lúc mọi thứ trục trặc.",
+ ba:["Sơ đồ tuần tự cho luồng gọi API và webhook","Bảng ánh xạ trường và ánh xạ trạng thái","Xử lý lỗi: timeout, gửi lại, trạng thái lạ, dữ liệu không khớp","Đối soát cuối ngày và xử lý chênh lệch","Thông báo lỗi cho người dùng cuối"],
+ ph:[["sequence diagram","sơ đồ tuần tự"],["timeout","hết thời gian chờ"],["mismatch","sai lệch"],["field mapping","ánh xạ trường"],["What's your retry policy?","Chính sách gửi lại của bên anh thế nào?"],["end-of-day reconciliation","đối soát cuối ngày"]],
+ tasks:T4("Bài thực hành với Claude: đặc tả tích hợp cổng thanh toán cho app spa (luồng, trường, trạng thái, lỗi, đối soát)."),
+ pass:"Dev đọc đặc tả không phải hỏi lại.",
+ q:"Khi số tiền trong webhook lệch với đơn hàng, hệ thống nên xử lý thế nào và ai được báo?"},
+{t:"Tuần 8: Bên liên quan và kế hoạch khơi gợi",mod:"M6",scen:"plan",tech:"",goal:"Lập kế hoạch khơi gợi không bỏ sót nhóm chịu tác động, mỗi kỹ thuật có lý do.",
+ ba:["Danh sách bên liên quan, sơ đồ củ hành, lưới quyền lực – quan tâm","RACI: mỗi việc chỉ một người A","Chọn kỹ thuật khơi gợi theo số người và bối cảnh","Câu hỏi đầu tiên luôn hỏi vấn đề và thước đo thành công","Kế hoạch khơi gợi và lịch xác nhận kết quả"],
+ ph:[["Who signs off on this?","Ai là người phê duyệt việc này?"],["power-interest grid","lưới quyền lực – quan tâm"],["keep informed","giữ thông tin cho"],["What does success look like?","Thành công trông như thế nào?"],["Who's impacted by this change?","Ai chịu ảnh hưởng bởi thay đổi này?"],["kick-off meeting","buổi họp khởi động"]],
+ tasks:T4("Bài thực hành với Claude: làm lại T3 đầy đủ (bản đồ bên liên quan, RACI, kế hoạch khơi gợi 3 tuần, bộ câu hỏi theo từng nhóm)."),
+ pass:"Đủ người xin, người duyệt, người xử lý lương, quản trị hệ thống.",
+ q:"Với dự án số hóa đơn nghỉ phép, nhóm nào hay bị bỏ sót và vì sao bỏ sót họ là rủi ro?"},
+{t:"Tuần 9: Quản trị BA và kiểm soát thay đổi",mod:"M6",gate:"Kiểm tra 2",scen:"cr",tech:"",goal:"Phân biệt quản trị BA với quản lý thông tin BA và xử lý thay đổi đúng quy trình ở cả Waterfall lẫn Scrum.",
+ ba:["Quản trị BA: ai quyết định, ai duyệt, xử lý thay đổi, ưu tiên","Quản lý thông tin BA: lưu ở đâu, truy vết tới mức nào, ai được xem","Change request trong Waterfall và thay đổi backlog trong Scrum","Phân tích ảnh hưởng nhờ truy vết","Baseline và phiên bản tài liệu"],
+ ph:[["out of scope","ngoài phạm vi"],["scope creep","phạm vi phình dần"],["change request","yêu cầu thay đổi"],["impact analysis","phân tích ảnh hưởng"],["baseline","bản chốt làm mốc"],["Let's park that for phase two.","Hãy để việc đó sang giai đoạn hai."]],
+ tasks:T4("Bài thực hành với Claude: kế hoạch BA 2 trang cho dự án số hóa nghỉ phép, rồi làm Kiểm tra 2."),
+ pass:"Kế hoạch BA và Kiểm tra 2 mỗi bài từ 8/10.",
+ q:"Cho 2 ví dụ để phân biệt quản trị BA và quản lý thông tin BA."},
+{t:"Tuần 10: Phân tích vấn đề bằng số liệu",mod:"M7",scen:"asis",tech:"",goal:"Mọi kết luận về nguyên nhân đều có số liệu đi kèm, tách được thời gian chờ và thời gian làm.",
+ ba:["Định nghĩa thước đo trước khi đo: điểm đầu, điểm cuối, trung vị","Thời gian chu trình = thời gian làm + thời gian chờ","Pareto, 5 Why, xương cá","BPMN hiện trạng có đủ các bộ phận phối hợp","Khoảng cách hiện trạng – mục tiêu tính bằng số"],
+ ph:[["bottleneck","nút thắt cổ chai"],["wait time","thời gian chờ"],["median","trung vị"],["root cause","nguyên nhân gốc"],["hand off to…","chuyển giao cho …"],["end to end","từ đầu đến cuối"]],
+ tasks:T4("Bài thực hành với Claude: phân tích tệp 1.000 khiếu nại giả lập, chỉ ra thời gian nằm ở đâu và vẽ Pareto."),
+ pass:"Mọi kết luận có số liệu; tách được thời gian chờ.",
+ q:"Vì sao nên dùng trung vị thay cho trung bình khi phân tích thời gian xử lý khiếu nại?"},
+{t:"Tuần 11: Business case và chọn phương án",mod:"M7",scen:"buy",tech:"OCR, RPA, low-code",goal:"Đề xuất phương án có căn cứ, luôn so với phương án giữ nguyên, nói rõ đánh đổi.",
+ ba:["Luôn so với phương án giữ nguyên","Chi phí, lợi ích, thời gian hoàn vốn, NPV","Chấm điểm nhà cung cấp có trọng số","Rủi ro và phương án dự phòng","Trình bày để xin quyết định"],
+ ph:[["build versus buy","tự xây hay mua"],["vendor lock-in","bị phụ thuộc nhà cung cấp"],["total cost of ownership","tổng chi phí sở hữu"],["payback period","thời gian hoàn vốn"],["proof of concept","bản chứng minh tính khả thi"],["the ask","điều cần lãnh đạo quyết định"]],
+ tasks:T4("Bài thực hành với Claude: business case một trang cho phương án giảm thời gian xử lý khiếu nại."),
+ pass:"Có phương án giữ nguyên, có số hoàn vốn, có đánh đổi.",
+ q:"So sánh OCR, RPA và low-code: mỗi loại giải quyết vấn đề gì, khi nào không nên dùng."},
+{t:"Tuần 12: Tư duy sản phẩm: kết quả và khám phá",mod:"M10",scen:"prod",tech:"",goal:"Chuyển từ viết đúng yêu cầu sang chọn đúng việc để làm và đo được kết quả.",
+ ba:["Đầu ra (output) khác kết quả (outcome)","Kiểm chứng giả định rủi ro nhất trước khi làm","Chỉ số sản phẩm: North Star, kích hoạt, giữ chân","OKR: mục tiêu và kết quả then chốt","Product brief một trang"],
+ ph:[["outcome over output","coi trọng kết quả hơn đầu ra"],["riskiest assumption","giả định rủi ro nhất"],["North Star metric","chỉ số định hướng chính"],["retention","tỷ lệ giữ chân"],["How will we know it worked?","Làm sao biết nó hiệu quả?"],["experiment","thử nghiệm"]],
+ tasks:T4("Bài thực hành với Claude: product brief một trang cho app spa (vấn đề, người dùng, mục tiêu đo được, giả định rủi ro nhất, cách kiểm chứng)."),
+ pass:"Mục tiêu đo được; có cách kiểm chứng giả định.",
+ q:"Cho ví dụ một tính năng làm xong đúng hạn (output) nhưng không tạo ra kết quả (outcome)."},
+{t:"Tuần 13: Ưu tiên, roadmap và vai PO",mod:"M10 · M8",scen:"poroad",tech:"",goal:"Ưu tiên backlog bằng số liệu, lập roadmap theo kết quả và giữ được roadmap trước yêu cầu chen ngang.",
+ ba:["RICE, WSJF, Kano, chi phí của sự chậm trễ","Roadmap theo kết quả, mỗi mục một chỉ số","Nói 'không' kèm số liệu mà vẫn giữ quan hệ","Product Goal và quản lý kỳ vọng lãnh đạo","Bắt đầu ôn chứng chỉ IIBA"],
+ ph:[["cost of delay","chi phí của sự chậm trễ"],["Not now doesn't mean never.","Chưa làm bây giờ không có nghĩa là không bao giờ."],["What would we drop to fit this in?","Mình sẽ bỏ việc gì để chen việc này vào?"],["stakeholder buy-in","sự đồng thuận của các bên"],["trade-off","sự đánh đổi"],["roadmap","lộ trình sản phẩm"]],
+ tasks:T4("Bài thực hành với Claude: ưu tiên 12 story bằng RICE, roadmap 3 quý, đóng vai PO bảo vệ roadmap trước 'giám đốc'."),
+ pass:"Thứ tự ưu tiên giải thích được bằng số; mỗi mục roadmap có chỉ số.",
+ q:"Hãy đóng vai giám đốc muốn chen một tính năng vào quý này để mình luyện thương lượng."},
+{t:"Tuần 14: Ôn và thi chứng chỉ IIBA",mod:"M8",gate:"Thi IIBA",scen:"disc",tech:"",goal:"Đạt từ 80% ở hai đề thử liên tiếp rồi mới đăng ký thi.",
+ ba:["BACCM: thay đổi, nhu cầu, giải pháp, bên liên quan, giá trị, bối cảnh","6 vùng kiến thức và 30 nhiệm vụ của BABOK","20 kỹ thuật trong ECBA Exam Blueprint","Nhiệm vụ dễ nhầm: quản trị BA và quản lý thông tin BA","Cách đọc câu tình huống và loại đáp án nhiễu"],
+ ph:[["need versus solution","nhu cầu và giải pháp"],["elicitation","khơi gợi yêu cầu"],["traceability","truy vết"],["governance","quản trị"],["value","giá trị"],["context","bối cảnh"]],
+ tasks:T4("Bài thực hành với Claude: 2 đề thử bấm giờ, phân tích từng câu sai."),
+ pass:"Từ 80% ở hai đề thử liên tiếp.",
+ q:"Cho mình 5 câu tình huống kiểu đề ECBA về BACCM, chấm và giải thích từng câu."},
+{t:"Tuần 15: Capstone 1: khảo sát và kế hoạch",mod:"M9",scen:"disc",ind:HR,tech:"",goal:"Mở đầu dự án capstone số hóa duyệt nghỉ phép đúng chuẩn: vấn đề, mục tiêu, bên liên quan, hiện trạng.",
+ ba:["Product brief và mục tiêu đo được","Kế hoạch BA và bản đồ bên liên quan","Phỏng vấn người xin nghỉ, người duyệt, kế toán lương","BPMN hiện trạng"],
+ ph:[["Could you walk me through…?","Anh/chị có thể dẫn tôi đi qua … được không?"],["What's the biggest pain point?","Điểm vướng lớn nhất là gì?"],["Just to confirm, …","Để xác nhận lại, …"],["Let me summarize what I heard.","Để tôi tóm tắt lại những gì tôi nghe được."],["Who else should we involve?","Còn ai nữa nên được mời tham gia?"],["leave balance","số ngày phép còn lại"]],
+ tasks:T4("Bài thực hành với Claude: sản phẩm 1–3 của capstone (product brief, kế hoạch BA, BPMN hiện trạng)."),
+ pass:"Mỗi sản phẩm từ 8/10.",
+ q:"Mình nên hỏi người duyệt phép những gì khác với hỏi người xin nghỉ?"},
+{t:"Tuần 16: Capstone 2: luồng duyệt, story map, backlog",mod:"M9",scen:"perm",ind:HR,tech:"",goal:"Thiết kế quy trình tương lai, phân quyền và backlog đủ để team bắt đầu sprint.",
+ ba:["BPMN tương lai","Ma trận quyền, ngưỡng duyệt, ủy quyền khi vắng","Bảng trạng thái đơn nghỉ phép","Story map và backlog 15–25 story có AC"],
+ ph:[["approval threshold","ngưỡng phê duyệt"],["delegate","ủy quyền"],["audit trail","nhật ký kiểm toán"],["escalate","chuyển lên cấp trên"],["on behalf of","thay mặt cho"],["state transition","chuyển trạng thái"]],
+ tasks:T4("Bài thực hành với Claude: sản phẩm 4–5 của capstone (story map, backlog có AC, bảng trạng thái, ma trận quyền)."),
+ pass:"Mỗi sản phẩm từ 8/10.",
+ q:"Khi người duyệt nghỉ phép đột xuất, đơn đang chờ duyệt nên xử lý thế nào? Liệt kê các lựa chọn."},
+{t:"Tuần 17: Capstone 3: dữ liệu, tích hợp, NFR, UAT",mod:"M9",scen:"uat",ind:HR,tech:"tích hợp hệ thống chấm công",goal:"Hoàn thiện phần kỹ thuật ở mức nghiệp vụ và kế hoạch nghiệm thu.",
+ ba:["ERD","Đặc tả tích hợp với hệ thống chấm công","Yêu cầu phi chức năng","Ma trận truy vết yêu cầu","Kế hoạch UAT 10 kịch bản"],
+ ph:[["user acceptance testing","kiểm thử chấp nhận của người dùng"],["severity and priority","mức độ nghiêm trọng và mức ưu tiên"],["data migration","chuyển đổi dữ liệu"],["cutover","chuyển sang hệ thống mới"],["rollback","quay lui về bản cũ"],["sign-off","ký duyệt chính thức"]],
+ tasks:T4("Bài thực hành với Claude: sản phẩm 6–10 của capstone."),
+ pass:"Mỗi sản phẩm từ 8/10.",
+ q:"Phân biệt severity và priority của lỗi, cho 4 ví dụ trong hệ thống nghỉ phép."},
+{t:"Tuần 18: Capstone 4: bảo vệ và tổng kết",mod:"M9",gate:"Tổng kết",scen:"exec",tech:"",goal:"Trình bày dự án như buổi demo với khách và làm bài đánh giá tổng kết.",
+ ba:["Kể câu chuyện dự án: vấn đề, giải pháp, lợi ích, rủi ro, điều cần quyết định","Roadmap phát hành và kế hoạch đo KPI sau go-live","Trả lời câu hỏi khó của lãnh đạo","Họp rút kinh nghiệm"],
+ ph:[["key takeaway","ý chính cần nhớ"],["the ask","điều cần lãnh đạo quyết định"],["mitigate a risk","giảm thiểu rủi ro"],["lessons learned","bài học kinh nghiệm"],["next steps","các bước tiếp theo"],["I'd recommend…","Tôi đề xuất …"]],
+ tasks:T4("Bài thực hành với Claude: trình bày 15 phút và làm bài đánh giá tổng kết (39 câu và 6 bài thực hành khác đề)."),
+ pass:"Mọi vùng từ 5/6; thực hành trung bình từ 8/10.",
+ q:"Hãy đóng vai CEO và hỏi mình 5 câu khó về dự án số hóa nghỉ phép."}
+];
+const EXTRA=[
+{t:"Khảo sát yêu cầu",scen:"disc",tech:"",goal:"Biết chuẩn bị và dẫn dắt một buổi phỏng vấn khảo sát, nghe ra vấn đề thật thay vì giải pháp khách tự nghĩ sẵn.",
  ba:["Bên liên quan (stakeholder) và ai cần được hỏi","Phỏng vấn, workshop, quan sát: khi nào dùng cái nào","Câu hỏi mở và câu hỏi đào sâu (5 Why)","Biên bản họp và bảng xác nhận yêu cầu gửi lại khách"],
  ph:[["Could you walk me through…?","Anh/chị có thể dẫn tôi đi qua … được không?"],["What's the biggest pain point?","Điểm vướng lớn nhất là gì?"],["Just to confirm, …","Để xác nhận lại, …"],["Let me summarize what I heard.","Để tôi tóm tắt lại những gì tôi nghe được."],["Who else should we involve?","Còn ai nữa nên được mời tham gia?"],["What happens if that fails?","Chuyện gì xảy ra nếu bước đó thất bại?"]],
  tasks:TK("Viết 6 câu hỏi khảo sát bằng tiếng Anh cho một quy trình bạn biết rõ (ví dụ duyệt chi phí), rồi gửi cho gia sư ở chế độ Chấm bài viết."),
  q:"Giải thích cách chuẩn bị một buổi phỏng vấn khảo sát yêu cầu: mục tiêu, danh sách câu hỏi, cách ghi chép và gửi xác nhận sau họp."},
-{t:"Tuần 2: Quy trình hiện tại và nguyên nhân gốc",scen:"asis",tech:"",goal:"Mô tả được quy trình hiện tại theo vai trò, chỉ ra điểm nghẽn bằng số liệu và tìm nguyên nhân gốc.",
+{t:"Quy trình hiện tại và nguyên nhân gốc",scen:"asis",tech:"",goal:"Mô tả được quy trình hiện tại theo vai trò, chỉ ra điểm nghẽn bằng số liệu và tìm nguyên nhân gốc.",
  ba:["Vẽ quy trình theo vai trò (swimlane, BPMN cơ bản)","Điểm nghẽn, việc thủ công, việc lặp lại","Nguyên nhân gốc: 5 Why, xương cá","Đo bằng số liệu: khối lượng, thời gian xử lý, tỷ lệ lỗi"],
  ph:[["bottleneck","nút thắt cổ chai"],["manual workaround","cách xoay xở thủ công"],["hand off to…","chuyển giao cho …"],["turnaround time","thời gian xử lý trọn một vòng"],["root cause","nguyên nhân gốc"],["end to end","từ đầu đến cuối"]],
  tasks:TK("Mô tả bằng tiếng Anh (8 đến 10 câu) một quy trình thủ công bạn từng gặp, nêu điểm nghẽn và nguyên nhân gốc."),
  q:"Phân biệt triệu chứng và nguyên nhân gốc trong phân tích quy trình. Cho ví dụ dùng 5 Why với quy trình duyệt hóa đơn."},
-{t:"Tuần 3: User story và tiêu chí chấp nhận",scen:"story",tech:"",goal:"Viết được user story rõ ràng, đủ nhỏ, kèm tiêu chí chấp nhận mà developer và tester đọc là hiểu.",
+{t:"User story và tiêu chí chấp nhận",scen:"story",tech:"",goal:"Viết được user story rõ ràng, đủ nhỏ, kèm tiêu chí chấp nhận mà developer và tester đọc là hiểu.",
  ba:["Cấu trúc user story: As a / I want / so that","INVEST: tiêu chí của một story tốt","Acceptance criteria dạng Given/When/Then","Chia nhỏ story, ranh giới giữa epic và story","Backlog refinement"],
  ph:[["As a …, I want …, so that …","Với vai trò …, tôi muốn …, để …"],["acceptance criteria","tiêu chí chấp nhận"],["Given … when … then …","Cho trước …, khi …, thì …"],["edge case","trường hợp biên"],["Is this story small enough?","Story này đã đủ nhỏ chưa?"],["definition of done","định nghĩa hoàn thành"]],
  tasks:TK("Viết 3 user story bằng tiếng Anh cho chức năng đặt lại mật khẩu, mỗi story có 3 tiêu chí Given/When/Then, rồi nhờ gia sư chấm."),
  q:"Cho tôi ví dụ user story tốt và xấu, giải thích từng chữ trong INVEST."},
-{t:"Tuần 4: Phạm vi và yêu cầu thay đổi",scen:"cr",tech:"",goal:"Giữ được phạm vi dự án: biết nói không lịch sự, phân tích ảnh hưởng của thay đổi và ghi nhận quyết định.",
+{t:"Phạm vi và yêu cầu thay đổi",scen:"cr",tech:"",goal:"Giữ được phạm vi dự án: biết nói không lịch sự, phân tích ảnh hưởng của thay đổi và ghi nhận quyết định.",
  ba:["Phạm vi, ngoài phạm vi, giả định, ràng buộc","Scope creep và cách xử lý","Quy trình change request: ghi nhận, đánh giá ảnh hưởng, duyệt","Ưu tiên theo MoSCoW","Đánh đổi giữa phạm vi, thời gian và chi phí"],
  ph:[["out of scope","ngoài phạm vi"],["scope creep","phạm vi phình dần"],["change request","yêu cầu thay đổi"],["impact analysis","phân tích ảnh hưởng"],["trade-off","sự đánh đổi"],["nice to have","có thì tốt"],["Let's park that for phase two.","Hãy để việc đó sang giai đoạn hai."]],
  tasks:TK("Viết email tiếng Anh (khoảng 120 từ) từ chối lịch sự một yêu cầu ngoài phạm vi và đề xuất đưa vào giai đoạn sau."),
  q:"Hướng dẫn phân tích ảnh hưởng của một change request: cần xem xét những gì (phạm vi, lịch, chi phí, kiểm thử, dữ liệu)."},
-{t:"Tuần 5: Tích hợp hệ thống và API",scen:"integ",tech:"REST API, webhook",goal:"Hiểu đủ về API và webhook để làm việc với đội kỹ thuật và đối tác, đặc tả được luồng tích hợp ở mức nghiệp vụ.",
+{t:"Tích hợp hệ thống và API",scen:"integ",tech:"REST API, webhook",goal:"Hiểu đủ về API và webhook để làm việc với đội kỹ thuật và đối tác, đặc tả được luồng tích hợp ở mức nghiệp vụ.",
  ba:["API là gì, REST và JSON ở mức BA cần hiểu","Mã trạng thái, xác thực, giới hạn số lần gọi","Webhook và xử lý bất đồng bộ","Idempotency (gọi lặp không gây trùng) và đối soát","Đặc tả tích hợp mức nghiệp vụ: dữ liệu, sự kiện, lỗi"],
  ph:[["endpoint","điểm cuối của API, địa chỉ để gọi"],["payload","dữ liệu gửi kèm trong một yêu cầu"],["webhook","cơ chế hệ thống gọi ngược để báo sự kiện"],["authentication","xác thực"],["rate limit","giới hạn số lần gọi"],["reconcile","đối soát"],["retry","gọi lại khi lỗi"]],
  tasks:TK("Mô tả bằng tiếng Anh luồng: khách thanh toán, cổng thanh toán báo về hệ thống bằng webhook, hệ thống cập nhật đơn hàng. Nêu 3 tình huống lỗi."),
  q:"Giải thích API, webhook và idempotency cho người không biết lập trình bằng ví dụ thanh toán online."},
-{t:"Tuần 6: Chọn giải pháp công nghệ",scen:"buy",tech:"OCR, RPA, low-code",goal:"So sánh được các phương án công nghệ một cách có căn cứ và trình bày đề xuất kèm chi phí, lợi ích, rủi ro.",
+{t:"Chọn giải pháp công nghệ",scen:"buy",tech:"OCR, RPA, low-code",goal:"So sánh được các phương án công nghệ một cách có căn cứ và trình bày đề xuất kèm chi phí, lợi ích, rủi ro.",
  ba:["Mua, thuê (SaaS) hay tự làm","Tiêu chí đánh giá nhà cung cấp, chấm điểm có trọng số","Công nghệ hay gặp: OCR, RPA, low-code, SSO, workflow, chatbot và AI","Business case: chi phí, lợi ích, ROI, thời gian hoàn vốn","Rủi ro và phương án dự phòng"],
  ph:[["build versus buy","tự xây hay mua"],["vendor lock-in","bị phụ thuộc nhà cung cấp"],["total cost of ownership","tổng chi phí sở hữu"],["proof of concept","bản chứng minh tính khả thi"],["return on investment","lợi tức đầu tư"],["scalable","có khả năng mở rộng"],["off-the-shelf","sản phẩm có sẵn"]],
  tasks:TK("Lập bảng so sánh 3 phương án (mua, thuê, tự làm) cho một nhu cầu bạn chọn và viết 5 câu tiếng Anh đề xuất phương án."),
  q:"So sánh OCR, RPA và low-code: mỗi loại giải quyết vấn đề gì, hạn chế thực tế là gì, khi nào không nên dùng."},
-{t:"Tuần 7: Kiểm thử, UAT và go-live",scen:"uat",tech:"",goal:"Điều phối được kiểm thử chấp nhận, phân loại lỗi hợp lý và chuẩn bị chuyển sang hệ thống mới an toàn.",
+{t:"Kiểm thử, UAT và go-live",scen:"uat",tech:"",goal:"Điều phối được kiểm thử chấp nhận, phân loại lỗi hợp lý và chuẩn bị chuyển sang hệ thống mới an toàn.",
  ba:["Kiểm thử chức năng, hồi quy, UAT: ai làm gì","Ghi và phân loại lỗi (mức độ nghiêm trọng, mức ưu tiên)","Chuyển đổi dữ liệu và kiểm tra sau chuyển","Kế hoạch go-live, quay lui, hỗ trợ sau triển khai","Đào tạo người dùng cuối"],
  ph:[["user acceptance testing","kiểm thử chấp nhận của người dùng"],["regression","hồi quy, lỗi cũ tái xuất hiện"],["severity and priority","mức độ nghiêm trọng và mức ưu tiên"],["data migration","chuyển đổi dữ liệu"],["cutover","chuyển sang hệ thống mới"],["rollback","quay lui về bản cũ"],["sign-off","ký duyệt chính thức"]],
  tasks:TK("Viết một bug report bằng tiếng Anh gồm: tiêu đề, bước tái hiện, kết quả thực tế, kết quả mong đợi, mức độ nghiêm trọng."),
  q:"Phân biệt severity và priority của lỗi, cho 4 ví dụ cụ thể."},
-{t:"Tuần 8: Trình bày và ôn tập tổng hợp",scen:"exec",tech:"",goal:"Kể được câu chuyện dự án cho lãnh đạo và ôn lại toàn bộ chuỗi công việc của một BA.",
+{t:"Trình bày và ôn tập tổng hợp",scen:"exec",tech:"",goal:"Kể được câu chuyện dự án cho lãnh đạo và ôn lại toàn bộ chuỗi công việc của một BA.",
  ba:["Kể câu chuyện dự án: vấn đề, giải pháp, lợi ích, rủi ro, điều cần quyết định","Trình bày kết quả khảo sát và đề xuất","Họp rút kinh nghiệm (retrospective)","Ôn lại: khảo sát, user story, phạm vi, tích hợp, UAT"],
  ph:[["key takeaway","ý chính cần nhớ"],["the ask","điều cần lãnh đạo quyết định"],["mitigate a risk","giảm thiểu rủi ro"],["lessons learned","bài học kinh nghiệm"],["next steps","các bước tiếp theo"],["I'd recommend…","Tôi đề xuất …"]],
  tasks:TK("Soạn bài trình bày 2 phút bằng tiếng Anh cho lãnh đạo về một đề xuất cải tiến, đọc to lên và gửi gia sư chấm ở chế độ Chấm bài viết."),
  q:"Hãy đóng vai CEO và hỏi tôi 5 câu hỏi khó về đề xuất dự án để tôi luyện trả lời."}
 ];
 const wkCount=i=>WEEKS[i].tasks.reduce((n,_,j)=>n+(PLAN['w'+i+'t'+j]?1:0),0);
-function curWeek(){const i=WEEKS.findIndex((w,k)=>wkCount(k)<w.tasks.length);return WEEKS[i<0?WEEKS.length-1:i]}
+const passed=i=>(+SCORE['w'+i+'p']||0)>=8;
+function curIdx(){const i=WEEKS.findIndex((w,k)=>!passed(k));return i<0?WEEKS.length-1:i}
+function curWeek(){return WEEKS[curIdx()]}
+const theoryOf=w=>w.ba.join('\n');
+function weekHtml(w,i){
+  const sv=k=>SCORE[k]!==undefined&&SCORE[k]!==''?esc(String(SCORE[k])):'';
+  return `<p><span class="mod">${esc(w.mod)}</span></p><p>${esc(w.goal)}</p>
+<h4>Lý thuyết lồng ghép trong hội thoại</h4><ul>${w.ba.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h4>Cụm tiếng Anh cần nắm</h4><ul class="ph">${w.ph.map(p=>`<li>${esc(p[0])} <span>– ${esc(p[1])}</span></li>`).join('')}</ul>
+<h4>Việc cần làm trong tuần</h4>${w.tasks.map((t,j)=>`<label class="tk"><input type="checkbox" data-k="w${i}t${j}"${PLAN['w'+i+'t'+j]?' checked':''}><span>${esc(t)}</span></label>`).join('')}
+<h4>Điểm Claude chấm</h4><p class="pass">Đạt khi: ${esc(w.pass)}</p>
+<div class="sc"><label>Hiểu bài <input type="number" inputmode="decimal" min="0" max="8" step="0.5" data-s="w${i}c" value="${sv('w'+i+'c')}"> /8</label><label>Thực hành <input type="number" inputmode="decimal" min="0" max="10" step="0.5" data-s="w${i}p" value="${sv('w'+i+'p')}"> /10</label></div>
+<div class="acts bar"><button class="pri" data-a="gen" data-src="w" data-i="${i}">Tạo hội thoại cho tuần này</button><button data-a="phr" data-src="w" data-i="${i}">Thêm cụm vào sổ từ</button><button data-a="ask" data-src="w" data-i="${i}">Hỏi gia sư</button></div>`;
+}
 function renderPlan(){
   setLvl(LVL);
   const had=document.querySelectorAll('#weeks details');
   let po;
   if(had.length)po=new Set([...document.querySelectorAll('#weeks details[open]')].map(d=>+d.dataset.i));
-  else{const f=WEEKS.findIndex((w,i)=>wkCount(i)<w.tasks.length);po=new Set([f<0?0:f])}
-  $('#weeks').innerHTML=WEEKS.map((w,i)=>`<details class="wk" data-i="${i}"${po.has(i)?' open':''}><summary><span>${esc(w.t)}</span><span class="cn"></span></summary><div class="wb">
-<p>${esc(w.goal)}</p>
+  else po=new Set([curIdx()]);
+  $('#weeks').innerHTML=WEEKS.map((w,i)=>`<details class="wk" data-i="${i}"${po.has(i)?' open':''}><summary><span>${esc(w.t)}${w.gate?`<span class="gt">· ${esc(w.gate)}</span>`:''}</span><span class="cn"></span></summary><div class="wb">${weekHtml(w,i)}</div></details>`).join('');
+  $('#extra').innerHTML=EXTRA.map((w,i)=>`<details class="wk" data-x="${i}"><summary><span>${esc(w.t)}</span></summary><div class="wb"><p>${esc(w.goal)}</p>
 <h4>Kiến thức BA</h4><ul>${w.ba.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-<h4>Cụm tiếng Anh cần nắm</h4><ul class="ph">${w.ph.map(p=>`<li>${esc(p[0])} <span>– ${esc(p[1])}</span></li>`).join('')}</ul>
-<h4>Việc cần làm trong tuần</h4>${w.tasks.map((t,j)=>`<label class="tk"><input type="checkbox" data-k="w${i}t${j}"${PLAN['w'+i+'t'+j]?' checked':''}><span>${esc(t)}</span></label>`).join('')}
-<div class="acts bar"><button class="pri" data-a="gen" data-i="${i}">Tạo hội thoại cho tuần này</button><button data-a="phr" data-i="${i}">Thêm cụm vào sổ từ</button><button data-a="ask" data-i="${i}">Hỏi gia sư</button></div></div></details>`).join('');
+<h4>Cụm tiếng Anh</h4><ul class="ph">${w.ph.map(p=>`<li>${esc(p[0])} <span>– ${esc(p[1])}</span></li>`).join('')}</ul>
+<div class="acts bar"><button class="pri" data-a="gen" data-src="x" data-i="${i}">Tạo hội thoại</button><button data-a="phr" data-src="x" data-i="${i}">Thêm cụm vào sổ từ</button><button data-a="ask" data-src="x" data-i="${i}">Hỏi gia sư</button></div></div></details>`).join('');
   updPlan();
 }
 function updPlan(){
-  let tot=0,dn=0;
+  let tot=0,dn=0,ok=0;
   document.querySelectorAll('#weeks details').forEach(d=>{
     const i=+d.dataset.i,c=wkCount(i),n=WEEKS[i].tasks.length;tot+=n;dn+=c;
-    const b=d.querySelector('.cn');b.textContent=c+'/'+n;b.classList.toggle('done',c===n);
+    const b=d.querySelector('.cn'),p=passed(i);if(p)ok++;
+    b.textContent=p?'Đạt':c+'/'+n;b.classList.toggle('done',p);
   });
-  const pc=tot?Math.round(dn/tot*100):0;
+  const pc=Math.round(ok/WEEKS.length*100);
   $('#progBar').style.width=pc+'%';$('#prog').setAttribute('aria-valuenow',pc);
-  $('#progTxt').textContent=`Đã xong ${dn} trên ${tot} việc`;
+  $('#progTxt').textContent=`Đã đạt ${ok} trên ${WEEKS.length} tuần · đã làm ${dn} trên ${tot} việc · đang học ${curWeek().t}`;
 }
-function addPhrases(i){
+function addPhrases(list,label){
   let n=0;
-  for(const [en,vi] of WEEKS[i].ph){
+  for(const [en,vi] of list){
     const id='w'+hash(norm(en));
     if(words.some(w=>w.id===id))continue;
-    words.unshift({id,q:en,term:en,type:'phrase',ipa:'',pos:'cụm từ',meaning:vi,context:'',translation:'',note:'Từ lộ trình: '+WEEKS[i].t,example:'',exVi:'',ctx:'',more:'',t:Date.now()});n++;
+    words.unshift({id,q:en,term:en,type:'phrase',ipa:'',pos:'cụm từ',meaning:vi,context:'',translation:'',note:'Từ lộ trình: '+label,example:'',exVi:'',ctx:'',more:'',t:Date.now()});n++;
   }
   save();renderList();toast(n?`Đã thêm ${n} cụm vào sổ từ`:'Các cụm này đã có trong sổ từ');
 }
+function weekReport(){
+  const i=curIdx(),w=WEEKS[i],wk=Date.now()-7*864e5;
+  const done=w.tasks.map((t,j)=>(PLAN['w'+i+'t'+j]?'[x] ':'[ ] ')+t);
+  const sc=k=>SCORE[k]!==undefined&&SCORE[k]!==''?SCORE[k]:'chưa chấm';
+  const nw=words.filter(x=>(x.t||0)>=wk);
+  const hard=words.filter(x=>x.lapse).sort((a,b)=>b.lapse-a.lapse).slice(0,10);
+  let glog=[];try{glog=JSON.parse(get('dt_glog')||'[]').filter(x=>x.t>=wk)}catch(e){}
+  return `BÁO CÁO TUẦN TỪ TRANG ĐỌC & TRA
+Tuần đang học: ${w.t} (${w.mod})
+Số tuần đã đạt: ${WEEKS.filter((_,k)=>passed(k)).length}/${WEEKS.length}
+Việc trong tuần:
+${done.join('\n')}
+Điểm hiểu bài: ${sc('w'+i+'c')}/8 · Điểm thực hành: ${sc('w'+i+'p')}/10
+Hội thoại đã đọc trong 7 ngày (${glog.length}): ${glog.map(x=>x.title).join('; ')||'chưa có'}
+Sổ từ: tổng ${words.length}, thêm trong 7 ngày ${nw.length}${nw.length?': '+nw.slice(0,25).map(x=>x.term).join(', '):''}
+Từ hay quên: ${hard.length?hard.map(x=>`${x.term} (${x.lapse} lần)`).join(', '):'chưa có'}
+Trình độ tiếng Anh đang chọn: ${LVL}`;
+}
 let pendingQ='';
+$('#bRep').onclick=()=>copy(weekReport(),'Đã sao chép báo cáo tuần. Dán vào cuộc trò chuyện học BA với Claude.');
 $('#weeks').addEventListener('change',e=>{
   const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
   if(e.target.checked)PLAN[k]=true;else delete PLAN[k];
   put('dt_plan',JSON.stringify(PLAN));updPlan();
 });
-$('#weeks').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-a]');if(!b)return;
-  const i=+b.dataset.i,a=b.dataset.a;
-  if(a==='gen')openGen(WEEKS[i].scen,WEEKS[i].tech);
-  else if(a==='phr')addPhrases(i);
-  else if(a==='ask'){pendingQ=WEEKS[i].q;$('#tMode').value='qa';go('tutor')}
+$('#weeks').addEventListener('input',e=>{
+  const k=e.target.dataset&&e.target.dataset.s;if(!k)return;
+  const v=e.target.value.trim();
+  if(v==='')delete SCORE[k];else SCORE[k]=Math.max(0,Math.min(+e.target.max,+v));
+  put('dt_score',JSON.stringify(SCORE));updPlan();
 });
+function planClick(e){
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const i=+b.dataset.i,a=b.dataset.a,w=b.dataset.src==='x'?EXTRA[i]:WEEKS[i];
+  if(a==='gen')openGen(w.scen,w.tech,b.dataset.src==='w'?theoryOf(w):'',w.ind);
+  else if(a==='phr')addPhrases(w.ph,w.t);
+  else if(a==='ask'){pendingQ=w.q;$('#tMode').value='qa';go('tutor')}
+}
+$('#weeks').addEventListener('click',planClick);
+$('#extra').addEventListener('click',planClick);
 
 /* ===== ôn từ ===== */
 const rv={q:[],cur:null,shown:false,n:0};
@@ -975,7 +1161,7 @@ ${rv.shown?`<div class="cans"><p class="mean">${esc(mean(w))}</p>${w.pos?`<p cla
   if(rv.shown){const b=box.querySelector('[data-g="2"]');if(b)b.focus({preventScroll:true})}
 }
 function rate(w,g){
-  const r=calc(w,g);w.ivl=r.ivl;w.ease=r.ease;w.due=r.due;w.rv=(w.rv||0)+1;save();
+  const r=calc(w,g);w.ivl=r.ivl;w.ease=r.ease;w.due=r.due;w.rv=(w.rv||0)+1;if(g===0)w.lapse=(w.lapse||0)+1;save();
   rv.n++;if(g===0)rv.q.push(w);updDue();nextCard();
 }
 $('#revBox').addEventListener('click',e=>{
@@ -995,13 +1181,15 @@ document.addEventListener('keydown',e=>{
 /* ===== gia sư ===== */
 let CH=[];try{CH=JSON.parse(get('dt_chat')||'[]');if(!Array.isArray(CH))CH=[]}catch(e){CH=[]}
 const CORE=`Bạn là gia sư riêng của một người Việt Nam đang học để trở thành business analyst (BA) và học tiếng Anh chuyên ngành.
-Quy tắc: trả lời bằng tiếng Việt, giữ thuật ngữ tiếng Anh nguyên văn kèm nghĩa ở lần đầu xuất hiện. Giải thích như cho người không làm kỹ thuật, có ví dụ cụ thể. Khi nói về công nghệ, chỉ nêu giải pháp có thật và nói rõ hạn chế. Không chắc thì nói không chắc, không bịa. Mặc định trả lời gọn, dưới 250 từ, trừ khi được yêu cầu chi tiết. Chỉ dùng **in đậm** khi cần, không dùng tiêu đề.`;
+Quy tắc: trả lời bằng tiếng Việt, giữ thuật ngữ tiếng Anh nguyên văn kèm nghĩa ở lần đầu xuất hiện. Giải thích như cho người không làm kỹ thuật, có ví dụ cụ thể. Khi nói về công nghệ, chỉ nêu giải pháp có thật và nói rõ hạn chế. Không chắc thì nói không chắc, không bịa. Mặc định trả lời gọn, dưới 250 từ, trừ khi được yêu cầu chi tiết. Chỉ dùng **in đậm** khi cần, không dùng tiêu đề.
+Khi người học nhờ làm bài tập hoặc viết tài liệu BA (user story, AC, đặc tả, kế hoạch), hỏi bản nháp của họ trước. Chỉ phản biện và gợi ý, không viết hộ; chỉ đưa bản mẫu khi họ đã nộp bản nháp và xin bản mẫu.`;
 const ADD={
  write:`Chế độ chấm bài viết: khi người học gửi đoạn tiếng Anh, hãy trả lời theo thứ tự: (1) bản đã sửa; (2) tối đa 5 lỗi chính, mỗi lỗi giải thích ngắn bằng tiếng Việt; (3) nhận xét về nội dung nghiệp vụ BA: đã đủ ý chưa, còn thiếu gì; (4) một cách diễn đạt tự nhiên hơn của người đi làm.`,
  role:`Chế độ đóng vai: bạn đóng vai khách hàng hoặc đối tác, người học đóng vai BA. Nếu người học chưa nói rõ ngành và bối cảnh thì hỏi đúng một câu rồi bắt đầu. Khi đang đóng vai, bạn nói tiếng Anh, mỗi lượt 1 đến 3 câu, cố ý hơi mơ hồ hoặc đổi ý để người học luyện làm rõ. Sau mỗi 5 lượt, tạm ra khỏi vai và nhận xét bằng tiếng Việt: câu hỏi đã tốt chưa, tiếng Anh có lỗi gì, nên cải thiện gì, rồi quay lại vai. Khi người học gõ "hết vai" thì dừng và tổng kết.`
 };
-const sysPrompt=m=>CORE+`\nTrình độ tiếng Anh của người học: ${LVL}. Tuần đang học: ${curWeek().t}.`+(ADD[m]?'\n\n'+ADD[m]:'');
-const claudeSetup=()=>CORE+'\n\nTôi sẽ cho bạn biết trình độ tiếng Anh và tuần đang học của tôi. Khi tôi nhờ chấm bài viết hoặc nhờ đóng vai, hãy áp dụng các quy tắc sau.\n\n'+ADD.write+'\n\n'+ADD.role;
+const profTxt=()=>PROF?'\n\nHỒ SƠ HỌC VIÊN (dùng để kèm đúng lỗ hổng, không nhắc lại nguyên văn):\n'+PROF:'';
+const sysPrompt=m=>CORE+`\nTrình độ tiếng Anh của người học: ${LVL}. Tuần đang học: ${curWeek().t}. Lý thuyết tuần này: ${curWeek().ba.join('; ')}.`+profTxt()+(ADD[m]?'\n\n'+ADD[m]:'');
+const claudeSetup=()=>CORE+profTxt()+'\n\nTôi sẽ cho bạn biết trình độ tiếng Anh và tuần đang học của tôi. Khi tôi nhờ chấm bài viết hoặc nhờ đóng vai, hãy áp dụng các quy tắc sau.\n\n'+ADD.write+'\n\n'+ADD.role;
 const CHIPS={
  qa:['API khác webhook ở chỗ nào? Giải thích cho người không biết lập trình','Phân biệt BRD, SRS và FSD','Cho mình 5 câu hỏi phỏng vấn vị trí BA bằng tiếng Anh','OCR, RPA và low-code khác nhau thế nào?'],
  write:['Chấm giúp mình đoạn email sau: ','Viết lại câu này cho tự nhiên hơn: '],
