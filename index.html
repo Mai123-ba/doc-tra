@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đọc &amp; tra – học tiếng Anh qua hội thoại</title>
+<meta name="description" content="Dán hội thoại tiếng Anh, bôi đen để xem nghĩa tiếng Việt, phiên âm IPA và giải thích theo ngữ cảnh. Sổ từ lưu trên trình duyệt, sao chép và xóa được.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#141110,#f3ece8);--mute:light-dark(#5f5753,#ab9f99);--line:light-dark(#e7e1dd,#2f2522);--acc:light-dark(#cf310b,#ff6f47);--accbg:light-dark(#fff1ec,#2b1710);--card:light-dark(#fff,#1c1411);--hd:light-dark(#141110,#000);--sel:light-dark(#ffd6c8,#6a2814)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;font-size:15px}
+button:hover{border-color:var(--acc)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+.pri{background:#cf310b;border-color:#cf310b;color:#fff}
+.ic{width:44px;padding:0;display:inline-grid;place-items:center}
+.ic svg{width:20px;height:20px}
+::selection{background:var(--sel);color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--hd);color:#fff}
+.top .in{max-width:1240px;margin:0 auto;padding:28px 16px 24px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
+.top h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800}
+.top h1 span{color:#ff6f47}
+.top p{margin:6px 0 0;color:#d8cfca;max-width:60ch}
+.st{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:#d8cfca}
+.st b{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ccf7a;margin-right:8px;vertical-align:middle}
+.st b.ai{background:#ff6f47}
+.top button{background:transparent;color:#fff;border-color:#4a403c}
+</style>
+<header class="top"><div class="in">
+  <div>
+    <h1>Đọc &amp; <span>tra</span></h1>
+    <p>Dán hội thoại tiếng Anh, bôi đen chỗ chưa hiểu để xem nghĩa, phiên âm và cách dùng. Từ nào đã tra cũng tự vào sổ.</p>
+  </div>
+  <div class="st"><span><b id="dot"></b><span id="eng">Dịch miễn phí</span></span><button id="bSet">Cài đặt</button></div>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 96px;display:grid;gap:32px}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 390px}#vocab{position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column}#list{overflow:auto;flex:1}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.tag{font-size:13px;color:var(--mute)}
+#ed{margin-bottom:20px}
+#ed[hidden]{display:none}
+#ed textarea{width:100%;min-height:260px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;line-height:1.55;resize:vertical}
+#ed .bar{margin:10px 0 0}
+#doc{max-width:72ch}
+#doc .ln{margin:0 0 16px;padding-left:14px;border-left:3px solid var(--c,var(--line));font-size:18px;line-height:1.75}
+#doc .sp{display:block;font-size:13px;font-weight:700;color:var(--c);line-height:1.4;user-select:none;-webkit-user-select:none}
+#doc .h{font-size:22px;font-weight:800;border:0;padding:0;line-height:1.3}
+#doc .gap{height:6px}
+.c0{--c:var(--acc)}.c1{--c:light-dark(#1f5fbf,#83b3ff)}.c2{--c:light-dark(#1d7a4a,#6fd39d)}.c3{--c:light-dark(#8a3fb8,#cf9bff)}.c4{--c:light-dark(#985a00,#f0b45a)}
+.hint{margin:0 0 20px;padding:12px 14px;background:var(--accbg);border-radius:10px;font-size:15px}
+.hint b{color:var(--acc)}
+</style>
+<main class="wrap">
+<section id="reader" aria-label="Hội thoại">
+  <div class="bar">
+    <button id="bEdit" class="pri">Dán hội thoại mới</button>
+    <span class="tag" id="docTag"></span>
+  </div>
+  <div id="ed" hidden>
+    <textarea id="ta" placeholder="Dán hội thoại vào đây. Mỗi lượt lời một dòng, dạng  Tên: nội dung  sẽ được tô màu theo người nói. Dòng bắt đầu bằng # là tiêu đề."></textarea>
+    <div class="bar">
+      <button id="bGo" class="pri">Bắt đầu đọc</button>
+      <button id="bClr">Xóa trắng</button>
+      <button id="bCancel">Hủy</button>
+    </div>
+  </div>
+  <p class="hint">Bôi đen <b>một từ</b>, <b>một cụm</b> hay <b>cả câu</b>, chờ nửa giây là có nghĩa. Muốn AI giải thích theo ngữ cảnh, thêm key Gemini miễn phí trong <b>Cài đặt</b>.</p>
+  <div id="doc"></div>
+</section>
+
+<style>
+#vocab{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+#vocab h2{margin:0;font-size:24px;line-height:1.2;font-weight:800;display:flex;align-items:baseline;gap:10px}
+#cnt{font-size:15px;color:#fff;background:#cf310b;border-radius:99px;padding:1px 10px;font-weight:600}
+#q{width:100%;min-height:44px;margin:14px 0 10px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.cp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cp button{flex:1 1 150px}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:flex;gap:6px;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0}
+#list li.empty{display:block;color:var(--mute);padding:16px 0;font-size:15px}
+#list details{flex:1}
+#list summary{cursor:pointer;list-style:none;padding:4px 0;min-height:44px}
+#list summary::-webkit-details-marker{display:none}
+#list .w{font-weight:700;font-size:16px}
+#list .ipa{color:var(--acc);font-size:14px}
+#list .m{display:block;color:var(--mute);font-size:15px;line-height:1.45}
+.det{font-size:14px;line-height:1.55;padding:4px 0 6px}
+.det p{margin:4px 0}.det i{color:var(--mute);font-style:normal;font-weight:600}
+.det .mo{white-space:pre-wrap}
+.ia{display:flex;gap:4px}
+.ia .ic{border-color:transparent;background:transparent;color:var(--mute)}
+.ia .ic:hover{color:var(--acc);border-color:var(--line)}
+#cpbox{margin-bottom:12px}
+#cpbox[hidden]{display:none}
+#cpbox textarea{width:100%;height:140px;border:1px solid var(--acc);border-radius:10px;padding:10px;font-size:14px;background:var(--bg)}
+#cpbox p{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.sm{font-size:13px;color:var(--mute);margin:12px 0 0}
+</style>
+<aside id="vocab" aria-label="Sổ từ">
+  <h2>Sổ từ <span id="cnt">0</span></h2>
+  <input id="q" type="search" placeholder="Tìm trong sổ từ…" aria-label="Tìm trong sổ từ">
+  <div class="cp">
+    <button id="cpList">Sao chép danh sách</button>
+    <button id="cpTsv" title="Dán vào Excel, Google Sheets hoặc nhập vào Anki">Sao chép dạng bảng</button>
+  </div>
+  <div id="cpbox" hidden><p>Trình duyệt chặn tự sao chép. Văn bản đã được chọn sẵn, bấm Ctrl+C (hoặc Cmd+C).</p><textarea id="cpta" readonly></textarea></div>
+  <ul id="list"></ul>
+  <p class="sm">Sổ từ lưu trên trình duyệt này. Muốn mang sang máy khác: Cài đặt → Xuất sổ từ, rồi Nhập ở máy kia.</p>
+</aside>
+</main>
+
+<style>
+#pop{position:absolute;z-index:50;width:420px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.22);padding:16px 18px 14px;max-height:72vh;overflow:auto}
+#pop[hidden]{display:none}
+#pop.sheet{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:auto!important;border-radius:18px 18px 0 0;max-height:68vh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+#pop .x{position:absolute;top:8px;right:8px;border-color:transparent;background:transparent}
+.hd{display:flex;gap:10px;align-items:flex-start;padding-right:44px}
+.term{font-size:22px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.meta{margin-top:2px}
+#pop .ipa{color:var(--acc);font-weight:500;margin-right:10px}
+.pos{color:var(--mute);font-size:14px}
+.mean{font-size:18px;font-weight:600;margin:10px 0 4px;line-height:1.45}
+#pop h4{margin:12px 0 2px;font-size:13px;color:var(--mute);font-weight:600}
+#pop p{margin:0;font-size:15px;line-height:1.55}
+#pop ul{margin:2px 0 0;padding-left:18px;font-size:15px;line-height:1.5}
+#pop .ex span,#pop .dim{color:var(--mute)}
+#pop .more{margin-top:12px;padding:12px;border-radius:10px;background:var(--accbg);white-space:pre-wrap;font-size:15px;line-height:1.55}
+#pop .more[hidden]{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ok2{font-size:13px;color:var(--mute);margin-top:10px!important}
+.ld{color:var(--mute);padding:6px 0}
+.ld::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.err{color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:var(--hd);color:#fff;border-radius:12px;padding:6px 6px 6px 16px;display:flex;gap:10px;align-items:center;font-size:15px;max-width:calc(100vw - 24px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#toast[hidden]{display:none}
+#toast button{background:transparent;color:#ff9b7d;border-color:transparent}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin:0 0 4px;font-size:24px;font-weight:800}
+dialog h3{margin:22px 0 6px;font-size:16px}
+dialog p{margin:6px 0;font-size:15px}
+dialog label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+dialog input[type=password],dialog input[type=text],dialog select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+dialog .chk{display:flex;gap:10px;align-items:center;font-weight:500}
+dialog .chk input{width:20px;height:20px;accent-color:#cf310b}
+#keyMsg{font-size:14px;min-height:1.5em}
+</style>
+<div id="pop" role="dialog" aria-label="Nghĩa của đoạn đã chọn" hidden>
+  <button class="ic x" id="px" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="pb"></div>
+</div>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="tu">Hoàn tác</button></div>
+
+<dialog id="set" aria-label="Cài đặt">
+  <h2>Cài đặt</h2>
+  <p class="tag">Không có key vẫn tra được: nghĩa từ Google Dịch, phiên âm và định nghĩa từ Free Dictionary. Key Gemini (miễn phí) thêm phần giải thích theo ngữ cảnh.</p>
+  <h3>AI giải thích (tùy chọn)</h3>
+  <p>Lấy key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, dán vào dưới đây.</p>
+  <label for="key">Gemini API key</label>
+  <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+  <div class="row"><button id="bKey" class="pri">Kiểm tra và lưu</button><button id="bKeyDel">Xóa key</button></div>
+  <p id="keyMsg" aria-live="polite"></p>
+  <label for="model">Model</label>
+  <select id="model"><option value="">Chưa có, bấm Kiểm tra và lưu</option></select>
+  <label class="chk"><input type="checkbox" id="aiAll"> Dùng AI cho mọi lần tra (tắt thì chỉ dùng khi bấm "Giải thích bằng AI")</label>
+  <p class="tag">Key chỉ lưu trên trình duyệt này và chỉ gửi tới Google. Không lưu key trên máy dùng chung. Gói miễn phí của Gemini giới hạn số lượt mỗi ngày, và Google có thể dùng dữ liệu gói miễn phí để cải thiện sản phẩm.</p>
+  <h3>Dữ liệu</h3>
+  <div class="row"><button id="bExp">Xuất sổ từ (.json)</button><button id="bImp">Nhập sổ từ</button><input id="fImp" type="file" accept=".json,application/json" hidden></div>
+  <div class="row" style="justify-content:flex-end;margin-top:22px"><button id="bClose">Đóng</button></div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=v=>typeof v==='string'?v.trim():'';
+const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+const put=(k,v)=>{try{v===''||v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const IC={
+ say:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>',
+ del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'
+};
+const SAMPLE=`# Requirements workshop: invoice approval
+Linh (BA): Thanks for joining. Today I'd like to walk through how invoices get approved right now, end to end.
+Mark (Finance): Sure. Basically, suppliers email PDFs to a shared inbox, and my team keys them into the ERP manually.
+Linh (BA): Got it. Roughly how many invoices are we talking about per month, and where do things usually get stuck?
+Mark (Finance): Around two thousand. The bottleneck is approval. Managers sit on them for days, so we keep missing early-payment discounts.
+Linh (BA): So the pain point isn't data entry as much as approval turnaround. Is that a fair summary?
+Mark (Finance): Fair, though data entry errors are a close second.
+Linh (BA): Okay. One option worth exploring is OCR to capture invoice data automatically, plus an approval workflow with escalation rules. Before we jump to solutions, though, who has the authority to approve, and are there thresholds?
+Mark (Finance): Anything under five thousand dollars goes to the department head. Above that, the CFO has to sign off.
+Linh (BA): That's helpful. I'll capture these as business rules and send you a summary to validate by Friday. Is there anything out of scope I should flag early?
+Mark (Finance): Let's leave supplier onboarding out for now. That's a separate project.`;
+
+/* ---------- reading ---------- */
+let text=get('dt_text'),isSample=false;
+if(!text.trim()){text=SAMPLE;isSample=true}
+function renderDoc(){
+  const map={};let n=0;
+  $('#doc').innerHTML=text.split(/\r?\n/).map(l=>{
+    if(!l.trim())return '<div class="gap"></div>';
+    const h=l.match(/^\s*#+\s*(.+)$/);
+    if(h)return `<p class="ln h"><span class="tx">${esc(h[1])}</span></p>`;
+    const m=l.match(/^\s*([\p{L}][\p{L}\p{N} .()'\/&-]{0,34}?)\s*[:：]\s+(.+)$/u);
+    if(m){const k=m[1].trim();if(!(k in map))map[k]=n++%5;return `<p class="ln c${map[k]}"><b class="sp">${esc(k)}</b><span class="tx">${esc(m[2])}</span></p>`}
+    return `<p class="ln"><span class="tx">${esc(l)}</span></p>`;
+  }).join('');
+  $('#docTag').textContent=isSample?'Đang hiện hội thoại mẫu. Dán hội thoại của bạn để thay.':'';
+}
+renderDoc();
+const ed=$('#ed'),ta=$('#ta');
+$('#bEdit').onclick=()=>{ed.hidden=!ed.hidden;if(!ed.hidden){ta.value=isSample?'':text;ta.focus()}};
+$('#bCancel').onclick=()=>{ed.hidden=true};
+$('#bClr').onclick=()=>{ta.value='';ta.focus()};
+$('#bGo').onclick=()=>{
+  const v=ta.value.trim();if(!v){ta.focus();return}
+  text=v;isSample=false;put('dt_text',v);
+  ed.hidden=true;renderDoc();$('#doc').scrollIntoView({block:'start'});
+};
+
+/* ---------- storage ---------- */
+const LS='dt_words';
+let words=(()=>{try{const a=JSON.parse(get(LS)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})().sort((a,b)=>(b.t||0)-(a.t||0));
+const save=()=>put(LS,JSON.stringify(words));
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+function saveWord(w){
+  w.t=Date.now();
+  const i=words.findIndex(x=>x.id===w.id);if(i>=0)words.splice(i,1);
+  words.unshift(w);save();renderList();
+}
+function delWord(id){
+  const i=words.findIndex(x=>x.id===id);if(i<0)return;
+  const [w]=words.splice(i,1);save();renderList();
+  toast(`Đã xóa “${w.term}”`,()=>{words.splice(Math.min(i,words.length),0,w);save();renderList()});
+}
+
+/* ---------- settings ---------- */
+let KEY=get('dt_key'),MODEL=get('dt_model'),AIALL=get('dt_aiall')!=='0';
+const hasAI=()=>!!(KEY&&MODEL);
+function showEng(){
+  $('#dot').className=hasAI()?'ai':'';
+  $('#eng').textContent=hasAI()?(AIALL?'Tra bằng AI: ':'Miễn phí + AI khi cần: ')+MODEL.replace(/^models\//,''):'Dịch miễn phí (Google Dịch + từ điển)';
+}
+showEng();
+const dlg=$('#set');
+function fillModels(list){
+  const sel=$('#model');
+  sel.innerHTML=list.length?list.map(m=>`<option value="${esc(m)}"${m===MODEL?' selected':''}>${esc(m.replace(/^models\//,''))}</option>`).join(''):'<option value="">Không tìm thấy model phù hợp</option>';
+}
+$('#bSet').onclick=()=>{
+  $('#key').value=KEY;$('#aiAll').checked=AIALL;$('#keyMsg').textContent='';
+  if(MODEL)fillModels(JSON.parse(get('dt_models')||'[]').length?JSON.parse(get('dt_models')):[MODEL]);
+  dlg.showModal();
+};
+$('#bClose').onclick=()=>dlg.close();
+dlg.addEventListener('close',showEng);
+$('#aiAll').onchange=e=>{AIALL=e.target.checked;put('dt_aiall',AIALL?'1':'0')};
+$('#model').onchange=e=>{MODEL=e.target.value;put('dt_model',MODEL)};
+$('#bKeyDel').onclick=()=>{KEY='';MODEL='';put('dt_key','');put('dt_model','');put('dt_models','');$('#key').value='';fillModels([]);$('#keyMsg').textContent='Đã xóa key khỏi trình duyệt này.'};
+const ver=n=>{const m=n.match(/gemini-(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):0};
+$('#bKey').onclick=async()=>{
+  const k=$('#key').value.trim(),msg=$('#keyMsg');
+  if(!k){msg.textContent='Chưa nhập key.';return}
+  msg.textContent='Đang kiểm tra…';
+  try{
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000&key='+encodeURIComponent(k));
+    const j=await r.json();
+    if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+    let list=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name)
+      .filter(n=>/gemini/.test(n)&&/flash/.test(n)&&!/(image|tts|audio|live|embed|vision|thinking-exp|robotics|computer)/.test(n));
+    const stable=n=>!/(preview|exp)/.test(n);
+    list.sort((a,b)=>(stable(b)-stable(a))||(ver(b)-ver(a))||(/lite/.test(b)-/lite/.test(a)));
+    if(!list.length)throw new Error('Key hợp lệ nhưng không thấy model Flash nào.');
+    KEY=k;put('dt_key',k);put('dt_models',JSON.stringify(list));
+    if(!list.includes(MODEL)){MODEL=list[0];put('dt_model',MODEL)}
+    fillModels(list);showEng();
+    msg.textContent='Key dùng được. Đã chọn '+MODEL.replace(/^models\//,'')+', có thể đổi bên dưới.';
+  }catch(e){msg.textContent='Không dùng được key: '+e.message}
+};
+$('#bExp').onclick=()=>{
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'doc-tra',v:1,words},null,1)],{type:'application/json'}));
+  a.download=`so-tu-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+};
+$('#bImp').onclick=()=>$('#fImp').click();
+$('#fImp').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.words;
+    if(!Array.isArray(arr))throw 0;
+    let n=0;const ids=new Map(words.map(w=>[w.id,w]));
+    for(const w of arr){if(!w||!w.id||!w.term)continue;const o=ids.get(w.id);if(!o||(w.t||0)>(o.t||0)){ids.set(w.id,w);n++}}
+    words=[...ids.values()].sort((a,b)=>(b.t||0)-(a.t||0));save();renderList();
+    toast(`Đã nhập ${n} từ`);
+  }catch(_){toast('Tệp không đúng định dạng sổ từ.')}
+  e.target.value='';
+};
+
+/* ---------- free engine ---------- */
+const POS={noun:'danh từ',verb:'động từ',adjective:'tính từ',adverb:'trạng từ',preposition:'giới từ',conjunction:'liên từ',pronoun:'đại từ',interjection:'thán từ',abbreviation:'viết tắt',phrase:'cụm từ',article:'mạo từ',prefix:'tiền tố',suffix:'hậu tố'};
+const vpos=p=>POS[String(p||'').toLowerCase()]||p||'';
+async function gtx(q){
+  const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&dt=bd&dj=1&q='+encodeURIComponent(q));
+  if(!r.ok)throw new Error('gtx '+r.status);
+  const j=await r.json();
+  return {tr:(j.sentences||[]).map(s=>s.trans||'').join('').trim(),dict:(j.dict||[]).map(d=>({pos:d.pos,terms:(d.terms||[]).slice(0,5)}))};
+}
+async function memory(q){
+  const r=await fetch('https://api.mymemory.translated.net/get?langpair=en|vi&q='+encodeURIComponent(q));
+  const j=await r.json();return {tr:S(j.responseData&&j.responseData.translatedText),dict:[]};
+}
+const translate=q=>gtx(q).catch(()=>memory(q));
+async function dictLookup(w){
+  const tries=[w];
+  const l=w.toLowerCase();
+  if(/ies$/.test(l))tries.push(l.replace(/ies$/,'y'));
+  if(/es$/.test(l))tries.push(l.slice(0,-2));
+  if(/s$/.test(l))tries.push(l.slice(0,-1));
+  if(/ed$/.test(l))tries.push(l.slice(0,-2),l.slice(0,-1));
+  if(/ing$/.test(l))tries.push(l.slice(0,-3),l.slice(0,-3)+'e');
+  for(const t of tries){
+    try{
+      const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(t));
+      if(!r.ok)continue;
+      const j=await r.json();if(!Array.isArray(j)||!j.length)continue;
+      const e=j[0];
+      const ph=(e.phonetics||[]);
+      const ipa=e.phonetic||(ph.find(p=>p.text)||{}).text||'';
+      const audio=(ph.find(p=>/-us\.mp3$/.test(p.audio||''))||ph.find(p=>p.audio)||{}).audio||'';
+      const defs=[];
+      for(const en of j)for(const m of en.meanings||[]){const d=(m.definitions||[])[0];if(d&&defs.length<3&&!defs.some(x=>x.pos===m.partOfSpeech))defs.push({pos:m.partOfSpeech,def:d.definition,ex:d.example||''})}
+      return {lemma:e.word||t,ipa,audio,defs};
+    }catch(_){}
+  }
+  return null;
+}
+async function freeLookup(q,ctx){
+  const nw=q.split(/\s+/).length,isSent=nw>6||/[.?!]$/.test(q)&&nw>3;
+  if(isSent){
+    const t=await translate(q);
+    return {type:'sentence',term:q,translation:t.tr};
+  }
+  const single=nw===1;
+  const [t,d,c]=await Promise.all([
+    translate(q),
+    single?dictLookup(q):Promise.resolve(null),
+    ctx&&norm(ctx)!==norm(q)?translate(ctx).catch(()=>null):Promise.resolve(null)
+  ]);
+  const term=d?d.lemma:q;
+  const senses=t.dict.map(x=>({pos:vpos(x.pos),terms:x.terms}));
+  const meaning=senses.length?senses[0].terms.slice(0,3).join(', '):t.tr;
+  const ex=d&&d.defs.find(x=>x.ex);
+  return {type:single?'word':'phrase',term,ipa:d?d.ipa:'',audio:d?d.audio:'',pos:senses[0]?senses[0].pos:(d&&d.defs[0]?vpos(d.defs[0].pos):''),
+    meaning,senses,ctxVi:c?c.tr:'',defs:d?d.defs.map(x=>({pos:vpos(x.pos),def:x.def})):[],example:ex?ex.ex:''};
+}
+
+/* ---------- AI engine (Gemini) ---------- */
+async function gemini(prompt,json){
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/${MODEL}:generateContent?key=${encodeURIComponent(KEY)}`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:Object.assign({temperature:.3},json?{responseMimeType:'application/json'}:{})})
+  });
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}
+  const parts=((j.candidates||[])[0]||{}).content?.parts||[];
+  return parts.filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+}
+function aiPrompt(q,ctx){
+return `Bạn là từ điển Anh–Việt cho một Business Analyst người Việt đang học tiếng Anh chuyên ngành.
+Đoạn được bôi đen: """${q}"""
+Câu chứa nó (ngữ cảnh): """${ctx}"""
+Chỉ trả về MỘT JSON object với đúng các khóa:
+"type": "word" | "phrase" | "sentence",
+"term": nếu là một từ thì đưa về dạng gốc (requirements -> requirement), cụm hoặc câu thì giữ nguyên,
+"ipa": phiên âm IPA giọng Mỹ trong dấu / /, chỉ cho từ hoặc cụm tối đa 6 từ, còn lại "",
+"pos": từ loại bằng tiếng Việt, câu thì "",
+"meaning": nghĩa tiếng Việt ngắn gọn, tối đa 12 từ, câu thì "",
+"context": nghĩa cụ thể trong ngữ cảnh trên, 1–2 câu tiếng Việt,
+"translation": bản dịch tiếng Việt tự nhiên nếu là câu hoặc cụm dài hơn 6 từ, ngược lại "",
+"note": nếu là thuật ngữ BA, công nghệ, kinh doanh hoặc có ngữ pháp đáng chú ý thì giải thích 1–2 câu tiếng Việt, ngược lại "",
+"example": một câu ví dụ tiếng Anh ngắn trong bối cảnh dự án phần mềm,
+"example_vi": bản dịch câu ví dụ.`;
+}
+async function aiLookup(q,ctx){
+  const raw=await gemini(aiPrompt(q,ctx),true);
+  const m=raw.match(/\{[\s\S]*\}/);const v=m?JSON.parse(m[0]):null;
+  if(!v)throw new Error('AI trả về kết quả không đọc được.');
+  const out={type:S(v.type),term:S(v.term)||q,ipa:S(v.ipa),pos:S(v.pos),meaning:S(v.meaning),context:S(v.context),translation:S(v.translation),note:S(v.note),example:S(v.example),exVi:S(v.example_vi)};
+  if(!/\s/.test(out.term)){const d=await dictLookup(out.term).catch(()=>null);if(d){if(d.ipa)out.ipa=d.ipa;out.audio=d.audio}}
+  return out;
+}
+const aiErr=e=>e&&e.status===429?'Đã hết lượt miễn phí của Gemini trong lúc này, thử lại sau hoặc dùng bản tra miễn phí.':e&&(e.status===400||e.status===403)?'Key Gemini không dùng được, kiểm tra lại trong Cài đặt.':'AI lỗi: '+((e&&e.message)||'không rõ');
+
+/* ---------- popup ---------- */
+const pop=$('#pop'),pb=$('#pb');
+let cur=null,reqId=0;
+function place(rect){
+  pop.hidden=false;
+  if(innerWidth<700){pop.classList.add('sheet');return}
+  pop.classList.remove('sheet');
+  const w=Math.min(420,innerWidth-24);
+  let x=rect.left+scrollX+rect.width/2-w/2;
+  x=Math.max(scrollX+12,Math.min(x,scrollX+innerWidth-w-12));
+  pop.style.width=w+'px';pop.style.left=x+'px';pop.style.top=(rect.bottom+scrollY+10)+'px';
+}
+function showLoading(q){cur=null;pb.innerHTML=`<div class="hd"><div class="term">${esc(q.length>80?q.slice(0,80)+'…':q)}</div></div><p class="ld">Đang tra</p>`}
+function showItem(it,cached,note){
+  cur=it;
+  const L=[];
+  L.push(`<div class="hd"><div><div class="term">${esc(it.term)}</div><div class="meta">${it.ipa?`<span class="ipa">${esc(it.ipa)}</span>`:''}${it.pos?`<span class="pos">${esc(it.pos)}</span>`:''}</div></div><button class="ic" data-a="say" aria-label="Nghe phát âm">${IC.say}</button></div>`);
+  if(it.meaning)L.push(`<p class="mean">${esc(it.meaning)}</p>`);
+  if(it.translation)L.push(`<p class="mean">${esc(it.translation)}</p>`);
+  if(it.senses&&it.senses.length>1||it.senses&&it.senses[0]&&it.senses[0].terms.length>3)L.push(`<h4>Các nghĩa</h4><ul>${it.senses.map(s=>`<li><span class="dim">${esc(s.pos)}:</span> ${esc(s.terms.join(', '))}</li>`).join('')}</ul>`);
+  if(it.context)L.push(`<h4>Trong câu này</h4><p>${esc(it.context)}</p>`);
+  if(it.ctxVi)L.push(`<h4>Câu chứa nó (dịch máy)</h4><p>${esc(it.ctxVi)}</p>`);
+  if(it.note)L.push(`<h4>Ghi chú</h4><p>${esc(it.note)}</p>`);
+  if(it.defs&&it.defs.length)L.push(`<h4>Định nghĩa tiếng Anh</h4><ul>${it.defs.map(d=>`<li><span class="dim">${esc(d.pos)}:</span> ${esc(d.def)}</li>`).join('')}</ul>`);
+  if(it.example)L.push(`<h4>Ví dụ</h4><p class="ex">${esc(it.example)}${it.exVi?`<br><span>${esc(it.exVi)}</span>`:''}</p>`);
+  L.push(`<div class="more" ${it.more?'':'hidden'}>${esc(it.more)}</div>`);
+  L.push(`<div class="acts"><button data-a="more">${it.more?'Giải thích lại':(it.context?'Giải thích thêm':'Giải thích bằng AI')}</button>${cached?'<button data-a="redo">Tra lại theo câu này</button>':''}</div>`);
+  L.push(`<p class="ok2">${note?esc(note)+' ':''}${cached?'Đã có trong sổ từ.':'Đã lưu vào sổ từ.'}</p>`);
+  pb.innerHTML=L.join('');
+}
+async function lookup(q,ctx,rect,force){
+  place(rect);
+  const nq=norm(q);
+  if(!force){
+    const hit=words.find(w=>norm(w.q)===nq||norm(w.term)===nq);
+    if(hit){hit._ctx=ctx;showItem(hit,true);return}
+  }
+  const my=++reqId;showLoading(q);
+  let r=null,note='';
+  if(hasAI()&&AIALL){try{r=await aiLookup(q,ctx)}catch(e){note=aiErr(e)+' Đang hiện bản tra miễn phí.'}}
+  if(!r){
+    try{r=await freeLookup(q,ctx)}
+    catch(e){if(my===reqId)pb.innerHTML=`<p class="err">Không tra được. Kiểm tra kết nối mạng rồi thử lại.</p>`;return}
+  }
+  const it=Object.assign({q,ctx,more:''},r);
+  it.id='w'+hash(norm(it.term));
+  const old=words.find(w=>w.id===it.id);
+  if(old&&old.more&&!force)it.more=old.more;
+  saveWord(it);
+  if(my===reqId)showItem(it,false,note);
+}
+async function explain(btn){
+  const it=cur;if(!it)return;
+  const box=pb.querySelector('.more');box.hidden=false;
+  if(!hasAI()){box.innerHTML='Cần key Gemini miễn phí để dùng phần này. <button data-a="open">Mở Cài đặt</button>';return}
+  box.textContent='Đang giải thích…';btn.disabled=true;
+  const p=`Bạn là mentor BA kiêm giáo viên tiếng Anh. Giải thích sâu hơn bằng tiếng Việt về "${it.term}" trong câu: "${it._ctx||it.ctx}".
+Viết theo các mục, mỗi mục bắt đầu bằng "• Tên mục:" và dài 1–3 câu:
+• Nghĩa trong câu này
+• Sắc thái và cách dùng
+• Cách BA và team dự án hay dùng (kèm 1–2 cụm từ hay đi cùng)
+• Từ gần nghĩa hoặc dễ nhầm
+• Hai câu ví dụ tiếng Anh, mỗi câu kèm bản dịch
+Không dùng markdown nào khác (không dấu sao, không #). Tổng dưới 200 từ.`;
+  try{
+    it.more=(await gemini(p,false)).replace(/\*\*/g,'');box.textContent=it.more;
+    const w=words.find(x=>x.id===it.id)||it;w.more=it.more;saveWord(w);
+    btn.textContent='Giải thích lại';
+  }catch(e){box.textContent=aiErr(e)}
+  btn.disabled=false;
+}
+pb.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const a=b.dataset.a;
+  if(a==='open'){$('#bSet').click();return}
+  if(!cur)return;
+  if(a==='say')say(cur);
+  else if(a==='more')explain(b);
+  else if(a==='redo'){const r=pop.getBoundingClientRect();lookup(cur.q||cur.term,cur._ctx||cur.ctx,{left:r.left,width:r.width,bottom:r.top-10},true)}
+});
+let audioEl=null;
+function say(it){
+  const t=it.type==='sentence'?(it.q||it.term):it.term;
+  if(it.audio&&it.type==='word'){try{audioEl=audioEl||new Audio();audioEl.src=it.audio;audioEl.play().catch(()=>tts(t));return}catch(_){}}
+  tts(t);
+}
+function tts(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const hide=()=>{pop.hidden=true};
+$('#px').onclick=hide;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open)hide()});
+
+/* ---------- selection ---------- */
+const docEl=$('#doc');
+let down=false,timer=0,last='';
+docEl.addEventListener('pointerdown',()=>{down=true});
+document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target))hide()});
+document.addEventListener('pointerup',()=>{if(down){down=false;sched(200)}});
+document.addEventListener('selectionchange',()=>{if(!down)sched(700)});
+function sched(ms){clearTimeout(timer);timer=setTimeout(check,ms)}
+function check(){
+  const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount)return;
+  const r=s.getRangeAt(0);
+  if(!docEl.contains(r.commonAncestorContainer))return;
+  let q=s.toString().replace(/\s+/g,' ').trim();
+  q=q.replace(/^[^\p{L}\p{N}]+/u,'').replace(/[^\p{L}\p{N}.?!')]+$/u,'');
+  if(!/\s/.test(q))q=q.replace(/[.?!')]+$/,'').replace(/^'+/,'').replace(/'s$/i,'');
+  if(!q||q.length>800)return;
+  const node=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+  const ln=node&&node.closest('.ln');
+  const ctx=ln?(ln.querySelector('.tx')||ln).textContent:q;
+  const key=q+'|'+ctx;
+  if(key===last&&!pop.hidden)return;
+  last=key;
+  lookup(q,ctx,r.getBoundingClientRect(),false);
+}
+
+/* ---------- vocab list ---------- */
+const open=new Set();
+const mean=w=>w.meaning||w.translation||w.context||'';
+const line=w=>`${w.term}${w.ipa?' '+w.ipa:''}${w.pos?' ('+w.pos+')':''}: ${mean(w)}`;
+const cell=s=>String(s||'').replace(/[\t\r\n]+/g,' ');
+const tsv=L=>['Từ/cụm\tPhiên âm\tTừ loại\tNghĩa\tNghĩa trong câu\tCâu gốc\tVí dụ'].concat(L.map(w=>[w.term,w.ipa,w.pos,mean(w),w.context||w.ctxVi,w.ctx,w.example].map(cell).join('\t'))).join('\n');
+function shown(){const f=norm($('#q').value);return words.filter(w=>!f||norm([w.term,w.meaning,w.translation,w.context].join(' ')).includes(f))}
+function renderList(){
+  document.querySelectorAll('#list details[open]').forEach(d=>open.add(d.closest('li').dataset.id));
+  const L=shown();
+  $('#cnt').textContent=words.length;
+  $('#list').innerHTML=L.length?L.map(w=>`<li data-id="${esc(w.id)}"><details${open.has(w.id)?' open':''}><summary><span class="w">${esc(w.term)}</span>${w.ipa?` <span class="ipa">${esc(w.ipa)}</span>`:''}<span class="m">${esc(mean(w))}</span></summary><div class="det">
+${w.pos?`<p><i>Từ loại:</i> ${esc(w.pos)}</p>`:''}${w.senses&&w.senses.length?`<p><i>Các nghĩa:</i> ${esc(w.senses.map(s=>s.pos+': '+s.terms.join(', ')).join(' · '))}</p>`:''}${w.translation&&w.meaning?`<p><i>Dịch:</i> ${esc(w.translation)}</p>`:''}${w.context?`<p><i>Trong câu:</i> ${esc(w.context)}</p>`:''}${w.ctx?`<p><i>Câu gốc:</i> ${esc(w.ctx)}</p>`:''}${w.ctxVi?`<p><i>Dịch câu:</i> ${esc(w.ctxVi)}</p>`:''}${w.note?`<p><i>Ghi chú:</i> ${esc(w.note)}</p>`:''}${w.example?`<p><i>Ví dụ:</i> ${esc(w.example)}${w.exVi?' — '+esc(w.exVi):''}</p>`:''}${w.more?`<p class="mo">${esc(w.more)}</p>`:''}
+</div></details><div class="ia"><button class="ic" data-a="copy" aria-label="Sao chép “${esc(w.term)}”">${IC.copy}</button><button class="ic" data-a="del" aria-label="Xóa “${esc(w.term)}”">${IC.del}</button></div></li>`).join('')
+  :`<li class="empty">${words.length?'Không có từ nào khớp.':'Chưa có từ nào. Bôi đen một từ trong hội thoại để bắt đầu.'}</li>`;
+  document.querySelectorAll('#list details').forEach(d=>d.addEventListener('toggle',()=>{const id=d.closest('li').dataset.id;d.open?open.add(id):open.delete(id)}));
+}
+$('#q').addEventListener('input',renderList);
+$('#list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const id=b.closest('li').dataset.id,w=words.find(x=>x.id===id);if(!w)return;
+  if(b.dataset.a==='del')delWord(id);else copy(line(w),'Đã sao chép “'+w.term+'”');
+});
+$('#cpList').onclick=()=>{const L=shown();if(!L.length)return toast('Sổ từ đang trống.');copy(L.map(line).join('\n'),`Đã sao chép ${L.length} từ`)};
+$('#cpTsv').onclick=()=>{const L=shown();if(!L.length)return toast('Sổ từ đang trống.');copy(tsv(L),`Đã sao chép ${L.length} dòng, dán được vào Excel hoặc Sheets`)};
+async function copy(t,msg){
+  try{await navigator.clipboard.writeText(t);$('#cpbox').hidden=true;toast(msg)}
+  catch(e){const b=$('#cpbox'),a=$('#cpta');a.value=t;b.hidden=false;a.focus();a.select()}
+}
+let tT=0,undoFn=null;
+function toast(m,undo){
+  $('#tt').textContent=m;undoFn=undo||null;$('#tu').hidden=!undo;$('#toast').hidden=false;
+  clearTimeout(tT);tT=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},undo?6000:2600);
+}
+$('#tu').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').hidden=true};
+renderList();
+}
+</script>
+</body>
+</html>
