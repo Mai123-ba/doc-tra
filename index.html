@@ -41,7 +41,7 @@ a{color:var(--acc)}
 <header class="top"><div class="in">
   <div>
     <h1>Đọc &amp; <span>tra</span></h1>
-    <p>Dán hội thoại tiếng Anh, bôi đen chỗ chưa hiểu để xem nghĩa, phiên âm và cách dùng. Từ nào đã tra cũng tự vào sổ.</p>
+    <p>Đọc hội thoại tiếng Anh, bôi đen chỗ chưa hiểu để xem nghĩa. Tạo hội thoại BA, ôn từ theo lịch và học theo lộ trình 8 tuần.</p>
   </div>
   <div class="st"><span><b id="dot"></b><span id="eng">Dịch miễn phí</span></span><button id="bSet">Cài đặt</button></div>
 </div></header>
@@ -65,7 +65,15 @@ a{color:var(--acc)}
 .hint b{color:var(--acc)}
 </style>
 <main class="wrap">
-<section id="reader" aria-label="Hội thoại">
+<div id="left">
+<nav class="tabs" role="tablist" aria-label="Chức năng">
+  <button role="tab" data-t="read" aria-selected="true">Đọc</button>
+  <button role="tab" data-t="gen" aria-selected="false">Tạo hội thoại</button>
+  <button role="tab" data-t="plan" aria-selected="false">Lộ trình</button>
+  <button role="tab" data-t="rev" aria-selected="false">Ôn từ <span id="dueN" hidden></span></button>
+  <button role="tab" data-t="tutor" aria-selected="false">Gia sư</button>
+</nav>
+<section id="reader" class="panel" aria-label="Hội thoại">
   <div class="bar">
     <button id="bEdit" class="pri">Dán hội thoại mới</button>
     <span class="tag" id="docTag"></span>
@@ -80,7 +88,59 @@ a{color:var(--acc)}
   </div>
   <p class="hint">Bôi đen <b>một từ</b>, <b>một cụm</b> hay <b>cả câu</b>, chờ nửa giây là có nghĩa. Muốn AI giải thích theo ngữ cảnh, thêm key Gemini miễn phí trong <b>Cài đặt</b>.</p>
   <div id="doc"></div>
+  <div id="notes"></div>
 </section>
+
+<section id="gen" class="panel" aria-label="Tạo hội thoại" hidden>
+  <h2>Tạo hội thoại BA</h2>
+  <p class="tag">Chọn tình huống, ngành và trình độ. Hội thoại tạo xong sẽ mở ở tab Đọc, kèm phần bài học: BA đã xử lý thế nào, giải pháp công nghệ trong đó và thuật ngữ.</p>
+  <div class="form">
+    <label>Tình huống<select id="gScen"></select></label>
+    <label>Ngành<select id="gInd"></select></label>
+    <label>Trình độ tiếng Anh<select id="gLvl"><option>B1</option><option>B2</option><option>C1</option></select></label>
+    <label>Độ dài<select id="gLen"><option value="12">Ngắn, khoảng 12 lượt lời</option><option value="18" selected>Vừa, khoảng 18 lượt</option><option value="24">Dài, khoảng 24 lượt</option></select></label>
+    <label class="wide">Công nghệ muốn đưa vào (không bắt buộc)<input id="gTech" type="text" maxlength="200" placeholder="Ví dụ: OCR, webhook, SSO, low-code"></label>
+  </div>
+  <div class="bar">
+    <button id="gAI" class="pri">Tạo bằng Gemini</button>
+    <button id="gCopy">Sao chép lời nhắc để dùng với Claude</button>
+  </div>
+  <p id="gMsg" class="tag" aria-live="polite"></p>
+  <details class="how"><summary>Muốn dùng Claude thay cho Gemini?</summary>
+    <ol>
+      <li>Bấm Sao chép lời nhắc ở trên.</li>
+      <li>Mở claude.ai, bắt đầu một cuộc trò chuyện mới, dán lời nhắc vào và gửi.</li>
+      <li>Khi Claude trả lời xong, chọn và sao chép toàn bộ câu trả lời.</li>
+      <li>Quay lại tab Đọc, bấm Dán hội thoại mới, dán vào và bấm Bắt đầu đọc. Trang tự tách phần hội thoại và phần ghi chú.</li>
+    </ol>
+  </details>
+</section>
+
+<section id="plan" class="panel" aria-label="Lộ trình" hidden>
+  <h2>Lộ trình 8 tuần</h2>
+  <p class="tag">Học BA và tiếng Anh ngành song song, mỗi tuần một chủ đề. Tích vào việc đã làm để theo dõi tiến độ. Tiến độ lưu trên trình duyệt này.</p>
+  <div class="form"><label>Trình độ tiếng Anh hiện tại<select id="pLvl"><option>B1</option><option>B2</option><option>C1</option></select></label></div>
+  <div id="prog" role="progressbar" aria-label="Tiến độ lộ trình" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progBar"></div></div>
+  <p class="tag" id="progTxt"></p>
+  <div id="weeks"></div>
+</section>
+
+<section id="rev" class="panel" aria-label="Ôn từ" hidden>
+  <h2>Ôn từ</h2>
+  <p class="tag" id="revStat"></p>
+  <div id="revBox"></div>
+</section>
+
+<section id="tutor" class="panel" aria-label="Gia sư" hidden>
+  <h2>Gia sư BA và tiếng Anh</h2>
+  <div class="form"><label>Chế độ<select id="tMode"><option value="qa">Hỏi đáp</option><option value="write">Chấm bài viết tiếng Anh</option><option value="role">Đóng vai khách hàng để luyện</option></select></label></div>
+  <div id="tNoKey" class="hint" hidden><b>Chưa có key Gemini.</b> Có hai cách dùng gia sư miễn phí:<br>1) Thêm key Gemini miễn phí trong <button id="tKey" type="button">Cài đặt</button> rồi chat ngay tại đây.<br>2) Dùng Claude có sẵn của bạn: bấm Sao chép hướng dẫn gia sư cho Claude (nút phía dưới), mở claude.ai, tạo một Project mới và dán vào phần hướng dẫn của Project. Từ đó mọi cuộc trò chuyện trong Project đó là gia sư của bạn.</div>
+  <div id="chat" role="log" aria-live="polite"></div>
+  <div class="chips" id="tChips"></div>
+  <form id="tForm"><textarea id="tIn" aria-label="Câu hỏi hoặc bài viết" placeholder="Gõ câu hỏi hoặc dán bài viết tiếng Anh. Bấm Ctrl+Enter để gửi."></textarea><button id="tSend" class="pri" type="submit">Gửi</button></form>
+  <div class="bar" style="margin-top:12px"><button id="tClear" type="button">Cuộc trò chuyện mới</button><button id="tCopySys" type="button">Sao chép hướng dẫn gia sư cho Claude</button></div>
+</section>
+</div>
 
 <style>
 #vocab{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
@@ -170,7 +230,8 @@ dialog .chk input{width:20px;height:20px;accent-color:#cf310b}
 <dialog id="set" aria-label="Cài đặt">
   <h2>Cài đặt</h2>
   <p class="tag">Không có key vẫn tra được: nghĩa từ Google Dịch, phiên âm và định nghĩa từ Free Dictionary. Key Gemini (miễn phí) thêm phần giải thích theo ngữ cảnh.</p>
-  <h3>AI giải thích (tùy chọn)</h3>
+  <h3>Gemini AI (tùy chọn)</h3>
+  <p>Key dùng cho: giải thích theo ngữ cảnh, tạo hội thoại BA và gia sư. Không có key thì các phần đó dùng Claude bằng cách sao chép lời nhắc.</p>
   <p>Lấy key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, dán vào dưới đây.</p>
   <label for="key">Gemini API key</label>
   <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
@@ -185,6 +246,71 @@ dialog .chk input{width:20px;height:20px;accent-color:#cf310b}
   <div class="row" style="justify-content:flex-end;margin-top:22px"><button id="bClose">Đóng</button></div>
 </dialog>
 
+<style>
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:22px;scrollbar-width:thin}
+.tabs button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;min-height:48px;padding:0 14px;color:var(--mute);font-size:16px}
+.tabs button:hover{border-color:transparent;border-bottom-color:var(--line)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+#dueN{display:inline-block;background:#cf310b;color:#fff;border-radius:99px;padding:0 8px;font-size:12px;line-height:1.6;margin-left:4px}
+#dueN[hidden]{display:none}
+details.how summary::after,.nt>summary::after{content:"▾";margin-left:8px;color:var(--acc)}
+.panel[hidden]{display:none}
+.panel h2{margin:0 0 6px;font-size:28px;line-height:1.15;font-weight:800}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:16px 0}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
+.form label{display:block;font-size:14px;font-weight:600}
+.form select,.form input{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;font-weight:400}
+.form .wide{grid-column:1/-1}
+details.how{margin-top:14px;font-size:15px}
+details.how summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+details.how ol{margin:4px 0 0;padding-left:22px}
+details.how li{margin:4px 0}
+#notes{max-width:72ch;margin-top:28px}
+.nt{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.nt>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:0 16px;font-weight:700}
+.ntb{padding:0 18px 14px;font-size:16px}
+.ntb h4{margin:16px 0 4px;font-size:13px;color:var(--acc);font-weight:700}
+.ntb p{margin:4px 0;line-height:1.6}
+.ntb p.li{padding-left:14px;position:relative}
+.ntb p.li::before{content:"–";position:absolute;left:0;color:var(--mute)}
+#prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+#progBar{height:100%;background:#cf310b;width:0;transition:width .3s}
+.wk{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:10px}
+.wk>summary{cursor:pointer;list-style:none;min-height:52px;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-weight:700}
+.wk>summary::-webkit-details-marker{display:none}
+.wk .cn{flex:none;font-weight:600;font-size:13px;color:#fff;background:#cf310b;border-radius:99px;padding:1px 10px}
+.wk .cn.done{background:#1d7a4a}
+.wb{padding:0 18px 16px;font-size:15px}
+.wb p{margin:0 0 6px}
+.wb h4{margin:14px 0 4px;font-size:13px;color:var(--mute);font-weight:600}
+.wb ul{margin:0;padding-left:18px}
+.wb li{margin:3px 0}
+.wb .ph span{color:var(--mute)}
+.wb label.tk{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:6px 0;cursor:pointer}
+.wb label.tk input{width:22px;height:22px;flex:none;accent-color:#cf310b;margin-top:2px}
+.wb .acts{margin-top:12px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:28px 22px;text-align:center;max-width:560px;margin:18px 0}
+.cterm{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.cipa{color:var(--acc);margin-top:6px}
+.cans{margin-top:18px;text-align:left}
+.cans .mean{font-size:20px;font-weight:600;margin:0 0 8px}
+.cans p{margin:6px 0;font-size:15px}
+.cans .dim,.cans i{color:var(--mute);font-style:normal}
+.card>.cans:only-of-type{text-align:center}
+.rt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.rt button{display:block;min-height:64px;padding:6px 4px;line-height:1.25}
+.rt small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+@media(max-width:480px){.rt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#chat{display:flex;flex-direction:column;gap:12px;margin:14px 0;max-height:60vh;overflow:auto;padding:4px}
+.bub{max-width:90%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;line-height:1.6;font-size:16px;overflow-wrap:anywhere}
+.bub.u{align-self:flex-end;background:var(--accbg);border-bottom-right-radius:4px}
+.bub.m{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chips button{min-height:40px;font-weight:500;font-size:14px;border-radius:99px;text-align:left}
+#tForm{display:flex;gap:10px;align-items:flex-end}
+#tIn{flex:1;min-height:84px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;resize:vertical}
+#tNoKey button{min-height:36px;margin:0 2px}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -210,8 +336,27 @@ Linh (BA): That's helpful. I'll capture these as business rules and send you a s
 Mark (Finance): Let's leave supplier onboarding out for now. That's a separate project.`;
 
 /* ---------- reading ---------- */
-let text=get('dt_text'),isSample=false;
-if(!text.trim()){text=SAMPLE;isSample=true}
+const SAMPLE_NOTES=`BA ĐÃ XỬ LÝ THẾ NÀO:
+- Mở đầu bằng mục tiêu buổi họp (Today I'd like to walk through…) để khách biết cuộc họp đi về đâu.
+- Dùng câu hỏi mở và hỏi số liệu (how many invoices, where do things get stuck) để tìm điểm nghẽn thật thay vì đoán.
+- Tóm tắt lại để xác nhận (So the pain point isn't… Is that a fair summary?). Đây là kỹ thuật kiểm tra mình đã hiểu đúng chưa.
+- Chưa nhảy vào giải pháp (Before we jump to solutions) mà hỏi tiếp về người có quyền duyệt và ngưỡng tiền, tức là thu thập quy tắc nghiệp vụ.
+- Chốt phạm vi sớm bằng câu hỏi về những gì nằm ngoài phạm vi (out of scope). Khách loại việc đưa nhà cung cấp vào hệ thống ra khỏi dự án này.
+GIẢI PHÁP CÔNG NGHỆ TRONG HỘI THOẠI:
+- OCR (nhận dạng ký tự quang học): tự đọc dữ liệu từ file PDF hóa đơn. Dùng khi hóa đơn nhiều và nhiều mẫu khác nhau. Hạn chế: vẫn cần người kiểm tra những trường máy đọc không chắc chắn.
+- Workflow phê duyệt có leo thang (escalation): tự nhắc và chuyển lên cấp trên khi quá hạn. Dùng khi nghẽn ở khâu duyệt. Hạn chế: phải chốt rõ quy tắc ủy quyền trước khi cấu hình.
+THUẬT NGỮ:
+- bottleneck: nút thắt cổ chai
+- turnaround: thời gian xử lý trọn một vòng
+- sign off: ký duyệt, đồng ý chính thức
+- out of scope: ngoài phạm vi
+- business rule: quy tắc nghiệp vụ
+- threshold: ngưỡng
+CÂU HỎI TỰ KIỂM TRA:
+- Vì sao Linh nói "Before we jump to solutions" rồi mới hỏi về quyền duyệt?
+- Mark nêu hai nhóm vấn đề nào, và theo Mark nhóm nào nghiêm trọng hơn?`;
+let text=get('dt_text'),isSample=false,notesTxt=get('dt_notes');
+if(!text.trim()){text=SAMPLE;isSample=true;notesTxt=SAMPLE_NOTES}
 function renderDoc(){
   const map={};let n=0;
   $('#doc').innerHTML=text.split(/\r?\n/).map(l=>{
@@ -224,15 +369,16 @@ function renderDoc(){
   }).join('');
   $('#docTag').textContent=isSample?'Đang hiện hội thoại mẫu. Dán hội thoại của bạn để thay.':'';
 }
-renderDoc();
+renderDoc();renderNotes();
 const ed=$('#ed'),ta=$('#ta');
-$('#bEdit').onclick=()=>{ed.hidden=!ed.hidden;if(!ed.hidden){ta.value=isSample?'':text;ta.focus()}};
+$('#bEdit').onclick=()=>{ed.hidden=!ed.hidden;if(!ed.hidden){ta.value=isSample?'':text+(notesTxt?'\n\n=== GHI CHÚ ===\n'+notesTxt:'');ta.focus()}};
 $('#bCancel').onclick=()=>{ed.hidden=true};
 $('#bClr').onclick=()=>{ta.value='';ta.focus()};
 $('#bGo').onclick=()=>{
   const v=ta.value.trim();if(!v){ta.focus();return}
-  text=v;isSample=false;put('dt_text',v);
-  ed.hidden=true;renderDoc();$('#doc').scrollIntoView({block:'start'});
+  const p=splitDoc(v);
+  setConv(p.dlg||v,p.notes);
+  ed.hidden=true;$('#doc').scrollIntoView({block:'start'});
 };
 
 /* ---------- storage ---------- */
@@ -298,7 +444,7 @@ $('#bKey').onclick=async()=>{
 $('#bExp').onclick=()=>{
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'doc-tra',v:1,words},null,1)],{type:'application/json'}));
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'doc-tra',v:2,words,plan:PLAN,lvl:LVL},null,1)],{type:'application/json'}));
   a.download=`so-tu-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 };
@@ -311,6 +457,7 @@ $('#fImp').onchange=async e=>{
     let n=0;const ids=new Map(words.map(w=>[w.id,w]));
     for(const w of arr){if(!w||!w.id||!w.term)continue;const o=ids.get(w.id);if(!o||(w.t||0)>(o.t||0)){ids.set(w.id,w);n++}}
     words=[...ids.values()].sort((a,b)=>(b.t||0)-(a.t||0));save();renderList();
+    if(j&&j.plan&&typeof j.plan==='object'){for(const k in j.plan)if(j.plan[k])PLAN[k]=true;put('dt_plan',JSON.stringify(PLAN))}
     toast(`Đã nhập ${n} từ`);
   }catch(_){toast('Tệp không đúng định dạng sổ từ.')}
   e.target.value='';
@@ -384,6 +531,18 @@ async function gemini(prompt,json){
   if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}
   const parts=((j.candidates||[])[0]||{}).content?.parts||[];
   return parts.filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+}
+async function geminiChat(msgs,system){
+  msgs=msgs.slice();while(msgs.length&&msgs[0].role!=='user')msgs.shift();
+  const body={contents:msgs.map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.text}]})),generationConfig:{temperature:.6}};
+  if(system)body.systemInstruction={parts:[{text:system}]};
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/${MODEL}:generateContent?key=${encodeURIComponent(KEY)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}
+  const parts=((j.candidates||[])[0]||{}).content?.parts||[];
+  const t=parts.filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+  if(!t)throw new Error('Gemini không trả lời (có thể bị chặn nội dung), hãy diễn đạt lại.');
+  return t;
 }
 function aiPrompt(q,ctx){
 return `Bạn là từ điển Anh–Việt cho một Business Analyst người Việt đang học tiếng Anh chuyên ngành.
@@ -505,7 +664,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open)hide()});
 /* ---------- selection ---------- */
 const docEl=$('#doc');
 let down=false,timer=0,last='';
-docEl.addEventListener('pointerdown',()=>{down=true});
+function scopeOf(n){const el=n&&(n.nodeType===1?n:n.parentElement);return el&&el.closest('#doc,#notes,#chat')}
+document.addEventListener('pointerdown',e=>{if(scopeOf(e.target))down=true});
 document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target))hide()});
 document.addEventListener('pointerup',()=>{if(down){down=false;sched(200)}});
 document.addEventListener('selectionchange',()=>{if(!down)sched(700)});
@@ -513,14 +673,14 @@ function sched(ms){clearTimeout(timer);timer=setTimeout(check,ms)}
 function check(){
   const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount)return;
   const r=s.getRangeAt(0);
-  if(!docEl.contains(r.commonAncestorContainer))return;
+  if(!scopeOf(r.commonAncestorContainer))return;
   let q=s.toString().replace(/\s+/g,' ').trim();
   q=q.replace(/^[^\p{L}\p{N}]+/u,'').replace(/[^\p{L}\p{N}.?!')]+$/u,'');
   if(!/\s/.test(q))q=q.replace(/[.?!')]+$/,'').replace(/^'+/,'').replace(/'s$/i,'');
   if(!q||q.length>800)return;
   const node=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
-  const ln=node&&node.closest('.ln');
-  const ctx=ln?(ln.querySelector('.tx')||ln).textContent:q;
+  const ln=node&&node.closest('.ln,.bub,p,li');
+  const ctx=ln?(ln.querySelector('.tx')||ln).textContent.slice(0,500):q;
   const key=q+'|'+ctx;
   if(key===last&&!pop.hidden)return;
   last=key;
@@ -537,7 +697,7 @@ function shown(){const f=norm($('#q').value);return words.filter(w=>!f||norm([w.
 function renderList(){
   document.querySelectorAll('#list details[open]').forEach(d=>open.add(d.closest('li').dataset.id));
   const L=shown();
-  $('#cnt').textContent=words.length;
+  $('#cnt').textContent=words.length;updDue();
   $('#list').innerHTML=L.length?L.map(w=>`<li data-id="${esc(w.id)}"><details${open.has(w.id)?' open':''}><summary><span class="w">${esc(w.term)}</span>${w.ipa?` <span class="ipa">${esc(w.ipa)}</span>`:''}<span class="m">${esc(mean(w))}</span></summary><div class="det">
 ${w.pos?`<p><i>Từ loại:</i> ${esc(w.pos)}</p>`:''}${w.senses&&w.senses.length?`<p><i>Các nghĩa:</i> ${esc(w.senses.map(s=>s.pos+': '+s.terms.join(', ')).join(' · '))}</p>`:''}${w.translation&&w.meaning?`<p><i>Dịch:</i> ${esc(w.translation)}</p>`:''}${w.context?`<p><i>Trong câu:</i> ${esc(w.context)}</p>`:''}${w.ctx?`<p><i>Câu gốc:</i> ${esc(w.ctx)}</p>`:''}${w.ctxVi?`<p><i>Dịch câu:</i> ${esc(w.ctxVi)}</p>`:''}${w.note?`<p><i>Ghi chú:</i> ${esc(w.note)}</p>`:''}${w.example?`<p><i>Ví dụ:</i> ${esc(w.example)}${w.exVi?' — '+esc(w.exVi):''}</p>`:''}${w.more?`<p class="mo">${esc(w.more)}</p>`:''}
 </div></details><div class="ia"><button class="ic" data-a="copy" aria-label="Sao chép “${esc(w.term)}”">${IC.copy}</button><button class="ic" data-a="del" aria-label="Xóa “${esc(w.term)}”">${IC.del}</button></div></li>`).join('')
@@ -554,7 +714,7 @@ $('#cpList').onclick=()=>{const L=shown();if(!L.length)return toast('Sổ từ �
 $('#cpTsv').onclick=()=>{const L=shown();if(!L.length)return toast('Sổ từ đang trống.');copy(tsv(L),`Đã sao chép ${L.length} dòng, dán được vào Excel hoặc Sheets`)};
 async function copy(t,msg){
   try{await navigator.clipboard.writeText(t);$('#cpbox').hidden=true;toast(msg)}
-  catch(e){const b=$('#cpbox'),a=$('#cpta');a.value=t;b.hidden=false;a.focus();a.select()}
+  catch(e){const b=$('#cpbox'),a=$('#cpta');a.value=t;b.hidden=false;b.scrollIntoView({block:'center'});a.focus();a.select()}
 }
 let tT=0,undoFn=null;
 function toast(m,undo){
@@ -562,6 +722,324 @@ function toast(m,undo){
   clearTimeout(tT);tT=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},undo?6000:2600);
 }
 $('#tu').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').hidden=true};
+/* ===== tabs ===== */
+const TABS=['read','gen','plan','rev','tutor'],PID={read:'reader',gen:'gen',plan:'plan',rev:'rev',tutor:'tutor'};
+function go(t){
+  if(!TABS.includes(t))t='read';
+  TABS.forEach(k=>{
+    $('#'+PID[k]).hidden=k!==t;
+    document.querySelector('.tabs [data-t="'+k+'"]').setAttribute('aria-selected',k===t?'true':'false');
+  });
+  hide();
+  if(t==='gen')initGen();
+  if(t==='plan')renderPlan();
+  if(t==='rev')startReview();
+  if(t==='tutor')renderTutor();
+  $('.tabs').scrollIntoView({block:'start'});
+}
+$('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)go(b.dataset.t)});
+
+/* ===== level ===== */
+let LVL=get('dt_lvl')||'B2';
+function setLvl(v){LVL=v;put('dt_lvl',v);$('#gLvl').value=v;$('#pLvl').value=v}
+$('#gLvl').onchange=e=>setLvl(e.target.value);
+$('#pLvl').onchange=e=>setLvl(e.target.value);
+setLvl(LVL);
+
+/* ===== conversation + notes ===== */
+function splitDoc(raw){
+  raw=String(raw).normalize('NFC');
+  const m=raw.match(/^[ \t]*={2,}[ \t]*(?:GHI CHÚ|GHI CHU|NOTES?)[ \t]*={2,}[ \t]*$/im);
+  if(!m)return {dlg:raw.trim(),notes:''};
+  return {dlg:raw.slice(0,m.index).trim(),notes:raw.slice(m.index+m[0].length).trim()};
+}
+function notesHtml(t){
+  return t.replace(/\*\*/g,'').split(/\r?\n/).map(l=>{
+    const s=l.trim();if(!s)return '';
+    if(s.length>=5&&s.length<70&&s===s.toUpperCase()&&/\p{L}/u.test(s))return `<h4>${esc(s.replace(/:$/,''))}</h4>`;
+    const b=s.match(/^[-•*]\s+(.*)$/);
+    return b?`<p class="li">${esc(b[1])}</p>`:`<p>${esc(s)}</p>`;
+  }).join('');
+}
+function renderNotes(){
+  const el=$('#notes');
+  el.innerHTML=notesTxt.trim()?`<details class="nt"><summary>Bài học BA, giải pháp và thuật ngữ (mở sau khi đọc xong)</summary><div class="ntb">${notesHtml(notesTxt)}</div></details>`:'';
+}
+function setConv(d,n){
+  text=d;notesTxt=n||'';isSample=false;put('dt_text',text);put('dt_notes',notesTxt);
+  renderDoc();renderNotes();
+}
+
+/* ===== tạo hội thoại ===== */
+const SCEN=[
+{id:'disc',label:'Khảo sát yêu cầu với khách hàng',hint:'BA phỏng vấn người dùng nghiệp vụ để hiểu vấn đề, số liệu và mục tiêu.'},
+{id:'asis',label:'Workshop làm rõ quy trình hiện tại (as-is)',hint:'BA dẫn dắt workshop vẽ lại quy trình hiện tại, tìm điểm nghẽn và nguyên nhân gốc.'},
+{id:'story',label:'Làm rõ user story và tiêu chí chấp nhận',hint:'BA, product owner và developer thống nhất user story, acceptance criteria dạng Given/When/Then và các trường hợp biên.'},
+{id:'sprint',label:'Backlog refinement và sprint planning',hint:'BA cùng team Agile ước lượng, chia nhỏ story, xác định phụ thuộc và rủi ro.'},
+{id:'cr',label:'Xử lý yêu cầu thay đổi và scope creep',hint:'Khách đề nghị thêm tính năng sát ngày chốt, BA phân tích ảnh hưởng và thương lượng phạm vi.'},
+{id:'integ',label:'Tích hợp hệ thống (API, webhook, hóa đơn điện tử, thanh toán)',hint:'BA làm rõ luồng dữ liệu giữa hai hệ thống, định dạng, xử lý lỗi và đối soát cùng đội kỹ thuật của đối tác.'},
+{id:'buy',label:'Chọn giải pháp: mua, thuê hay tự làm',hint:'BA so sánh các phương án và nhà cung cấp theo tiêu chí, chi phí và rủi ro cùng bên đặt hàng.'},
+{id:'uat',label:'UAT và xử lý lỗi với khách hàng',hint:'BA điều phối kiểm thử chấp nhận, phân loại lỗi theo mức độ và ưu tiên, thống nhất tiêu chí ký duyệt.'},
+{id:'migr',label:'Chuyển đổi dữ liệu và go-live',hint:'BA, developer và khách bàn kế hoạch chuyển dữ liệu từ hệ thống cũ, kiểm tra sau chuyển và phương án quay lui.'},
+{id:'exec',label:'Trình bày đề xuất và business case cho lãnh đạo',hint:'BA trình bày vấn đề, giải pháp đề xuất, chi phí, lợi ích, rủi ro và xin quyết định.'},
+{id:'perm',label:'Thiết kế phân quyền và luồng phê duyệt',hint:'BA làm rõ vai trò, ngưỡng phê duyệt, ủy quyền, ngoại lệ và nhật ký kiểm toán.'},
+{id:'auto',label:'Tự động hóa quy trình thủ công (OCR, RPA, AI)',hint:'BA đánh giá việc nào nên tự động hóa, công nghệ nào hợp lý và hạn chế thực tế.'}
+];
+const IND=['Chung (không nêu ngành)','Bán lẻ','Thương mại điện tử','Logistics và kho vận','Ngân hàng và tài chính','Bảo hiểm','Y tế','Sản xuất','Giáo dục','Nhân sự và tuyển dụng'];
+let genInit=false;
+function initGen(){
+  if(!genInit){
+    genInit=true;
+    $('#gScen').innerHTML=SCEN.map(s=>`<option value="${s.id}">${esc(s.label)}</option>`).join('');
+    $('#gInd').innerHTML=IND.map(s=>`<option>${esc(s)}</option>`).join('');
+  }
+  $('#gLvl').value=LVL;
+}
+function openGen(id,tech){go('gen');$('#gScen').value=id;$('#gTech').value=tech||''}
+function genPrompt(){
+  const sc=SCEN.find(s=>s.id===$('#gScen').value)||SCEN[0];
+  const ind=$('#gInd').value,lvl=$('#gLvl').value,len=$('#gLen').value,tech=$('#gTech').value.trim();
+  return `Bạn là một business analyst (BA) giàu kinh nghiệm triển khai phần mềm thực tế, đồng thời là giáo viên tiếng Anh chuyên ngành.
+Hãy viết MỘT hội thoại tiếng Anh để người học Việt Nam luyện đọc và học cách làm việc của BA.
+
+Tình huống: ${sc.label}. ${sc.hint}
+Ngành: ${ind}
+Trình độ tiếng Anh của người học: ${lvl}. Dùng từ vựng và cấu trúc câu phù hợp trình độ này, giọng nói tự nhiên như đồng nghiệp đi làm.
+Độ dài: khoảng ${len} lượt lời.${tech?'\nCông nghệ cần đưa vào hội thoại: '+tech+'.':''}
+
+Yêu cầu nội dung:
+- Có 2 đến 4 người nói, mỗi người có tên và vai trò rõ ràng. Nhân vật BA thể hiện kỹ năng nghề thật: câu hỏi mở, hỏi số liệu, tóm tắt để xác nhận, tách vấn đề khỏi giải pháp, chốt phạm vi, ghi nhận quy tắc nghiệp vụ, hẹn bước tiếp theo.
+- Chỉ nhắc giải pháp và công nghệ có thật, đang được dùng phổ biến (ví dụ OCR, RPA, API và webhook, SSO, low-code, workflow engine, cổng thanh toán). Không bịa tên sản phẩm hoặc tính năng. Nếu không chắc một chi tiết kỹ thuật thì nói chung chung thay vì đoán.
+- Số liệu và chi tiết nghiệp vụ hợp lý như một dự án thật, có điểm vướng và có điểm chưa thống nhất.
+
+Định dạng đầu ra: đúng từng dòng như dưới đây, không lời dẫn, không markdown, không dấu sao.
+# Tiêu đề tiếng Anh ngắn
+Tên (Vai trò): lời thoại
+Tên (Vai trò): lời thoại
+(mỗi lượt lời một dòng, tiếp tục cho đủ độ dài)
+=== GHI CHÚ ===
+BA ĐÃ XỬ LÝ THẾ NÀO:
+- 4 đến 6 gạch đầu dòng bằng tiếng Việt. Mỗi gạch trích một cụm tiếng Anh ngắn trong hội thoại rồi giải thích kỹ thuật BA đằng sau.
+GIẢI PHÁP CÔNG NGHỆ TRONG HỘI THOẠI:
+- Tên giải pháp: dùng khi nào, hạn chế hoặc rủi ro thực tế (tiếng Việt).
+THUẬT NGỮ:
+- thuật ngữ tiếng Anh: nghĩa tiếng Việt (8 đến 12 mục)
+CÂU HỎI TỰ KIỂM TRA:
+- 4 câu hỏi tiếng Việt về nội dung hội thoại`;
+}
+$('#gCopy').onclick=()=>copy(genPrompt(),'Đã sao chép lời nhắc. Dán vào một cuộc trò chuyện mới của Claude.');
+$('#gAI').onclick=async()=>{
+  const m=$('#gMsg'),b=$('#gAI');
+  if(!hasAI()){m.textContent='Chưa có key Gemini. Bấm Cài đặt ở đầu trang để thêm key miễn phí, hoặc bấm Sao chép lời nhắc rồi dán vào Claude.';return}
+  b.disabled=true;m.textContent='Đang tạo, khoảng 10 đến 30 giây…';
+  try{
+    const raw=(await gemini(genPrompt(),false)).replace(/```[a-z]*\n?/gi,'').replace(/\*\*/g,'').trim();
+    const p=splitDoc(raw);
+    if(p.dlg.split(/\r?\n/).filter(l=>l.trim()).length<5)throw new Error('Kết quả không đúng định dạng, hãy bấm tạo lại.');
+    setConv(p.dlg,p.notes);m.textContent='';go('read');toast('Đã tạo hội thoại mới');
+  }catch(e){m.textContent=e.status?aiErr(e):e.name==='TypeError'?'Không kết nối được tới Gemini, kiểm tra mạng.':(e.message||'Lỗi không rõ')}
+  b.disabled=false;
+};
+
+/* ===== lộ trình ===== */
+let PLAN={};try{PLAN=JSON.parse(get('dt_plan')||'{}')||{}}catch(e){PLAN={}}
+const TK=(spec)=>["Tạo 2 hội thoại theo tình huống của tuần này (nút bên dưới), đọc và bôi đen tra các từ chưa biết.","Lưu các cụm tiếng Anh của tuần vào sổ từ và ôn từ ít nhất 3 buổi.",spec,"Hỏi gia sư ít nhất 3 câu về nội dung tuần này."];
+const WEEKS=[
+{t:"Tuần 1: Khảo sát yêu cầu",scen:"disc",tech:"",goal:"Biết chuẩn bị và dẫn dắt một buổi phỏng vấn khảo sát, nghe ra vấn đề thật thay vì giải pháp khách tự nghĩ sẵn.",
+ ba:["Bên liên quan (stakeholder) và ai cần được hỏi","Phỏng vấn, workshop, quan sát: khi nào dùng cái nào","Câu hỏi mở và câu hỏi đào sâu (5 Why)","Biên bản họp và bảng xác nhận yêu cầu gửi lại khách"],
+ ph:[["Could you walk me through…?","Anh/chị có thể dẫn tôi đi qua … được không?"],["What's the biggest pain point?","Điểm vướng lớn nhất là gì?"],["Just to confirm, …","Để xác nhận lại, …"],["Let me summarize what I heard.","Để tôi tóm tắt lại những gì tôi nghe được."],["Who else should we involve?","Còn ai nữa nên được mời tham gia?"],["What happens if that fails?","Chuyện gì xảy ra nếu bước đó thất bại?"]],
+ tasks:TK("Viết 6 câu hỏi khảo sát bằng tiếng Anh cho một quy trình bạn biết rõ (ví dụ duyệt chi phí), rồi gửi cho gia sư ở chế độ Chấm bài viết."),
+ q:"Giải thích cách chuẩn bị một buổi phỏng vấn khảo sát yêu cầu: mục tiêu, danh sách câu hỏi, cách ghi chép và gửi xác nhận sau họp."},
+{t:"Tuần 2: Quy trình hiện tại và nguyên nhân gốc",scen:"asis",tech:"",goal:"Mô tả được quy trình hiện tại theo vai trò, chỉ ra điểm nghẽn bằng số liệu và tìm nguyên nhân gốc.",
+ ba:["Vẽ quy trình theo vai trò (swimlane, BPMN cơ bản)","Điểm nghẽn, việc thủ công, việc lặp lại","Nguyên nhân gốc: 5 Why, xương cá","Đo bằng số liệu: khối lượng, thời gian xử lý, tỷ lệ lỗi"],
+ ph:[["bottleneck","nút thắt cổ chai"],["manual workaround","cách xoay xở thủ công"],["hand off to…","chuyển giao cho …"],["turnaround time","thời gian xử lý trọn một vòng"],["root cause","nguyên nhân gốc"],["end to end","từ đầu đến cuối"]],
+ tasks:TK("Mô tả bằng tiếng Anh (8 đến 10 câu) một quy trình thủ công bạn từng gặp, nêu điểm nghẽn và nguyên nhân gốc."),
+ q:"Phân biệt triệu chứng và nguyên nhân gốc trong phân tích quy trình. Cho ví dụ dùng 5 Why với quy trình duyệt hóa đơn."},
+{t:"Tuần 3: User story và tiêu chí chấp nhận",scen:"story",tech:"",goal:"Viết được user story rõ ràng, đủ nhỏ, kèm tiêu chí chấp nhận mà developer và tester đọc là hiểu.",
+ ba:["Cấu trúc user story: As a / I want / so that","INVEST: tiêu chí của một story tốt","Acceptance criteria dạng Given/When/Then","Chia nhỏ story, ranh giới giữa epic và story","Backlog refinement"],
+ ph:[["As a …, I want …, so that …","Với vai trò …, tôi muốn …, để …"],["acceptance criteria","tiêu chí chấp nhận"],["Given … when … then …","Cho trước …, khi …, thì …"],["edge case","trường hợp biên"],["Is this story small enough?","Story này đã đủ nhỏ chưa?"],["definition of done","định nghĩa hoàn thành"]],
+ tasks:TK("Viết 3 user story bằng tiếng Anh cho chức năng đặt lại mật khẩu, mỗi story có 3 tiêu chí Given/When/Then, rồi nhờ gia sư chấm."),
+ q:"Cho tôi ví dụ user story tốt và xấu, giải thích từng chữ trong INVEST."},
+{t:"Tuần 4: Phạm vi và yêu cầu thay đổi",scen:"cr",tech:"",goal:"Giữ được phạm vi dự án: biết nói không lịch sự, phân tích ảnh hưởng của thay đổi và ghi nhận quyết định.",
+ ba:["Phạm vi, ngoài phạm vi, giả định, ràng buộc","Scope creep và cách xử lý","Quy trình change request: ghi nhận, đánh giá ảnh hưởng, duyệt","Ưu tiên theo MoSCoW","Đánh đổi giữa phạm vi, thời gian và chi phí"],
+ ph:[["out of scope","ngoài phạm vi"],["scope creep","phạm vi phình dần"],["change request","yêu cầu thay đổi"],["impact analysis","phân tích ảnh hưởng"],["trade-off","sự đánh đổi"],["nice to have","có thì tốt"],["Let's park that for phase two.","Hãy để việc đó sang giai đoạn hai."]],
+ tasks:TK("Viết email tiếng Anh (khoảng 120 từ) từ chối lịch sự một yêu cầu ngoài phạm vi và đề xuất đưa vào giai đoạn sau."),
+ q:"Hướng dẫn phân tích ảnh hưởng của một change request: cần xem xét những gì (phạm vi, lịch, chi phí, kiểm thử, dữ liệu)."},
+{t:"Tuần 5: Tích hợp hệ thống và API",scen:"integ",tech:"REST API, webhook",goal:"Hiểu đủ về API và webhook để làm việc với đội kỹ thuật và đối tác, đặc tả được luồng tích hợp ở mức nghiệp vụ.",
+ ba:["API là gì, REST và JSON ở mức BA cần hiểu","Mã trạng thái, xác thực, giới hạn số lần gọi","Webhook và xử lý bất đồng bộ","Idempotency (gọi lặp không gây trùng) và đối soát","Đặc tả tích hợp mức nghiệp vụ: dữ liệu, sự kiện, lỗi"],
+ ph:[["endpoint","điểm cuối của API, địa chỉ để gọi"],["payload","dữ liệu gửi kèm trong một yêu cầu"],["webhook","cơ chế hệ thống gọi ngược để báo sự kiện"],["authentication","xác thực"],["rate limit","giới hạn số lần gọi"],["reconcile","đối soát"],["retry","gọi lại khi lỗi"]],
+ tasks:TK("Mô tả bằng tiếng Anh luồng: khách thanh toán, cổng thanh toán báo về hệ thống bằng webhook, hệ thống cập nhật đơn hàng. Nêu 3 tình huống lỗi."),
+ q:"Giải thích API, webhook và idempotency cho người không biết lập trình bằng ví dụ thanh toán online."},
+{t:"Tuần 6: Chọn giải pháp công nghệ",scen:"buy",tech:"OCR, RPA, low-code",goal:"So sánh được các phương án công nghệ một cách có căn cứ và trình bày đề xuất kèm chi phí, lợi ích, rủi ro.",
+ ba:["Mua, thuê (SaaS) hay tự làm","Tiêu chí đánh giá nhà cung cấp, chấm điểm có trọng số","Công nghệ hay gặp: OCR, RPA, low-code, SSO, workflow, chatbot và AI","Business case: chi phí, lợi ích, ROI, thời gian hoàn vốn","Rủi ro và phương án dự phòng"],
+ ph:[["build versus buy","tự xây hay mua"],["vendor lock-in","bị phụ thuộc nhà cung cấp"],["total cost of ownership","tổng chi phí sở hữu"],["proof of concept","bản chứng minh tính khả thi"],["return on investment","lợi tức đầu tư"],["scalable","có khả năng mở rộng"],["off-the-shelf","sản phẩm có sẵn"]],
+ tasks:TK("Lập bảng so sánh 3 phương án (mua, thuê, tự làm) cho một nhu cầu bạn chọn và viết 5 câu tiếng Anh đề xuất phương án."),
+ q:"So sánh OCR, RPA và low-code: mỗi loại giải quyết vấn đề gì, hạn chế thực tế là gì, khi nào không nên dùng."},
+{t:"Tuần 7: Kiểm thử, UAT và go-live",scen:"uat",tech:"",goal:"Điều phối được kiểm thử chấp nhận, phân loại lỗi hợp lý và chuẩn bị chuyển sang hệ thống mới an toàn.",
+ ba:["Kiểm thử chức năng, hồi quy, UAT: ai làm gì","Ghi và phân loại lỗi (mức độ nghiêm trọng, mức ưu tiên)","Chuyển đổi dữ liệu và kiểm tra sau chuyển","Kế hoạch go-live, quay lui, hỗ trợ sau triển khai","Đào tạo người dùng cuối"],
+ ph:[["user acceptance testing","kiểm thử chấp nhận của người dùng"],["regression","hồi quy, lỗi cũ tái xuất hiện"],["severity and priority","mức độ nghiêm trọng và mức ưu tiên"],["data migration","chuyển đổi dữ liệu"],["cutover","chuyển sang hệ thống mới"],["rollback","quay lui về bản cũ"],["sign-off","ký duyệt chính thức"]],
+ tasks:TK("Viết một bug report bằng tiếng Anh gồm: tiêu đề, bước tái hiện, kết quả thực tế, kết quả mong đợi, mức độ nghiêm trọng."),
+ q:"Phân biệt severity và priority của lỗi, cho 4 ví dụ cụ thể."},
+{t:"Tuần 8: Trình bày và ôn tập tổng hợp",scen:"exec",tech:"",goal:"Kể được câu chuyện dự án cho lãnh đạo và ôn lại toàn bộ chuỗi công việc của một BA.",
+ ba:["Kể câu chuyện dự án: vấn đề, giải pháp, lợi ích, rủi ro, điều cần quyết định","Trình bày kết quả khảo sát và đề xuất","Họp rút kinh nghiệm (retrospective)","Ôn lại: khảo sát, user story, phạm vi, tích hợp, UAT"],
+ ph:[["key takeaway","ý chính cần nhớ"],["the ask","điều cần lãnh đạo quyết định"],["mitigate a risk","giảm thiểu rủi ro"],["lessons learned","bài học kinh nghiệm"],["next steps","các bước tiếp theo"],["I'd recommend…","Tôi đề xuất …"]],
+ tasks:TK("Soạn bài trình bày 2 phút bằng tiếng Anh cho lãnh đạo về một đề xuất cải tiến, đọc to lên và gửi gia sư chấm ở chế độ Chấm bài viết."),
+ q:"Hãy đóng vai CEO và hỏi tôi 5 câu hỏi khó về đề xuất dự án để tôi luyện trả lời."}
+];
+const wkCount=i=>WEEKS[i].tasks.reduce((n,_,j)=>n+(PLAN['w'+i+'t'+j]?1:0),0);
+function curWeek(){const i=WEEKS.findIndex((w,k)=>wkCount(k)<w.tasks.length);return WEEKS[i<0?WEEKS.length-1:i]}
+function renderPlan(){
+  setLvl(LVL);
+  const had=document.querySelectorAll('#weeks details');
+  let po;
+  if(had.length)po=new Set([...document.querySelectorAll('#weeks details[open]')].map(d=>+d.dataset.i));
+  else{const f=WEEKS.findIndex((w,i)=>wkCount(i)<w.tasks.length);po=new Set([f<0?0:f])}
+  $('#weeks').innerHTML=WEEKS.map((w,i)=>`<details class="wk" data-i="${i}"${po.has(i)?' open':''}><summary><span>${esc(w.t)}</span><span class="cn"></span></summary><div class="wb">
+<p>${esc(w.goal)}</p>
+<h4>Kiến thức BA</h4><ul>${w.ba.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h4>Cụm tiếng Anh cần nắm</h4><ul class="ph">${w.ph.map(p=>`<li>${esc(p[0])} <span>– ${esc(p[1])}</span></li>`).join('')}</ul>
+<h4>Việc cần làm trong tuần</h4>${w.tasks.map((t,j)=>`<label class="tk"><input type="checkbox" data-k="w${i}t${j}"${PLAN['w'+i+'t'+j]?' checked':''}><span>${esc(t)}</span></label>`).join('')}
+<div class="acts bar"><button class="pri" data-a="gen" data-i="${i}">Tạo hội thoại cho tuần này</button><button data-a="phr" data-i="${i}">Thêm cụm vào sổ từ</button><button data-a="ask" data-i="${i}">Hỏi gia sư</button></div></div></details>`).join('');
+  updPlan();
+}
+function updPlan(){
+  let tot=0,dn=0;
+  document.querySelectorAll('#weeks details').forEach(d=>{
+    const i=+d.dataset.i,c=wkCount(i),n=WEEKS[i].tasks.length;tot+=n;dn+=c;
+    const b=d.querySelector('.cn');b.textContent=c+'/'+n;b.classList.toggle('done',c===n);
+  });
+  const pc=tot?Math.round(dn/tot*100):0;
+  $('#progBar').style.width=pc+'%';$('#prog').setAttribute('aria-valuenow',pc);
+  $('#progTxt').textContent=`Đã xong ${dn} trên ${tot} việc`;
+}
+function addPhrases(i){
+  let n=0;
+  for(const [en,vi] of WEEKS[i].ph){
+    const id='w'+hash(norm(en));
+    if(words.some(w=>w.id===id))continue;
+    words.unshift({id,q:en,term:en,type:'phrase',ipa:'',pos:'cụm từ',meaning:vi,context:'',translation:'',note:'Từ lộ trình: '+WEEKS[i].t,example:'',exVi:'',ctx:'',more:'',t:Date.now()});n++;
+  }
+  save();renderList();toast(n?`Đã thêm ${n} cụm vào sổ từ`:'Các cụm này đã có trong sổ từ');
+}
+let pendingQ='';
+$('#weeks').addEventListener('change',e=>{
+  const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+  if(e.target.checked)PLAN[k]=true;else delete PLAN[k];
+  put('dt_plan',JSON.stringify(PLAN));updPlan();
+});
+$('#weeks').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const i=+b.dataset.i,a=b.dataset.a;
+  if(a==='gen')openGen(WEEKS[i].scen,WEEKS[i].tech);
+  else if(a==='phr')addPhrases(i);
+  else if(a==='ask'){pendingQ=WEEKS[i].q;$('#tMode').value='qa';go('tutor')}
+});
+
+/* ===== ôn từ ===== */
+const rv={q:[],cur:null,shown:false,n:0};
+const dueList=()=>{const now=Date.now();return words.filter(w=>(w.due||0)<=now).sort((a,b)=>(a.due||0)-(b.due||0))};
+function updDue(){const n=dueList().length,e=$('#dueN');e.textContent=n>99?'99+':String(n);e.hidden=!n}
+function calc(w,g){
+  const now=Date.now();let ease=w.ease||2.5,ivl=w.ivl||0,due;
+  if(g===0){ivl=0;ease=Math.max(1.3,ease-.2);due=now+10*60000}
+  else{
+    if(g===1){ivl=Math.max(1,ivl*1.2);ease=Math.max(1.3,ease-.15)}
+    else if(g===2){ivl=ivl<1?1:ivl*ease}
+    else{ivl=ivl<1?3:ivl*ease*1.3;ease+=.15}
+    due=now+ivl*864e5;
+  }
+  return {ivl,ease,due};
+}
+function fmt(ms){
+  const m=ms/60000;if(m<60)return Math.max(1,Math.round(m))+' phút';
+  const h=m/60;if(h<24)return Math.round(h)+' giờ';
+  const d=h/24;if(d<30)return Math.round(d)+' ngày';
+  return Math.round(d/30)+' tháng';
+}
+function startReview(){rv.q=dueList().slice(0,30);rv.n=0;nextCard()}
+function nextCard(){rv.cur=rv.q.shift()||null;rv.shown=false;renderReview()}
+function renderReview(){
+  const box=$('#revBox'),w=rv.cur,due=dueList().length;
+  $('#revStat').textContent=`Tổng ${words.length} từ · đến hạn ${due} · đã ôn trong lần này ${rv.n}`;
+  if(!words.length){box.innerHTML='<p class="hint">Sổ từ đang trống. Qua tab Đọc, bôi đen vài từ rồi quay lại đây.</p>';return}
+  if(!w){
+    const nxt=words.map(x=>x.due||0).filter(d=>d>Date.now()).sort((a,b)=>a-b)[0];
+    box.innerHTML=`<div class="card"><div class="cterm">Xong rồi</div><p>${rv.n?'Bạn đã ôn '+rv.n+' từ.':'Hiện chưa có từ nào đến hạn.'}${nxt?' Từ tiếp theo đến hạn sau '+fmt(nxt-Date.now())+'.':''}</p>${due?`<button class="pri" data-r="more">Ôn tiếp (${due} từ)</button>`:''}</div>`;
+    return;
+  }
+  box.innerHTML=`<div class="card"><div class="cterm">${esc(w.term)}</div>${w.ipa?`<div class="cipa">${esc(w.ipa)}</div>`:''}
+<div class="bar" style="justify-content:center;margin:10px 0 0"><button class="ic" data-r="say" aria-label="Nghe phát âm">${IC.say}</button></div>
+${rv.shown?`<div class="cans"><p class="mean">${esc(mean(w))}</p>${w.pos?`<p class="dim">${esc(w.pos)}</p>`:''}${w.context?`<p><i>Trong câu:</i> ${esc(w.context)}</p>`:''}${w.ctx?`<p><i>Câu gốc:</i> ${esc(w.ctx)}</p>`:''}${w.example?`<p><i>Ví dụ:</i> ${esc(w.example)}</p>`:''}</div>
+<div class="rt">${['Quên','Khó','Nhớ','Dễ'].map((l,g)=>`<button data-g="${g}">${l}<small>${fmt(calc(w,g).due-Date.now())}</small></button>`).join('')}</div>`
+:`<div class="cans" style="text-align:center"><button class="pri" data-r="show">Hiện đáp án (Space)</button></div>`}</div>`;
+  if(rv.shown){const b=box.querySelector('[data-g="2"]');if(b)b.focus({preventScroll:true})}
+}
+function rate(w,g){
+  const r=calc(w,g);w.ivl=r.ivl;w.ease=r.ease;w.due=r.due;w.rv=(w.rv||0)+1;save();
+  rv.n++;if(g===0)rv.q.push(w);updDue();nextCard();
+}
+$('#revBox').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.g!==undefined&&rv.cur)rate(rv.cur,+b.dataset.g);
+  else if(b.dataset.r==='show'){rv.shown=true;renderReview()}
+  else if(b.dataset.r==='say'&&rv.cur)say(rv.cur);
+  else if(b.dataset.r==='more')startReview();
+});
+document.addEventListener('keydown',e=>{
+  if($('#rev').hidden||dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const tg=e.target.tagName;if(/INPUT|TEXTAREA|SELECT/.test(tg)||!rv.cur)return;
+  if(!rv.shown&&(e.key===' '||e.key==='Enter')&&tg!=='BUTTON'){e.preventDefault();rv.shown=true;renderReview()}
+  else if(rv.shown&&/^[1-4]$/.test(e.key))rate(rv.cur,+e.key-1);
+});
+
+/* ===== gia sư ===== */
+let CH=[];try{CH=JSON.parse(get('dt_chat')||'[]');if(!Array.isArray(CH))CH=[]}catch(e){CH=[]}
+const CORE=`Bạn là gia sư riêng của một người Việt Nam đang học để trở thành business analyst (BA) và học tiếng Anh chuyên ngành.
+Quy tắc: trả lời bằng tiếng Việt, giữ thuật ngữ tiếng Anh nguyên văn kèm nghĩa ở lần đầu xuất hiện. Giải thích như cho người không làm kỹ thuật, có ví dụ cụ thể. Khi nói về công nghệ, chỉ nêu giải pháp có thật và nói rõ hạn chế. Không chắc thì nói không chắc, không bịa. Mặc định trả lời gọn, dưới 250 từ, trừ khi được yêu cầu chi tiết. Chỉ dùng **in đậm** khi cần, không dùng tiêu đề.`;
+const ADD={
+ write:`Chế độ chấm bài viết: khi người học gửi đoạn tiếng Anh, hãy trả lời theo thứ tự: (1) bản đã sửa; (2) tối đa 5 lỗi chính, mỗi lỗi giải thích ngắn bằng tiếng Việt; (3) nhận xét về nội dung nghiệp vụ BA: đã đủ ý chưa, còn thiếu gì; (4) một cách diễn đạt tự nhiên hơn của người đi làm.`,
+ role:`Chế độ đóng vai: bạn đóng vai khách hàng hoặc đối tác, người học đóng vai BA. Nếu người học chưa nói rõ ngành và bối cảnh thì hỏi đúng một câu rồi bắt đầu. Khi đang đóng vai, bạn nói tiếng Anh, mỗi lượt 1 đến 3 câu, cố ý hơi mơ hồ hoặc đổi ý để người học luyện làm rõ. Sau mỗi 5 lượt, tạm ra khỏi vai và nhận xét bằng tiếng Việt: câu hỏi đã tốt chưa, tiếng Anh có lỗi gì, nên cải thiện gì, rồi quay lại vai. Khi người học gõ "hết vai" thì dừng và tổng kết.`
+};
+const sysPrompt=m=>CORE+`\nTrình độ tiếng Anh của người học: ${LVL}. Tuần đang học: ${curWeek().t}.`+(ADD[m]?'\n\n'+ADD[m]:'');
+const claudeSetup=()=>CORE+'\n\nTôi sẽ cho bạn biết trình độ tiếng Anh và tuần đang học của tôi. Khi tôi nhờ chấm bài viết hoặc nhờ đóng vai, hãy áp dụng các quy tắc sau.\n\n'+ADD.write+'\n\n'+ADD.role;
+const CHIPS={
+ qa:['API khác webhook ở chỗ nào? Giải thích cho người không biết lập trình','Phân biệt BRD, SRS và FSD','Cho mình 5 câu hỏi phỏng vấn vị trí BA bằng tiếng Anh','OCR, RPA và low-code khác nhau thế nào?'],
+ write:['Chấm giúp mình đoạn email sau: ','Viết lại câu này cho tự nhiên hơn: '],
+ role:['Hãy đóng vai khách hàng ngành bán lẻ, mình là BA đang khảo sát quy trình nhập hàng','Hãy đóng vai CEO nghi ngờ đề xuất tự động hóa của mình']
+};
+const bubHtml=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function renderTutor(){
+  $('#tNoKey').hidden=hasAI();
+  const c=$('#chat');
+  c.innerHTML=CH.length?CH.map(m=>`<div class="bub ${m.role==='user'?'u':'m'}">${bubHtml(m.text)}</div>`).join(''):'<p class="tag">Chưa có câu hỏi nào. Chọn một gợi ý bên dưới hoặc tự gõ câu hỏi.</p>';
+  $('#tChips').innerHTML=(CHIPS[$('#tMode').value]||[]).map((x,i)=>`<button type="button" data-c="${i}">${esc(x)}</button>`).join('');
+  if(pendingQ){$('#tIn').value=pendingQ;pendingQ='';$('#tIn').focus()}
+  c.scrollTop=c.scrollHeight;
+}
+$('#tMode').onchange=renderTutor;
+$('#tChips').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;$('#tIn').value=CHIPS[$('#tMode').value][+b.dataset.c];$('#tIn').focus()});
+$('#tKey').onclick=()=>$('#bSet').click();
+$('#tClear').onclick=()=>{CH=[];put('dt_chat','');renderTutor()};
+$('#tCopySys').onclick=()=>copy(claudeSetup(),'Đã sao chép. Dán vào phần hướng dẫn (instructions) của một Project mới trên claude.ai.');
+$('#tIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('#tForm').requestSubmit()}});
+$('#tForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const inp=$('#tIn'),t=inp.value.trim();if(!t)return;
+  if(!hasAI()){toast('Cần key Gemini để chat tại đây. Xem khung hướng dẫn phía trên.');$('#tNoKey').scrollIntoView({block:'center'});return}
+  const btn=$('#tSend');btn.disabled=true;
+  CH.push({role:'user',text:t});inp.value='';renderTutor();
+  const c=$('#chat');c.insertAdjacentHTML('beforeend','<div class="bub m ld">Đang trả lời</div>');c.scrollTop=c.scrollHeight;
+  try{
+    const reply=await geminiChat(CH.slice(-12),sysPrompt($('#tMode').value));
+    CH.push({role:'model',text:reply.replace(/^#+\s*/gm,'')});
+  }catch(err){
+    CH.pop();inp.value=t;
+    toast(err.status?aiErr(err):err.name==='TypeError'?'Không kết nối được tới Gemini, kiểm tra mạng.':(err.message||'Lỗi không rõ'));
+  }
+  CH=CH.slice(-40);put('dt_chat',JSON.stringify(CH));
+  btn.disabled=false;renderTutor();
+});
+
 renderList();
 }
 </script>
