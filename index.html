@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Đọc &amp; tra – học tiếng Anh qua hội thoại</title>
+<title>MaiBA – học tiếng Anh ngành BA qua hội thoại</title>
 <meta name="description" content="Dán hội thoại tiếng Anh, bôi đen để xem nghĩa tiếng Việt, phiên âm IPA và giải thích theo ngữ cảnh. Hội thoại BA lồng ghép lý thuyết, lộ trình 18 tuần, sổ từ và ôn từ theo lịch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@ a{color:var(--acc)}
 </style>
 <header class="top"><div class="in">
   <div>
-    <h1>Đọc &amp; <span>tra</span></h1>
+    <h1>Mai<span>BA</span></h1>
     <p>Đọc hội thoại tiếng Anh, bôi đen chỗ chưa hiểu để xem nghĩa. Tạo hội thoại BA, ôn từ theo lịch và học theo lộ trình 18 tuần khớp chương trình học BA với Claude.</p>
   </div>
   <div class="st"><span><b id="dot"></b><span id="eng">Dịch miễn phí</span></span><button id="bSet">Cài đặt</button></div>
@@ -483,7 +483,7 @@ $('#fImp').onchange=async e=>{
 };
 
 /* ---------- free engine ---------- */
-const POS={noun:'danh từ',verb:'động từ',adjective:'tính từ',adverb:'trạng từ',preposition:'giới từ',conjunction:'liên từ',pronoun:'đại từ',interjection:'thán từ',abbreviation:'viết tắt',phrase:'cụm từ',article:'mạo từ',prefix:'tiền tố',suffix:'hậu tố'};
+const POS={noun:'danh từ',verb:'động từ',adjective:'tính từ',adverb:'trạng từ',preposition:'giới từ',conjunction:'liên từ',pronoun:'đại từ',interjection:'thán từ',exclamation:'thán từ',abbreviation:'viết tắt',phrase:'cụm từ',article:'mạo từ',prefix:'tiền tố',suffix:'hậu tố'};
 const vpos=p=>POS[String(p||'').toLowerCase()]||p||'';
 async function gtx(q){
   const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&dt=bd&dj=1&q='+encodeURIComponent(q));
@@ -520,6 +520,43 @@ async function dictLookup(w){
   }
   return null;
 }
+/* Đoán loại từ theo các từ đứng cạnh trong câu (không cần AI). Trả tên tiếng Anh như Google: noun, verb... */
+const DET=new Set('the a an this that these those my your our their his her its some any no every each another such which whose what'.split(' '));
+const SUBJ=new Set('i we you they he she it who people team'.split(' '));
+const MODAL=new Set('to will would can could should must may might shall do does did don\'t doesn\'t didn\'t won\'t can\'t let\'s please'.split(' '));
+const BE=new Set('is are was were be been being am very so too more most less quite really pretty seems seem looks look become becomes feel'.split(' '));
+function ctxWin(q,ctx){
+  if(!ctx)return null;
+  const toks=ctx.match(/[\w'’-]+|[.,;:!?()"“”]/g)||[];
+  const qt=q.toLowerCase().split(/\s+/);
+  const low=toks.map(x=>x.toLowerCase().replace(/’/g,"'"));
+  for(let i=0;i<=low.length-qt.length;i++){
+    if(qt.every((w,k)=>low[i+k]===w.replace(/’/g,"'"))){
+      const isP=x=>/^[.,;:!?()"“”]$/.test(x);
+      let a=i,b=i+qt.length;
+      while(a>0&&i-a<3&&!isP(toks[a-1]))a--;
+      while(b<toks.length&&b-(i+qt.length)<3&&!isP(toks[b]))b++;
+      return {prev:i>0&&!isP(toks[i-1])?low[i-1]:'',prev2:i>1?low[i-2]:'',next:i+qt.length<toks.length?low[i+qt.length]:'',first:i===0||isP(toks[i-1]),phrase:toks.slice(a,b).join(' ')};
+    }
+  }
+  return null;
+}
+const npos=p=>{p=String(p||'').toLowerCase();return p==='exclamation'?'interjection':p};
+function guessPos(word,w,have,best){
+  const l=word.toLowerCase(),has=p=>have.includes(p);
+  if(w){
+    if(has('interjection')&&w.first&&/^(thanks|thank|sorry|hello|hi|ok|okay|sure|well|right|great|cheers|please)$/.test(l))return 'interjection';
+    if(has('verb')&&l==='thanks'&&w.first)return has('interjection')?'interjection':'verb';
+    if(has('noun')&&DET.has(w.prev))return has('adjective')&&w.next&&/^[a-z]/.test(w.next)&&!/^(is|are|was|were|of|in|on|for|to|and|or|that)$/.test(w.next)?'adjective':'noun';
+    if(has('verb')&&(MODAL.has(w.prev)||SUBJ.has(w.prev)))return 'verb';
+    if(has('adjective')&&BE.has(w.prev))return 'adjective';
+    if(has('adverb')&&/ly$/.test(l))return 'adverb';
+    if(has('verb')&&/ing$|ed$/.test(l)&&(BE.has(w.prev)||w.prev==='have'||w.prev==='has'||w.prev==='had'))return 'verb';
+  }
+  if(has('adverb')&&/ly$/.test(l))return 'adverb';
+  if(best)return best;
+  return have[0]||'';
+}
 async function freeLookup(q,ctx){
   const nw=q.split(/\s+/).length,isSent=nw>6||/[.?!]$/.test(q)&&nw>3;
   if(isSent){
@@ -527,17 +564,35 @@ async function freeLookup(q,ctx){
     return {type:'sentence',term:q,translation:t.tr};
   }
   const single=nw===1;
-  const [t,d,c]=await Promise.all([
+  const w=ctxWin(q,ctx);
+  const ph=w&&w.phrase&&norm(w.phrase)!==norm(q)?w.phrase:'';
+  const [t,d,c,pv]=await Promise.all([
     translate(q),
     single?dictLookup(q):Promise.resolve(null),
-    ctx&&norm(ctx)!==norm(q)?translate(ctx).catch(()=>null):Promise.resolve(null)
+    ctx&&norm(ctx)!==norm(q)?translate(ctx).catch(()=>null):Promise.resolve(null),
+    ph?translate(ph).catch(()=>null):Promise.resolve(null)
   ]);
   const term=d?d.lemma:q;
-  const senses=t.dict.map(x=>({pos:vpos(x.pos),terms:x.terms}));
-  const meaning=senses.length?senses[0].terms.slice(0,3).join(', '):t.tr;
-  const ex=d&&d.defs.find(x=>x.ex);
-  return {type:single?'word':'phrase',term,ipa:d?d.ipa:'',audio:d?d.audio:'',pos:senses[0]?senses[0].pos:(d&&d.defs[0]?vpos(d.defs[0].pos):''),
-    meaning,senses,ctxVi:c?c.tr:'',defs:d?d.defs.map(x=>({pos:vpos(x.pos),def:x.def})):[],example:ex?ex.ex:''};
+  const groups=t.dict||[];
+  const nt=norm(t.tr);
+  /* Nhóm nghĩa chứa đúng bản dịch chính của Google là nhóm hay gặp nhất */
+  const bestG=(groups.find(g=>g.terms.some(x=>norm(x)===nt))||{}).pos||'';
+  const have=groups.map(g=>npos(g.pos)).concat(d?d.defs.map(x=>npos(x.pos)):[]);
+  const posEn=single?guessPos(q,w,[...new Set(have)],npos(bestG)):'';
+  const order=groups.slice().sort((a,b)=>(npos(b.pos)===posEn)-(npos(a.pos)===posEn));
+  const senses=order.map(x=>({pos:vpos(x.pos),terms:x.terms}));
+  const g0=order.find(g=>npos(g.pos)===posEn);
+  /* Nghĩa chính: bản dịch thẳng của Google trước, rồi 2 nghĩa cùng loại từ đã đoán */
+  let meaning;
+  if(g0){
+    const k=g0.terms.findIndex(x=>norm(x)===nt);
+    /* Bản dịch chính thuộc đúng loại từ: đặt lên đầu, kèm các nghĩa xếp sau nó. Không thuộc: dùng nghĩa của loại từ đã đoán. */
+    meaning=k>=0?[t.tr].concat(g0.terms.slice(k+1,k+3)).join(', '):g0.terms.slice(0,3).join(', ');
+  }else meaning=t.tr||(senses[0]?senses[0].terms.slice(0,3).join(', '):'');
+  const defs=d?d.defs.slice().sort((a,b)=>(npos(b.pos)===posEn)-(npos(a.pos)===posEn)):[];
+  const ex=defs.find(x=>x.ex);
+  return {type:single?'word':'phrase',term,ipa:d?d.ipa:'',audio:d?d.audio:'',pos:vpos(posEn),posGuess:!!posEn,
+    meaning,senses,phrase:ph,phraseVi:pv?pv.tr:'',ctxVi:c?c.tr:'',defs:defs.map(x=>({pos:vpos(x.pos),def:x.def})),example:ex?ex.ex:''};
 }
 
 /* ---------- AI engine (Gemini) ---------- */
@@ -610,7 +665,9 @@ function showItem(it,cached,note){
   if(it.translation)L.push(`<p class="mean">${esc(it.translation)}</p>`);
   if(it.senses&&it.senses.length>1||it.senses&&it.senses[0]&&it.senses[0].terms.length>3)L.push(`<h4>Các nghĩa</h4><ul>${it.senses.map(s=>`<li><span class="dim">${esc(s.pos)}:</span> ${esc(s.terms.join(', '))}</li>`).join('')}</ul>`);
   if(it.context)L.push(`<h4>Trong câu này</h4><p>${esc(it.context)}</p>`);
+  if(it.phrase&&it.phraseVi&&!it.context)L.push(`<h4>Trong cụm này</h4><p><b>${esc(it.phrase)}</b> → ${esc(it.phraseVi)}</p>`);
   if(it.ctxVi)L.push(`<h4>Câu chứa nó (dịch máy)</h4><p>${esc(it.ctxVi)}</p>`);
+  if(it.posGuess&&!it.context)L.push(`<p class="dim" style="font-size:13px;margin-top:10px">Loại từ và nghĩa ở trên là máy đoán theo các từ đứng cạnh. Cần chắc chắn thì bấm Giải thích bằng AI.</p>`);
   if(it.note)L.push(`<h4>Ghi chú</h4><p>${esc(it.note)}</p>`);
   if(it.defs&&it.defs.length)L.push(`<h4>Định nghĩa tiếng Anh</h4><ul>${it.defs.map(d=>`<li><span class="dim">${esc(d.pos)}:</span> ${esc(d.def)}</li>`).join('')}</ul>`);
   if(it.example)L.push(`<h4>Ví dụ</h4><p class="ex">${esc(it.example)}${it.exVi?`<br><span>${esc(it.exVi)}</span>`:''}</p>`);
@@ -684,9 +741,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open)hide()});
 const docEl=$('#doc');
 let down=false,timer=0,last='';
 function scopeOf(n){const el=n&&(n.nodeType===1?n:n.parentElement);return el&&el.closest('#doc,#notes,#chat')}
-document.addEventListener('pointerdown',e=>{if(scopeOf(e.target))down=true});
+/* Chuột: chờ thả chuột rồi mới tra. Cảm ứng: trình duyệt điện thoại hay hủy sự kiện chạm (pointercancel)
+   khi bắt đầu bôi đen bằng cách giữ ngón tay, nên không chặn theo "đang nhấn" mà chỉ chờ vùng chọn ổn định. */
+document.addEventListener('pointerdown',e=>{if(scopeOf(e.target))down=e.pointerType==='mouse'});
 document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target))hide()});
-document.addEventListener('pointerup',()=>{if(down){down=false;sched(200)}});
+document.addEventListener('pointerup',()=>{down=false;sched(200)});
+document.addEventListener('pointercancel',()=>{down=false;sched(700)});
+document.addEventListener('touchend',()=>{down=false;sched(700)});
 document.addEventListener('selectionchange',()=>{if(!down)sched(700)});
 function sched(ms){clearTimeout(timer);timer=setTimeout(check,ms)}
 function check(){
