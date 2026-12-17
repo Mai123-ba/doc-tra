@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#141110,#f3ece8);--mute:light-dark(#5f5753,#ab9f99);--line:light-dark(#e7e1dd,#2f2522);--acc:light-dark(#cf310b,#ff6f47);--accbg:light-dark(#fff1ec,#2b1710);--card:light-dark(#fff,#1c1411);--hd:light-dark(#141110,#000);--sel:light-dark(#ffd6c8,#6a2814)}
+:root{color-scheme:light dark;--bg:light-dark(#F5F7FA,#0f1117);--card:light-dark(#fff,#171a22);--ink:light-dark(#1F2937,#e5e7eb);--mute:light-dark(#4B5563,#a1a7b4);--line:light-dark(#E2E6EC,#2b303b);--vien:light-dark(#8A94A6,#6b7385);--acc:light-dark(#4F46E5,#a5b4fc);--pri:#4F46E5;--prih:#2D22E0;--accbg:light-dark(#EAE9FC,#23214a);--hd:#1F2937;--sel:light-dark(#c9c6f7,#3b3790);--err:light-dark(#C62828,#f28b82);--errbg:light-dark(#FDECEA,#3a1717);--ok:light-dark(#2E7D32,#81c995);--okbg:light-dark(#EDF7EE,#15291a);--warn:light-dark(#B45309,#fbbf6a);--warnbg:light-dark(#FFF4E5,#33240f);--info:light-dark(#1565C0,#8ab4f8);--infobg:light-dark(#E8F1FC,#132238)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -18,7 +18,7 @@ button:hover{border-color:var(--acc)}
 button:disabled{opacity:.55;cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 a{color:var(--acc)}
-.pri{background:#cf310b;border-color:#cf310b;color:#fff}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}
 .ic{width:44px;padding:0;display:inline-grid;place-items:center}
 .ic svg{width:20px;height:20px}
 ::selection{background:var(--sel);color:inherit}
@@ -31,19 +31,23 @@ a{color:var(--acc)}
 .top{background:var(--hd);color:#fff}
 .top .in{max-width:1240px;margin:0 auto;padding:28px 16px 24px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
 .top h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800}
-.top h1 span{color:#ff6f47}
+.top h1 span{color:var(--acc)}
 .top p{margin:6px 0 0;color:#d8cfca;max-width:60ch}
 .st{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:#d8cfca}
 .st b{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ccf7a;margin-right:8px;vertical-align:middle}
-.st b.ai{background:#ff6f47}
+.st b.ai{background:var(--acc)}
 .top button{background:transparent;color:#fff;border-color:#4a403c}
 </style>
 <header class="top"><div class="in">
-  <div>
-    <h1>Mai<span>BA</span></h1>
-    <p>Đọc hội thoại tiếng Anh, bôi đen chỗ chưa hiểu để xem nghĩa. Tạo hội thoại BA, ôn từ theo lịch và học theo lộ trình 18 tuần khớp chương trình học BA với Claude.</p>
-  </div>
-  <div class="st"><span><b id="dot"></b><span id="eng">Dịch miễn phí</span></span><button id="bSet">Cài đặt</button></div>
+  <a class="brand" href="#" id="brand" aria-label="MaiBA, về trang Đọc"><span class="logo">MB</span><span class="bt"><b class="nm">Mai<span>BA</span></b><small>Học nghề BA và tiếng Anh ngành qua hội thoại</small></span></a>
+  <nav class="tabs" role="tablist" aria-label="Chức năng">
+  <button role="tab" data-t="read" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4 4.5 7 4.5 12 6.5c5-2 8-2 10-1V19c-2-1-5-1-10 1-5-2-8-2-10-1z"/><path d="M12 6.5V20"/></svg><span class="l">Đọc</span></button>
+  <button role="tab" data-t="gen" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span class="l"><span class="lg">Tạo hội thoại</span><span class="ls">Tạo</span></span></button>
+  <button role="tab" data-t="plan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="l">Lộ trình</span></button>
+  <button role="tab" data-t="rev" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4h4"/></svg><span class="l">Ôn từ</span><span id="dueN" hidden></span></button>
+  <button role="tab" data-t="tutor" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><span class="l">Gia sư</span></button>
+</nav>
+  <div class="st"><button id="chip" class="chip" type="button"><b id="dot"></b><span id="eng">Miễn phí</span></button><button id="bSet" class="ic gh" type="button" aria-label="Cài đặt" title="Cài đặt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </div></header>
 
 <style>
@@ -60,25 +64,18 @@ a{color:var(--acc)}
 #doc .sp{display:block;font-size:13px;font-weight:700;color:var(--c);line-height:1.4;user-select:none;-webkit-user-select:none}
 #doc .h{font-size:22px;font-weight:800;border:0;padding:0;line-height:1.3}
 #doc .gap{height:6px}
-.c0{--c:var(--acc)}.c1{--c:light-dark(#1f5fbf,#83b3ff)}.c2{--c:light-dark(#1d7a4a,#6fd39d)}.c3{--c:light-dark(#8a3fb8,#cf9bff)}.c4{--c:light-dark(#985a00,#f0b45a)}
+.c0{--c:var(--acc)}.c1{--c:light-dark(#1f5fbf,#83b3ff)}.c2{--c:light-dark(var(--ok),#6fd39d)}.c3{--c:light-dark(#8a3fb8,#cf9bff)}.c4{--c:light-dark(#985a00,#f0b45a)}
 .hint{margin:0 0 20px;padding:12px 14px;background:var(--accbg);border-radius:10px;font-size:15px}
 .hint b{color:var(--acc)}
 </style>
 <main class="wrap">
 <div id="left">
-<nav class="tabs" role="tablist" aria-label="Chức năng">
-  <button role="tab" data-t="read" aria-selected="true">Đọc</button>
-  <button role="tab" data-t="gen" aria-selected="false">Tạo hội thoại</button>
-  <button role="tab" data-t="plan" aria-selected="false">Lộ trình</button>
-  <button role="tab" data-t="rev" aria-selected="false">Ôn từ <span id="dueN" hidden></span></button>
-  <button role="tab" data-t="tutor" aria-selected="false">Gia sư</button>
-</nav>
 <section id="reader" class="panel" aria-label="Hội thoại">
-  <div class="bar">
-    <button id="bEdit" class="pri">Dán hội thoại mới</button>
-    <span class="tag" id="docTag"></span>
-  </div>
+  <div class="rhead"><h1 id="docTitle">Hội thoại</h1><button id="bEdit" class="pri">Dán hội thoại mới</button></div>
+  <p class="tag" id="docTag"></p>
+  <div class="tools" role="toolbar" aria-label="Công cụ đọc"><button class="ic gh" id="fsDn" type="button" aria-label="Chữ nhỏ hơn" title="Chữ nhỏ hơn">A−</button><button class="ic gh" id="fsUp" type="button" aria-label="Chữ lớn hơn" title="Chữ lớn hơn">A+</button><button class="ic gh" id="spT" type="button" aria-pressed="false" aria-label="Ẩn tên người nói" title="Ẩn hoặc hiện tên người nói"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ic gh" id="playAll" type="button" aria-pressed="false" aria-label="Nghe cả hội thoại" title="Nghe cả hội thoại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></button></div>
   <div id="ed" hidden>
+    <label for="ta" class="lab">Dán hội thoại tiếng Anh vào đây</label>
     <textarea id="ta" placeholder="Dán hội thoại vào đây. Mỗi lượt lời một dòng, dạng  Tên: nội dung  sẽ được tô màu theo người nói. Dòng bắt đầu bằng # là tiêu đề."></textarea>
     <div class="bar">
       <button id="bGo" class="pri">Bắt đầu đọc</button>
@@ -86,13 +83,13 @@ a{color:var(--acc)}
       <button id="bCancel">Hủy</button>
     </div>
   </div>
-  <p class="hint">Bôi đen <b>một từ</b>, <b>một cụm</b> hay <b>cả câu</b>, chờ nửa giây là có nghĩa. Muốn AI giải thích theo ngữ cảnh, thêm key Gemini miễn phí trong <b>Cài đặt</b>.</p>
+  <div class="note info" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Bôi đen một từ, một cụm hay cả câu, chờ nửa giây là có nghĩa.</span><button class="ic gh" id="hintX" type="button" aria-label="Ẩn gợi ý"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="doc"></div>
   <div id="notes"></div>
 </section>
 
 <section id="gen" class="panel" aria-label="Tạo hội thoại" hidden>
-  <h2>Tạo hội thoại BA</h2>
+  <h1>Tạo hội thoại</h1>
   <p class="tag">Chọn tình huống, ngành và trình độ. Mở từ tab Lộ trình thì tình huống và phần lý thuyết của tuần được điền sẵn. Hội thoại tạo xong mở ở tab Đọc, kèm phần bài học: lý thuyết trong hội thoại, BA đã xử lý thế nào, giải pháp công nghệ, thuật ngữ và câu hỏi tự kiểm tra có đáp án.</p>
   <div class="form">
     <label>Tình huống<select id="gScen"></select></label>
@@ -103,8 +100,8 @@ a{color:var(--acc)}
     <label class="wide">Lý thuyết BA cần lồng ghép vào hội thoại (không bắt buộc, mỗi ý một dòng)<textarea id="gTheory" maxlength="1500" placeholder="Ví dụ: Daily Scrum dành cho Developers&#10;Việc chưa đạt DoD quay về Product Backlog"></textarea></label>
   </div>
   <div class="bar">
-    <button id="gAI" class="pri">Tạo bằng Gemini</button>
-    <button id="gCopy">Sao chép lời nhắc để dùng với Claude</button>
+    <button id="gAI" class="pri">Tạo hội thoại</button>
+    <button id="gCopy">Sao chép lời nhắc cho Claude</button>
   </div>
   <p id="gMsg" class="tag" aria-live="polite"></p>
   <details class="how"><summary>Muốn dùng Claude thay cho Gemini?</summary>
@@ -118,27 +115,26 @@ a{color:var(--acc)}
 </section>
 
 <section id="plan" class="panel" aria-label="Lộ trình" hidden>
-  <h2>Lộ trình 18 tuần</h2>
-  <p class="tag">Khớp với chương trình học BA cùng Claude. Mỗi tuần: đọc hội thoại có lồng ghép lý thuyết trước, rồi học và trả lời câu hỏi hiểu bài với Claude, đạt mới làm bài thực hành. Tuần chỉ tính là đạt khi điểm thực hành từ 8/10. Tiến độ lưu trên trình duyệt này.</p>
-  <div class="form"><label>Trình độ tiếng Anh hiện tại<select id="pLvl"><option>B1</option><option>B2</option><option>C1</option></select></label></div>
-  <div id="prog" role="progressbar" aria-label="Tiến độ lộ trình" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progBar"></div></div>
-  <p class="tag" id="progTxt"></p>
-  <div class="bar"><button id="bRep" class="pri" type="button">Sao chép báo cáo tuần cho Claude</button></div>
+  <div class="phead"><div><h1>Lộ trình 18 tuần</h1><p class="tag">Tuần chỉ tính là đạt khi điểm thực hành từ 8/10. Tiến độ lưu trên trình duyệt này.</p></div>
+  <label class="lv">Trình độ tiếng Anh hiện tại<select id="pLvl"><option>B1</option><option>B2</option><option>C1</option></select></label></div>
+  <div id="thisWk" class="tw"></div>
+  <div class="pg"><div id="prog" role="progressbar" aria-label="Tiến độ lộ trình" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progBar"></div></div><p class="tag" id="progTxt"></p></div>
+  <button id="bRep" type="button" hidden>Sao chép báo cáo tuần</button>
+  <details class="wk howp"><summary><span class="wt">Cách học mỗi tuần</span></summary><div class="wb"><p class="tag">Khớp với chương trình học BA cùng Claude. Mỗi tuần: đọc hội thoại có lồng ghép lý thuyết trước, rồi học và trả lời câu hỏi hiểu bài với Claude, đạt mới làm bài thực hành. Tuần chỉ tính là đạt khi điểm thực hành từ 8/10. Tiến độ lưu trên trình duyệt này.</p></div></details>
   <div id="weeks"></div>
-  <h3 class="exh">Chủ đề mở rộng</h3>
-  <p class="tag">Các chủ đề bạn đã vững theo bài đánh giá đầu vào. Đọc thêm khi rảnh để ôn và mở rộng vốn từ.</p>
-  <div id="extra"></div>
+  <details class="wk exw"><summary><span class="wt">Chủ đề mở rộng · <span id="exN">8</span></span></summary><div class="wb"><p class="tag">Các chủ đề bạn đã vững theo bài đánh giá đầu vào. Đọc thêm khi rảnh để ôn và mở rộng vốn từ.</p><div id="extra"></div></div></details>
 </section>
 
 <section id="rev" class="panel" aria-label="Ôn từ" hidden>
-  <h2>Ôn từ</h2>
-  <p class="tag" id="revStat"></p>
+  <h1>Ôn từ</h1>
+  <div class="chips2" id="revStat"></div>
   <div id="revBox"></div>
 </section>
 
 <section id="tutor" class="panel" aria-label="Gia sư" hidden>
-  <h2>Gia sư BA và tiếng Anh</h2>
-  <div class="form"><label>Chế độ<select id="tMode"><option value="qa">Hỏi đáp</option><option value="write">Chấm bài viết tiếng Anh</option><option value="role">Đóng vai khách hàng để luyện</option></select></label></div>
+  <h1>Gia sư BA và tiếng Anh</h1>
+  <div class="seg" role="tablist" aria-label="Chế độ gia sư"><button type="button" role="tab" data-m="qa" aria-selected="true">Hỏi đáp</button><button type="button" role="tab" data-m="write" aria-selected="false">Luyện viết</button><button type="button" role="tab" data-m="role" aria-selected="false">Nhập vai</button></div>
+  <div class="form" style="display:none"><label>Chế độ<select id="tMode"><option value="qa">Hỏi đáp</option><option value="write">Chấm bài viết tiếng Anh</option><option value="role">Đóng vai khách hàng để luyện</option></select></label></div>
   <div id="tNoKey" class="hint" hidden><b>Chưa có key Gemini.</b> Có hai cách dùng gia sư miễn phí:<br>1) Thêm key Gemini miễn phí trong <button id="tKey" type="button">Cài đặt</button> rồi chat ngay tại đây.<br>2) Dùng Claude có sẵn của bạn: bấm Sao chép hướng dẫn gia sư cho Claude (nút phía dưới), mở claude.ai, tạo một Project mới và dán vào phần hướng dẫn của Project. Từ đó mọi cuộc trò chuyện trong Project đó là gia sư của bạn.</div>
   <div id="chat" role="log" aria-live="polite"></div>
   <div class="chips" id="tChips"></div>
@@ -150,7 +146,7 @@ a{color:var(--acc)}
 <style>
 #vocab{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
 #vocab h2{margin:0;font-size:24px;line-height:1.2;font-weight:800;display:flex;align-items:baseline;gap:10px}
-#cnt{font-size:15px;color:#fff;background:#cf310b;border-radius:99px;padding:1px 10px;font-weight:600}
+#cnt{font-size:15px;color:#fff;background:var(--pri);border-radius:99px;padding:1px 10px;font-weight:600}
 #q{width:100%;min-height:44px;margin:14px 0 10px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
 .cp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .cp button{flex:1 1 150px}
@@ -176,7 +172,7 @@ a{color:var(--acc)}
 .sm{font-size:13px;color:var(--mute);margin:12px 0 0}
 </style>
 <aside id="vocab" aria-label="Sổ từ">
-  <h2>Sổ từ <span id="cnt">0</span></h2>
+  <div class="vh"><h2>Sổ từ <span id="cnt">0</span></h2><button class="ic gh" id="vX" type="button" aria-label="Thu gọn sổ từ" title="Thu gọn sổ từ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
   <input id="q" type="search" placeholder="Tìm trong sổ từ…" aria-label="Tìm trong sổ từ">
   <div class="cp">
     <button id="cpList">Sao chép danh sách</button>
@@ -184,9 +180,11 @@ a{color:var(--acc)}
   </div>
   <div id="cpbox" hidden><p>Trình duyệt chặn tự sao chép. Văn bản đã được chọn sẵn, bấm Ctrl+C (hoặc Cmd+C).</p><textarea id="cpta" readonly></textarea></div>
   <ul id="list"></ul>
-  <p class="sm">Sổ từ lưu trên trình duyệt này. Muốn mang sang máy khác: Cài đặt → Xuất sổ từ, rồi Nhập ở máy kia.</p>
+  <p class="sm">Sổ từ lưu trên trình duyệt này. Muốn mang sang máy khác: Cài đặt → Sao lưu và khôi phục.</p>
 </aside>
 </main>
+<button id="fabV" type="button" aria-label="Mở sổ từ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg><span>Sổ từ</span><b id="fabN">0</b></button>
+<div id="vBack" hidden></div>
 
 <style>
 #pop{position:absolute;z-index:50;width:420px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.22);padding:16px 18px 14px;max-height:72vh;overflow:auto}
@@ -223,7 +221,7 @@ dialog label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 dialog input[type=password],dialog input[type=text],dialog select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
 dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 dialog .chk{display:flex;gap:10px;align-items:center;font-weight:500}
-dialog .chk input{width:20px;height:20px;accent-color:#cf310b}
+dialog .chk input{width:20px;height:20px;accent-color:var(--pri)}
 #keyMsg{font-size:14px;min-height:1.5em}
 </style>
 <div id="pop" role="dialog" aria-label="Nghĩa của đoạn đã chọn" hidden>
@@ -233,27 +231,37 @@ dialog .chk input{width:20px;height:20px;accent-color:#cf310b}
 <div id="toast" role="status" hidden><span id="tt"></span><button id="tu">Hoàn tác</button></div>
 
 <dialog id="set" aria-label="Cài đặt">
-  <h2>Cài đặt</h2>
-  <p class="tag">Không có key vẫn tra được: nghĩa từ Google Dịch, phiên âm và định nghĩa từ Free Dictionary. Key Gemini (miễn phí) thêm phần giải thích theo ngữ cảnh.</p>
-  <h3>Gemini AI (tùy chọn)</h3>
-  <p>Key dùng cho: giải thích theo ngữ cảnh, tạo hội thoại BA và gia sư. Không có key thì các phần đó dùng Claude bằng cách sao chép lời nhắc.</p>
-  <p>Lấy key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, dán vào dưới đây.</p>
+<div class="dh"><h1>Cài đặt</h1><button class="ic gh" id="bClose" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="dbody">
+<nav class="dnav" role="tablist" aria-label="Mục cài đặt"><button type="button" role="tab" data-s="ai" aria-selected="true">Gemini AI</button><button type="button" role="tab" data-s="pf" aria-selected="false">Hồ sơ học viên</button><button type="button" role="tab" data-s="bk" aria-selected="false">Sao lưu và khôi phục</button></nav>
+<div class="dsec" id="s-ai">
+  <p class="intro">Không có key vẫn tra được nghĩa từ. Key Gemini miễn phí thêm phần giải thích theo ngữ cảnh, tạo hội thoại và gia sư.</p>
   <label for="key">Gemini API key</label>
   <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
-  <div class="row"><button id="bKey" class="pri">Kiểm tra và lưu</button><button id="bKeyDel">Xóa key</button></div>
+  <p class="tag"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Lấy key miễn phí</a> tại Google AI Studio, dán vào ô trên.</p>
+  <div class="row"><button id="bKeyDel" type="button">Xóa key</button><button id="bKey" class="pri" type="button">Kiểm tra và lưu</button></div>
   <p id="keyMsg" aria-live="polite"></p>
   <label for="model">Model</label>
   <select id="model"><option value="">Chưa có, bấm Kiểm tra và lưu</option></select>
-  <label class="chk"><input type="checkbox" id="aiAll"> Dùng AI cho mọi lần tra (tắt thì chỉ dùng khi bấm "Giải thích bằng AI")</label>
-  <p class="tag">Key chỉ lưu trên trình duyệt này và chỉ gửi tới Google. Không lưu key trên máy dùng chung. Gói miễn phí của Gemini giới hạn số lượt mỗi ngày, và Google có thể dùng dữ liệu gói miễn phí để cải thiện sản phẩm.</p>
-  <h3>Hồ sơ học viên</h3>
+  <label class="chk"><input type="checkbox" id="aiAll"> Dùng AI cho mọi lần tra</label>
+  <p class="tag sub">Tắt thì chỉ dùng AI khi bấm Giải thích bằng AI.</p>
+  <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Key chỉ lưu trên trình duyệt này và chỉ gửi tới Google. Không lưu key trên máy dùng chung. Gói miễn phí giới hạn số lượt mỗi ngày, và Google có thể dùng dữ liệu gói miễn phí để cải thiện sản phẩm.</span></div>
+</div>
+<div class="dsec" id="s-pf" hidden>
   <p>Dán hồ sơ năng lực (điểm mạnh, lỗ hổng, lỗi hay lặp lại, mục tiêu). Gia sư và lời nhắc cho Claude sẽ dựa vào đây để kèm đúng chỗ. Chỉ lưu trên trình duyệt này, không nằm trong mã nguồn công khai.</p>
   <label for="prof">Hồ sơ</label>
   <textarea id="prof" spellcheck="false" placeholder="Ví dụ: Mục tiêu Senior BA rồi PO/PM. Vững: khảo sát, mô hình hóa, API (lý thuyết). Hổng: Scrum, viết AC, lập kế hoạch BA. Lỗi hay lặp: Given viết thành thao tác, thiếu điều kiện biên…"></textarea>
   <p class="tag" id="profMsg" aria-live="polite"></p>
-  <h3>Dữ liệu</h3>
-  <div class="row"><button id="bExp">Xuất sổ từ (.json)</button><button id="bImp">Nhập sổ từ</button><input id="fImp" type="file" accept=".json,application/json" hidden></div>
-  <div class="row" style="justify-content:flex-end;margin-top:22px"><button id="bClose">Đóng</button></div>
+</div>
+<div class="dsec" id="s-bk" hidden>
+  <p>Dữ liệu chỉ nằm trên trình duyệt này. Tải bản sao lưu để mang sang máy khác, hoặc cất vào Google Drive, OneDrive cho chắc.</p>
+  <button id="bExp" class="pri" type="button">Tải bản sao lưu</button>
+  <p class="tag">Gồm: từ đã lưu và lịch ôn, tiến độ và điểm lộ trình, hồ sơ học viên, trình độ, hội thoại đang đọc và ghi chú, nhật ký đã đọc, lịch sử gia sư. Không gồm key Gemini.</p>
+  <h3>Khôi phục</h3>
+  <p>Chọn tệp sao lưu (.json). Tệp sổ từ kiểu cũ vẫn nhập được, khi đó chỉ gộp thêm từ.</p>
+  <button id="bImp" type="button">Khôi phục từ tệp</button><input id="fImp" type="file" accept=".json,application/json" hidden>
+</div>
+</div>
 </dialog>
 
 <style>
@@ -261,7 +269,7 @@ dialog .chk input{width:20px;height:20px;accent-color:#cf310b}
 .tabs button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;min-height:48px;padding:0 14px;color:var(--mute);font-size:16px}
 .tabs button:hover{border-color:transparent;border-bottom-color:var(--line)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
-#dueN{display:inline-block;background:#cf310b;color:#fff;border-radius:99px;padding:0 8px;font-size:12px;line-height:1.6;margin-left:4px}
+#dueN{display:inline-block;background:var(--pri);color:#fff;border-radius:99px;padding:0 8px;font-size:12px;line-height:1.6;margin-left:4px}
 #dueN[hidden]{display:none}
 details.how summary::after,.nt>summary::after{content:"▾";margin-left:8px;color:var(--acc)}
 .panel[hidden]{display:none}
@@ -284,12 +292,12 @@ details.how li{margin:4px 0}
 .ntb p.li{padding-left:14px;position:relative}
 .ntb p.li::before{content:"–";position:absolute;left:0;color:var(--mute)}
 #prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}
-#progBar{height:100%;background:#cf310b;width:0;transition:width .3s}
+#progBar{height:100%;background:var(--pri);width:0;transition:width .3s}
 .wk{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:10px}
 .wk>summary{cursor:pointer;list-style:none;min-height:52px;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-weight:700}
 .wk>summary::-webkit-details-marker{display:none}
-.wk .cn{flex:none;font-weight:600;font-size:13px;color:#fff;background:#cf310b;border-radius:99px;padding:1px 10px}
-.wk .cn.done{background:#1d7a4a}
+.wk .cn{flex:none;font-weight:600;font-size:13px;color:#fff;background:var(--pri);border-radius:99px;padding:1px 10px}
+.wk .cn.done{background:var(--ok)}
 .wb{padding:0 18px 16px;font-size:15px}
 .wb p{margin:0 0 6px}
 .wb h4{margin:14px 0 4px;font-size:13px;color:var(--mute);font-weight:600}
@@ -297,7 +305,7 @@ details.how li{margin:4px 0}
 .wb li{margin:3px 0}
 .wb .ph span{color:var(--mute)}
 .wb label.tk{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:6px 0;cursor:pointer}
-.wb label.tk input{width:22px;height:22px;flex:none;accent-color:#cf310b;margin-top:2px}
+.wb label.tk input{width:22px;height:22px;flex:none;accent-color:var(--pri);margin-top:2px}
 .wb .acts{margin-top:12px}
 .wb .mod{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);background:var(--accbg);border-radius:99px;padding:1px 10px;margin-bottom:6px}
 .wb .pass{font-size:14px;color:var(--mute)}
@@ -386,6 +394,8 @@ function renderDoc(){
     if(m){const k=m[1].trim();if(!(k in map))map[k]=n++%5;return `<p class="ln c${map[k]}"><b class="sp">${esc(k)}</b><span class="tx">${esc(m[2])}</span></p>`}
     return `<p class="ln"><span class="tx">${esc(l)}</span></p>`;
   }).join('');
+  const h1=$('#doc .ln.h');$('#docTitle').textContent=h1?h1.textContent:(text.trim()?'Hội thoại':'Chưa có hội thoại');if(h1)h1.remove();
+  if(!text.trim())$('#doc').innerHTML='<p class="empty-st">Chưa có hội thoại. Bấm Dán hội thoại mới để bắt đầu.</p>';
   $('#docTag').textContent=isSample?'Đang hiện hội thoại mẫu. Dán hội thoại của bạn để thay.':'';
 }
 renderDoc();renderNotes();
@@ -422,7 +432,7 @@ let KEY=get('dt_key'),MODEL=get('dt_model'),AIALL=get('dt_aiall')!=='0';
 const hasAI=()=>!!(KEY&&MODEL);
 function showEng(){
   $('#dot').className=hasAI()?'ai':'';
-  $('#eng').textContent=hasAI()?(AIALL?'Tra bằng AI: ':'Miễn phí + AI khi cần: ')+MODEL.replace(/^models\//,''):'Dịch miễn phí (Google Dịch + từ điển)';
+  $('#eng').textContent=hasAI()?(AIALL?'AI':'Miễn phí + AI'):'Miễn phí';$('#chip').title=hasAI()?(AIALL?'Tra bằng AI: ':'Miễn phí, AI khi cần: ')+MODEL.replace(/^models\//,''):'Dịch miễn phí (Google Dịch + từ điển)';
 }
 showEng();
 const dlg=$('#set');
@@ -460,25 +470,34 @@ $('#bKey').onclick=async()=>{
     msg.textContent='Key dùng được. Đã chọn '+MODEL.replace(/^models\//,'')+', có thể đổi bên dưới.';
   }catch(e){msg.textContent='Không dùng được key: '+e.message}
 };
+const BK=['dt_words','dt_plan','dt_score','dt_prof','dt_lvl','dt_text','dt_notes','dt_glog','dt_chat','dt_aiall','dt_model','dt_models','dt_hint','dt_fs','dt_vc','dt_sp'];
 $('#bExp').onclick=()=>{
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'doc-tra',v:2,words,plan:PLAN,lvl:LVL},null,1)],{type:'application/json'}));
-  a.download=`so-tu-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;
+  const data={};for(const k of BK){const v=get(k);if(v)data[k]=v}
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'maiba',v:3,saved:d.toISOString(),data,words,plan:PLAN,lvl:LVL},null,1)],{type:'application/json'}));
+  a.download=`maiba-sao-luu-${p(d.getDate())}-${p(d.getMonth()+1)}-${d.getFullYear()}.json`;toast('Đã tải bản sao lưu.');
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 };
 $('#bImp').onclick=()=>$('#fImp').click();
 $('#fImp').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
-    const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.words;
+    const j=JSON.parse(await f.text());
+    if(j&&j.app==='maiba'&&j.data&&typeof j.data==='object'){
+      e.target.value='';
+      if(!confirm('Khôi phục sẽ ghi đè dữ liệu hiện có trên trình duyệt này. Bạn nên tải bản sao lưu trước. Tiếp tục?'))return;
+      for(const k of BK)put(k,k in j.data?j.data[k]:'');
+      toast('Đã khôi phục dữ liệu từ tệp sao lưu.');setTimeout(()=>location.reload(),1000);return;
+    }
+    const arr=Array.isArray(j)?j:j.words;
     if(!Array.isArray(arr))throw 0;
     let n=0;const ids=new Map(words.map(w=>[w.id,w]));
     for(const w of arr){if(!w||!w.id||!w.term)continue;const o=ids.get(w.id);if(!o||(w.t||0)>(o.t||0)){ids.set(w.id,w);n++}}
     words=[...ids.values()].sort((a,b)=>(b.t||0)-(a.t||0));save();renderList();
     if(j&&j.plan&&typeof j.plan==='object'){for(const k in j.plan)if(j.plan[k])PLAN[k]=true;put('dt_plan',JSON.stringify(PLAN))}
     toast(`Đã nhập ${n} từ`);
-  }catch(_){toast('Tệp không đúng định dạng sổ từ.')}
+  }catch(_){toast('Tệp không đúng định dạng của MaiBA.')}
   e.target.value='';
 };
 
@@ -656,24 +675,25 @@ function place(rect){
   x=Math.max(scrollX+12,Math.min(x,scrollX+innerWidth-w-12));
   pop.style.width=w+'px';pop.style.left=x+'px';pop.style.top=(rect.bottom+scrollY+10)+'px';
 }
-function showLoading(q){cur=null;pb.innerHTML=`<div class="hd"><div class="term">${esc(q.length>80?q.slice(0,80)+'…':q)}</div></div><p class="ld">Đang tra</p>`}
+function showLoading(q){cur=null;pb.innerHTML=`<div class="hd"><div class="term">${esc(q.length>80?q.slice(0,80)+'…':q)}</div></div><p class="ld">Đang tra</p><div class="sk" style="width:45%"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:65%"></div>`}
 function showItem(it,cached,note){
   cur=it;
   const L=[];
-  L.push(`<div class="hd"><div><div class="term">${esc(it.term)}</div><div class="meta">${it.ipa?`<span class="ipa">${esc(it.ipa)}</span>`:''}${it.pos?`<span class="pos">${esc(it.pos)}</span>`:''}</div></div><button class="ic" data-a="say" aria-label="Nghe phát âm">${IC.say}</button></div>`);
+  L.push(`<div class="hd"><div class="term">${esc(it.term)}</div></div>`);
+  L.push(`<div class="meta"><span class="ty">${it.type==='sentence'?'câu':it.type==='phrase'?'cụm':'từ'}</span>${it.ipa?`<span class="ipa">${esc(it.ipa)}</span>`:''}<button class="ic gh" data-a="say" aria-label="Nghe phát âm" title="Nghe phát âm">${IC.say}</button>${it.pos?`<span class="pos">${esc(it.pos)}</span>`:''}</div>`);
   if(it.meaning)L.push(`<p class="mean">${esc(it.meaning)}</p>`);
   if(it.translation)L.push(`<p class="mean">${esc(it.translation)}</p>`);
-  if(it.senses&&it.senses.length>1||it.senses&&it.senses[0]&&it.senses[0].terms.length>3)L.push(`<h4>Các nghĩa</h4><ul>${it.senses.map(s=>`<li><span class="dim">${esc(s.pos)}:</span> ${esc(s.terms.join(', '))}</li>`).join('')}</ul>`);
-  if(it.context)L.push(`<h4>Trong câu này</h4><p>${esc(it.context)}</p>`);
-  if(it.phrase&&it.phraseVi&&!it.context)L.push(`<h4>Trong cụm này</h4><p><b>${esc(it.phrase)}</b> → ${esc(it.phraseVi)}</p>`);
-  if(it.ctxVi)L.push(`<h4>Câu chứa nó (dịch máy)</h4><p>${esc(it.ctxVi)}</p>`);
-  if(it.posGuess&&!it.context)L.push(`<p class="dim" style="font-size:13px;margin-top:10px">Loại từ và nghĩa ở trên là máy đoán theo các từ đứng cạnh. Cần chắc chắn thì bấm Giải thích bằng AI.</p>`);
+  if(it.context)L.push(`<div class="blk"><h4>Trong câu này</h4><p>${esc(it.context)}</p></div>`);
+  else if(it.phrase&&it.phraseVi)L.push(`<div class="blk"><h4>Trong cụm này</h4><p><b>${esc(it.phrase)}</b> → ${esc(it.phraseVi)}</p></div>`);
+  if(it.ctxVi)L.push(`<h4>Cả câu (dịch máy)</h4><p>${esc(it.ctxVi)}</p>`);
   if(it.note)L.push(`<h4>Ghi chú</h4><p>${esc(it.note)}</p>`);
-  if(it.defs&&it.defs.length)L.push(`<h4>Định nghĩa tiếng Anh</h4><ul>${it.defs.map(d=>`<li><span class="dim">${esc(d.pos)}:</span> ${esc(d.def)}</li>`).join('')}</ul>`);
   if(it.example)L.push(`<h4>Ví dụ</h4><p class="ex">${esc(it.example)}${it.exVi?`<br><span>${esc(it.exVi)}</span>`:''}</p>`);
+  if(it.senses&&(it.senses.length>1||it.senses[0]&&it.senses[0].terms.length>3))L.push(`<details class="acc"><summary>Các nghĩa khác</summary><ul>${it.senses.map(s=>`<li><span class="dim">${esc(s.pos)}:</span> ${esc(s.terms.join(', '))}</li>`).join('')}</ul></details>`);
+  if(it.defs&&it.defs.length)L.push(`<details class="acc"><summary>Định nghĩa tiếng Anh</summary><ul>${it.defs.map(d=>`<li><span class="dim">${esc(d.pos)}:</span> ${esc(d.def)}</li>`).join('')}</ul></details>`);
   L.push(`<div class="more" ${it.more?'':'hidden'}>${esc(it.more)}</div>`);
-  L.push(`<div class="acts"><button data-a="more">${it.more?'Giải thích lại':(it.context?'Giải thích thêm':'Giải thích bằng AI')}</button>${cached?'<button data-a="redo">Tra lại theo câu này</button>':''}</div>`);
-  L.push(`<p class="ok2">${note?esc(note)+' ':''}${cached?'Đã có trong sổ từ.':'Đã lưu vào sổ từ.'}</p>`);
+  if(it.posGuess&&!it.context)L.push(`<p class="guess">Loại từ và nghĩa là máy đoán theo các từ đứng cạnh. Cần chắc chắn thì bấm Giải thích bằng AI.</p>`);
+  L.push(`<div class="acts"><button class="saved" type="button" disabled>✓ ${cached?'Đã có trong sổ từ':'Đã lưu vào sổ từ'}</button><button class="sec" data-a="more">${it.more?'Giải thích lại':(it.context?'Giải thích thêm':'Giải thích bằng AI')}</button>${cached?'<button class="gh" data-a="redo">Tra lại theo câu này</button>':''}</div>`);
+  if(note)L.push(`<p class="ok2">${esc(note)}</p>`);
   pb.innerHTML=L.join('');
 }
 async function lookup(q,ctx,rect,force){
@@ -1106,7 +1126,7 @@ function weekHtml(w,i){
 <h4>Việc cần làm trong tuần</h4>${w.tasks.map((t,j)=>`<label class="tk"><input type="checkbox" data-k="w${i}t${j}"${PLAN['w'+i+'t'+j]?' checked':''}><span>${esc(t)}</span></label>`).join('')}
 <h4>Điểm Claude chấm</h4><p class="pass">Đạt khi: ${esc(w.pass)}</p>
 <div class="sc"><label>Hiểu bài <input type="number" inputmode="decimal" min="0" max="8" step="0.5" data-s="w${i}c" value="${sv('w'+i+'c')}"> /8</label><label>Thực hành <input type="number" inputmode="decimal" min="0" max="10" step="0.5" data-s="w${i}p" value="${sv('w'+i+'p')}"> /10</label></div>
-<div class="acts bar"><button class="pri" data-a="gen" data-src="w" data-i="${i}">Tạo hội thoại cho tuần này</button><button data-a="phr" data-src="w" data-i="${i}">Thêm cụm vào sổ từ</button><button data-a="ask" data-src="w" data-i="${i}">Hỏi gia sư</button></div>`;
+<div class="acts bar"><button data-a="gen" data-src="w" data-i="${i}">Tạo hội thoại cho tuần này</button><button data-a="phr" data-src="w" data-i="${i}">Thêm cụm vào sổ từ</button><button data-a="ask" data-src="w" data-i="${i}">Hỏi gia sư</button></div>`;
 }
 function renderPlan(){
   setLvl(LVL);
@@ -1114,23 +1134,26 @@ function renderPlan(){
   let po;
   if(had.length)po=new Set([...document.querySelectorAll('#weeks details[open]')].map(d=>+d.dataset.i));
   else po=new Set([curIdx()]);
-  $('#weeks').innerHTML=WEEKS.map((w,i)=>`<details class="wk" data-i="${i}"${po.has(i)?' open':''}><summary><span>${esc(w.t)}${w.gate?`<span class="gt">· ${esc(w.gate)}</span>`:''}</span><span class="cn"></span></summary><div class="wb">${weekHtml(w,i)}</div></details>`).join('');
+  $('#weeks').innerHTML=WEEKS.map((w,i)=>`<details class="wk" data-i="${i}"${po.has(i)?' open':''}><summary><span class="wt">${esc(w.t)}<small class="md">${esc(w.mod)}${w.gate?' · '+esc(w.gate):''}</small></span><span class="rt2"><span class="cn"></span><span class="cc"></span></span></summary><div class="wb">${weekHtml(w,i)}</div></details>`).join('');
   $('#extra').innerHTML=EXTRA.map((w,i)=>`<details class="wk" data-x="${i}"><summary><span>${esc(w.t)}</span></summary><div class="wb"><p>${esc(w.goal)}</p>
 <h4>Kiến thức BA</h4><ul>${w.ba.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
 <h4>Cụm tiếng Anh</h4><ul class="ph">${w.ph.map(p=>`<li>${esc(p[0])} <span>– ${esc(p[1])}</span></li>`).join('')}</ul>
-<div class="acts bar"><button class="pri" data-a="gen" data-src="x" data-i="${i}">Tạo hội thoại</button><button data-a="phr" data-src="x" data-i="${i}">Thêm cụm vào sổ từ</button><button data-a="ask" data-src="x" data-i="${i}">Hỏi gia sư</button></div></div></details>`).join('');
+<div class="acts bar"><button data-a="gen" data-src="x" data-i="${i}">Tạo hội thoại</button><button data-a="phr" data-src="x" data-i="${i}">Thêm cụm vào sổ từ</button><button data-a="ask" data-src="x" data-i="${i}">Hỏi gia sư</button></div></div></details>`).join('');
   updPlan();
 }
 function updPlan(){
   let tot=0,dn=0,ok=0;
   document.querySelectorAll('#weeks details').forEach(d=>{
     const i=+d.dataset.i,c=wkCount(i),n=WEEKS[i].tasks.length;tot+=n;dn+=c;
-    const b=d.querySelector('.cn'),p=passed(i);if(p)ok++;
-    b.textContent=p?'Đạt':c+'/'+n;b.classList.toggle('done',p);
+    const b=d.querySelector('.cn'),p=passed(i),cu=i===curIdx();if(p)ok++;
+    b.textContent=p?'✓ Đạt':cu?'Đang học':'Chưa tới';b.className='cn '+(p?'done':cu?'cur':'no');d.querySelector('.cc').textContent=c+'/'+n+' việc';
   });
   const pc=Math.round(ok/WEEKS.length*100);
   $('#progBar').style.width=pc+'%';$('#prog').setAttribute('aria-valuenow',pc);
-  $('#progTxt').textContent=`Đã đạt ${ok} trên ${WEEKS.length} tuần · đã làm ${dn} trên ${tot} việc · đang học ${curWeek().t}`;
+  $('#progTxt').textContent=`Đã đạt ${ok} trên ${WEEKS.length} tuần · đã làm ${dn} trên ${tot} việc`;
+  const ci=curIdx(),cw=WEEKS[ci],cc=wkCount(ci),nx=cw.tasks.find((_,j)=>!PLAN['w'+ci+'t'+j]);
+  $('#thisWk').innerHTML=`<p class="lb">Tuần này</p><h2>${esc(cw.t)} <small>${esc(cw.mod)}</small></h2><p>Đã làm ${cc}/${cw.tasks.length} việc${passed(ci)?' · đã đạt':''}</p>${nx?`<p class="lb">Việc kế tiếp</p><p>${esc(nx)}</p>`:''}<div class="bar"><button class="pri" data-a="gen" data-src="w" data-i="${ci}">Tạo hội thoại cho tuần này</button><button data-a="ask" data-src="w" data-i="${ci}">Hỏi gia sư</button><button data-a="rep">${IC.copy}<span>Sao chép báo cáo tuần cho Claude</span></button></div>`;
+  $('#exN').textContent=EXTRA.length;
 }
 function addPhrases(list,label){
   let n=0;
@@ -1181,6 +1204,7 @@ function planClick(e){
 }
 $('#weeks').addEventListener('click',planClick);
 $('#extra').addEventListener('click',planClick);
+$('#thisWk').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;if(b.dataset.a==='rep')$('#bRep').click();else planClick(e)});
 
 /* ===== ôn từ ===== */
 const rv={q:[],cur:null,shown:false,n:0};
@@ -1207,7 +1231,7 @@ function startReview(){rv.q=dueList().slice(0,30);rv.n=0;nextCard()}
 function nextCard(){rv.cur=rv.q.shift()||null;rv.shown=false;renderReview()}
 function renderReview(){
   const box=$('#revBox'),w=rv.cur,due=dueList().length;
-  $('#revStat').textContent=`Tổng ${words.length} từ · đến hạn ${due} · đã ôn trong lần này ${rv.n}`;
+  $('#revStat').innerHTML=`<span>Đến hạn ${due}</span><span>Đã ôn lần này ${rv.n}</span><span>Tổng ${words.length} từ</span>`;
   if(!words.length){box.innerHTML='<p class="hint">Sổ từ đang trống. Qua tab Đọc, bôi đen vài từ rồi quay lại đây.</p>';return}
   if(!w){
     const nxt=words.map(x=>x.due||0).filter(d=>d>Date.now()).sort((a,b)=>a-b)[0];
@@ -1217,7 +1241,7 @@ function renderReview(){
   box.innerHTML=`<div class="card"><div class="cterm">${esc(w.term)}</div>${w.ipa?`<div class="cipa">${esc(w.ipa)}</div>`:''}
 <div class="bar" style="justify-content:center;margin:10px 0 0"><button class="ic" data-r="say" aria-label="Nghe phát âm">${IC.say}</button></div>
 ${rv.shown?`<div class="cans"><p class="mean">${esc(mean(w))}</p>${w.pos?`<p class="dim">${esc(w.pos)}</p>`:''}${w.context?`<p><i>Trong câu:</i> ${esc(w.context)}</p>`:''}${w.ctx?`<p><i>Câu gốc:</i> ${esc(w.ctx)}</p>`:''}${w.example?`<p><i>Ví dụ:</i> ${esc(w.example)}</p>`:''}</div>
-<div class="rt">${['Quên','Khó','Nhớ','Dễ'].map((l,g)=>`<button data-g="${g}">${l}<small>${fmt(calc(w,g).due-Date.now())}</small></button>`).join('')}</div>`
+<div class="rt">${['Quên','Khó','Nhớ','Dễ'].map((l,g)=>`<button data-g="${g}" class="${g===0?'bad':g===3?'good':''}">${l}<small>${fmt(calc(w,g).due-Date.now())}</small></button>`).join('')}</div>`
 :`<div class="cans" style="text-align:center"><button class="pri" data-r="show">Hiện đáp án (Space)</button></div>`}</div>`;
   if(rv.shown){const b=box.querySelector('[data-g="2"]');if(b)b.focus({preventScroll:true})}
 }
@@ -1291,6 +1315,335 @@ $('#tForm').addEventListener('submit',async e=>{
 
 renderList();
 }
+</script>
+<style>
+/* ===== Giao diện MaiBA (theo Figma "UI lần 1") ===== */
+body{background:var(--bg);font-size:15px;line-height:1.47}
+button{min-height:40px;border-radius:8px;border:1px solid var(--vien);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;padding:0 16px}
+button:hover{border-color:var(--acc);color:var(--acc)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.pri:hover{background:var(--prih);border-color:var(--prih);color:#fff}
+.sec{border-color:var(--acc);color:var(--acc);background:var(--card)}
+.gh,.ic.gh{border-color:transparent;background:transparent;color:var(--mute)}
+.gh:hover{background:var(--accbg);color:var(--acc);border-color:transparent}
+.ic{width:40px;min-width:40px;padding:0;display:inline-grid;place-items:center}
+.ic svg{width:20px;height:20px}
+input,select,textarea{border-color:var(--vien)!important;border-radius:8px!important}
+a{color:var(--acc)}
+.tag{color:var(--mute);font-size:13px}
+
+/* thanh trên */
+.top{position:sticky;top:0;z-index:40;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+.top .in{max-width:1376px;height:64px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:32px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+.bt{display:flex;flex-direction:column;line-height:1.25}
+.nm{font-size:15px;font-weight:600}.nm span{color:var(--acc)}
+.bt small{font-size:12px;color:var(--mute)}
+.top .tabs{display:flex;gap:0;height:64px;border:0;margin:0;overflow:visible;flex:1}
+.top .tabs button{display:flex;align-items:center;gap:6px;height:64px;min-height:64px;padding:0 16px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--mute);font-size:15px;font-weight:600}
+.top .tabs button svg{display:none}
+.top .tabs button:hover{color:var(--acc);background:transparent;border-bottom-color:var(--line)}
+.top .tabs button[aria-selected=true]{color:var(--acc);background:var(--accbg);border-bottom-color:var(--pri)}
+.tabs .ls{display:none}
+#dueN{background:var(--pri);color:#fff;border-radius:999px;padding:0 6px;font-size:11px;line-height:18px;min-width:18px;text-align:center;margin:0}
+.st{display:flex;align-items:center;gap:12px;flex:none;color:var(--ink)}
+.chip{min-height:28px;height:28px;padding:0 10px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.chip b,#dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin:0}
+#dot.ai{background:var(--pri)}
+
+/* bố cục */
+.wrap{max-width:1124px;margin:0 auto;padding:24px 32px 96px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 340px}#vocab{position:sticky;top:88px;max-height:calc(100vh - 112px)}}
+body:not([data-tab=read]):not([data-tab=rev]) .wrap,body.vc .wrap{grid-template-columns:minmax(0,1fr);max-width:1024px}
+body:not([data-tab=read]):not([data-tab=rev]) #vocab,body.vc #vocab{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:32px}
+.panel h1{margin:0 0 8px;font-size:28px;line-height:36px;font-weight:600}
+.panel h2{font-size:20px;font-weight:600;line-height:28px}
+
+/* đọc */
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.rhead h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhead .pri{flex:none}
+#docTag:empty{display:none}
+#docTag{margin:6px 0 0}
+.tools{display:flex;gap:4px;margin:16px 0}
+.tools .ic{font-weight:600;font-size:14px}
+.tools .ic[aria-pressed=true]{background:var(--accbg);color:var(--acc)}
+.note{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:8px;font-size:14px;line-height:20px;margin:0 0 24px}
+.note svg{width:20px;height:20px;flex:none}
+.note>span{flex:1;padding-top:0}
+.note .ic{width:28px;min-width:28px;min-height:28px;height:28px;margin:-4px -8px -4px 0;color:inherit}
+.note .ic svg{width:18px;height:18px}
+.note.info{background:var(--infobg);color:var(--info)}
+#hint[hidden]{display:none}
+#doc{max-width:none;--dfs:18px}
+#doc .ln{margin:0 0 16px;padding-left:16px;border-left:3px solid var(--c,var(--line));font-size:var(--dfs);line-height:1.65}
+#doc .sp{font-size:13px;font-weight:600;line-height:18px;margin-bottom:4px}
+body.nosp #doc .sp{display:none}
+.c0{--c:var(--acc)}.c1{--c:light-dark(#0F766E,#5eead4)}.c2{--c:light-dark(#86198F,#f0abfc)}.c3{--c:light-dark(#475569,#cbd5e1)}.c4{--c:var(--warn)}
+#doc .ln.speaking{background:var(--accbg);border-radius:0 8px 8px 0}
+.empty-st{color:var(--mute);padding:32px 0;text-align:center}
+.lab{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+#ed textarea{min-height:156px;border-radius:8px;background:var(--card);font-size:15px}
+#notes{max-width:none;margin-top:24px}
+.nt{border:1px solid var(--vien);border-radius:8px}
+.nt>summary{min-height:48px;font-weight:600;font-size:15px}
+.ntb h4{color:var(--acc)}
+
+/* sổ từ */
+#vocab{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card);display:flex;flex-direction:column}
+#list{overflow:auto;flex:1}
+.vh{display:flex;align-items:center;justify-content:space-between}
+#vocab h2{font-size:20px;font-weight:600;gap:8px;align-items:center}
+#cnt{font-size:11px;background:var(--pri);color:#fff;border-radius:999px;padding:0 7px;line-height:18px;font-weight:600}
+#q{min-height:40px;margin:12px 0;background:var(--card);font-size:15px}
+.cp{flex-direction:column;align-items:flex-start;gap:8px}
+.cp button{flex:none;min-height:32px;padding:0 12px;font-size:13px;border-color:var(--acc);color:var(--acc)}
+#list li{border-top:0;border-bottom:1px solid var(--line);padding:10px 0}
+#list .w{font-size:15px;font-weight:600}
+#list .ipa{color:var(--mute);font-size:12px;margin-left:4px}
+#list .m{color:var(--ink);font-size:15px}
+.ia .ic{width:36px;min-width:36px;min-height:36px;color:var(--mute)}
+.ia .ic[data-a=del]{color:var(--err)}
+.ia .ic:hover{background:var(--accbg)}
+#vX{transform:none}
+#fabV{display:none;position:fixed;right:24px;bottom:24px;z-index:35;min-height:48px;border-radius:999px;padding:0 16px;gap:8px;align-items:center;border:1px solid var(--acc);color:var(--acc);background:var(--card);box-shadow:0 6px 20px rgba(31,41,55,.18)}
+#fabV svg{width:20px;height:20px}
+#fabV b{background:var(--pri);color:#fff;border-radius:999px;font-size:11px;line-height:18px;min-width:18px;padding:0 5px}
+body.vc[data-tab=read] #fabV,body.vc[data-tab=rev] #fabV{display:inline-flex}
+#vBack{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:44}
+#vBack[hidden]{display:none}
+
+/* popup tra từ */
+#pop{border-radius:12px;border-color:var(--line);box-shadow:0 12px 40px rgba(31,41,55,.22);padding:16px;width:380px;max-height:480px}
+.term{font-size:20px;font-weight:600;line-height:28px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.meta .ty{background:var(--accbg);color:var(--acc);border-radius:999px;padding:0 8px;font-size:12px;line-height:22px;font-weight:600}
+#pop .ipa{color:var(--ink);font-weight:400;margin:0;font-size:14px}
+.meta .ic{width:32px;min-width:32px;min-height:32px;height:32px}
+.pos{background:var(--bg);color:var(--mute);border-radius:999px;padding:0 8px;font-size:12px;line-height:22px}
+.mean{font-size:18px;font-weight:600;line-height:26px;margin:12px 0 8px}
+.blk{background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:8px}
+.blk h4{margin:0 0 2px!important}
+#pop h4{color:var(--mute);font-size:12px;font-weight:600;margin:12px 0 2px}
+#pop p{font-size:14px;line-height:20px}
+#pop ul{font-size:14px;line-height:20px}
+details.acc{border:1px solid var(--vien);border-radius:8px;margin-top:10px}
+details.acc>summary{cursor:pointer;list-style:none;min-height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-weight:600;font-size:14px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"›";font-size:20px;color:var(--mute);transition:transform .15s}
+details.acc[open]>summary::after{transform:rotate(90deg)}
+details.acc ul{margin:0 12px 10px!important}
+#pop .more{background:var(--accbg)}
+.guess{color:var(--mute);font-size:12px!important;line-height:16px!important;margin-top:10px!important}
+.acts{gap:8px;margin-top:16px;align-items:center}
+.acts button{min-height:40px}
+.saved{background:var(--okbg);border-color:var(--okbg);color:var(--ok)}
+.saved:disabled{opacity:1}
+.acts .gh{color:var(--ink)}
+.ok2{color:var(--mute)}
+.sk{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--bg),var(--line),var(--bg));background-size:200% 100%;animation:sh 1.2s linear infinite;margin:10px 0}
+@keyframes sh{to{background-position:-200% 0}}
+.err{color:var(--err)}
+
+/* toast, hộp thoại */
+#toast{background:var(--hd);border-radius:8px}
+#toast button{color:#c7d2fe}
+dialog{border:0;border-radius:12px;padding:0;width:min(720px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 32px));overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(17,24,39,.5)}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dh h1{margin:0;font-size:24px;line-height:32px;font-weight:600}
+.dbody{display:grid;grid-template-columns:180px minmax(0,1fr);min-height:0;flex:1}
+.dnav{display:flex;flex-direction:column;gap:4px;padding:16px 12px;border-right:1px solid var(--line)}
+.dnav button{justify-content:flex-start;text-align:left;border:0;background:transparent;color:var(--ink);font-weight:500;padding:8px 12px;height:auto;min-height:40px;line-height:1.3}
+.dnav button[aria-selected=true]{background:var(--accbg);color:var(--acc);font-weight:600}
+.dsec{padding:20px 24px 24px;overflow:auto}
+.dsec[hidden]{display:none}
+.dsec .intro{background:var(--bg);border-radius:8px;padding:12px;margin:0 0 8px}
+dialog label{font-size:13px;margin:14px 0 6px}
+dialog input[type=password],dialog input[type=text],dialog select{min-height:40px;background:var(--card);font-size:15px}
+dialog .row{justify-content:flex-end;gap:16px}
+dialog .chk{font-size:15px;margin-top:16px}
+dialog .chk input{accent-color:var(--pri)}
+dialog .sub{margin:0 0 12px 30px}
+dialog .note{margin:12px 0 0}
+dialog h3{font-size:18px;font-weight:600;margin:24px 0 4px}
+dialog textarea{min-height:220px;background:var(--card)}
+#s-bk .pri,#bImp{margin:8px 0}
+
+/* tạo hội thoại */
+.form label{font-size:13px;font-weight:600}
+.form select,.form input,.form textarea{min-height:40px;background:var(--card);font-size:15px}
+details.how summary::after,.nt>summary::after{color:var(--acc)}
+
+/* lộ trình */
+.phead{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:20px}
+.phead .tag{margin:0}
+.lv{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:6px;min-width:240px}
+.lv select{min-height:40px;padding:0 12px;border:1px solid;background:var(--card);font-size:15px}
+.tw{background:var(--accbg);border:1px solid var(--acc);border-radius:12px;padding:20px 24px}
+.tw .lb{margin:0;font-size:12px;font-weight:600;color:var(--acc)}
+.tw h2{margin:4px 0 4px;font-size:20px}
+.tw h2 small{font-size:13px;color:var(--mute);font-weight:500;margin-left:6px}
+.tw p{margin:0 0 10px;font-size:15px}
+.tw .lb+p{margin-top:2px}
+.tw .bar{margin:16px 0 0;gap:8px}
+.tw .bar button:not(.pri){border-color:var(--acc);color:var(--acc)}
+.tw .bar button svg{width:18px;height:18px;margin-right:6px;vertical-align:-4px}
+.pg{display:flex;align-items:center;gap:16px;margin:20px 0 8px}
+.pg #prog{flex:1;margin:0;height:8px;background:var(--line)}
+.pg .tag{margin:0;white-space:nowrap}
+#progBar{background:var(--pri)}
+.wk{border:1px solid var(--vien);border-radius:8px;margin-top:8px}
+.wk>summary{min-height:56px;padding:8px 16px;font-weight:600;justify-content:flex-start;gap:12px}
+.wk>summary::before{content:"›";font-size:22px;line-height:1;color:var(--mute);transition:transform .15s;flex:none;width:12px}
+.wk[open]>summary::before{transform:rotate(90deg)}
+.wk .wt{flex:1;display:flex;flex-direction:column;font-size:15px}
+.wk .md{font-size:12px;font-weight:400;color:var(--mute)}
+.rt2{display:flex;align-items:center;gap:12px;flex:none}
+.wk .cn{font-size:12px;font-weight:600;border-radius:999px;padding:0 10px;line-height:22px;background:var(--bg);color:var(--mute)}
+.wk .cn.cur{background:var(--accbg);color:var(--acc)}
+.wk .cn.done{background:var(--okbg);color:var(--ok)}
+.wk .cc{font-size:13px;font-weight:400;color:var(--mute);min-width:56px;text-align:right}
+.wb{padding:0 16px 16px 40px}
+.wb .mod{display:none}
+.wb h4{font-size:12px}
+.wb .sc input{border:1px solid var(--vien)}
+.howp,.exw{border-style:dashed}
+.exw .wk{margin-left:0}
+.exw .wb .wb{padding-left:24px}
+
+/* ôn từ */
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+.chips2 span{background:var(--bg);border-radius:999px;padding:0 12px;line-height:28px;font-size:13px;font-weight:600}
+.card{border:1px solid var(--line);border-radius:12px;max-width:560px;margin:0 auto;padding:32px 24px}
+.cterm{font-weight:600}
+.cipa{color:var(--mute)}
+.rt button{border-color:var(--vien)}
+.rt button.bad{border-color:var(--err);color:var(--err)}
+.rt button.good{border-color:var(--ok);color:var(--ok)}
+
+/* gia sư */
+.seg{display:inline-flex;background:var(--bg);border-radius:8px;padding:4px;gap:4px;margin:8px 0 16px}
+.seg button{border:0;background:transparent;min-height:36px;color:var(--mute)}
+.seg button[aria-selected=true]{background:var(--card);color:var(--acc);box-shadow:0 1px 3px rgba(31,41,55,.15)}
+.bub{font-size:15px;border-radius:12px}
+.bub.u{background:var(--pri);color:#fff;max-width:560px}
+.bub.m{background:var(--bg);border:1px solid var(--line);max-width:640px}
+.chips button{min-height:36px;border-color:var(--vien);font-size:13px}
+#tIn{border-radius:8px;min-height:64px;background:var(--card)}
+#tNoKey{background:var(--warnbg);color:var(--ink)}
+.hint{background:var(--infobg);border-radius:8px}
+.hint b{color:var(--ink)}
+
+/* điện thoại */
+@media(max-width:699px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .top .in{height:56px;padding:0 16px;gap:12px;justify-content:space-between}
+  .bt small{display:none}
+  .chip{display:none}
+  .top .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;height:auto;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .top .tabs button{flex:1;flex-direction:column;justify-content:center;gap:2px;height:64px;min-height:64px;padding:0;font-size:12px;border:0;position:relative}
+  .top .tabs button svg{display:block;width:22px;height:22px}
+  .top .tabs button[aria-selected=true]{border:0}
+  .tabs .lg{display:none}.tabs .ls{display:inline}
+  #dueN{position:absolute;top:6px;left:calc(50% + 4px)}
+  .wrap{padding:12px 0 96px;gap:0}
+  .panel{border:0;border-radius:0;padding:16px}
+  .panel h1{font-size:24px;line-height:32px}
+  .rhead{flex-direction:column;align-items:stretch;gap:12px}
+  .rhead h1{white-space:normal}
+  .rhead .pri{align-self:flex-start;min-height:48px}
+  #doc{--dfs:17px}
+  button{min-height:44px}
+  .ic{width:44px;min-width:44px}
+  #vocab{display:none!important}
+  body.vo #vocab{display:flex!important;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:45;max-height:85vh;border-radius:16px 16px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
+  body.vo #vocab::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}
+  #vX svg{transform:rotate(90deg)}
+  body[data-tab=read] #fabV,body[data-tab=rev] #fabV{display:inline-flex;right:16px;bottom:calc(80px + env(safe-area-inset-bottom))}
+  body.vo #fabV{display:none!important}
+  #reader{padding-bottom:72px}
+  #pop.sheet{z-index:50;border-radius:16px 16px 0 0;max-height:70vh;padding-top:20px}
+  #pop.sheet::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}
+  #pop.sheet .acts button{flex:1 1 100%;min-height:48px}
+  .phead{flex-direction:column}
+  .lv{min-width:0;width:100%}
+  .pg{flex-direction:column;align-items:stretch;gap:6px}
+  .pg .tag{white-space:normal}
+  .tw{padding:16px}
+  .tw .bar button{flex:1 1 100%}
+  .wb{padding:0 12px 12px}
+  .rt2 .cc{display:none}
+  dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+  .dbody{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .dnav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}
+  .dnav button{flex:none;white-space:nowrap}
+  .dsec{padding:16px}
+  .seg{display:flex}.seg button{flex:1}
+  #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+
+.top .chip{color:var(--ink);background:var(--bg);border:0}
+.top .ic.gh{color:var(--mute);border-color:transparent;background:transparent}
+.exw>summary .wt,.howp>summary .wt{display:block}
+</style>
+<script>
+/* ===== Điều khiển giao diện MaiBA ===== */
+(()=>{
+  const $=s=>document.querySelector(s),B=document.body;
+  const g=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+  const p=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
+  const mob=()=>innerWidth<700;
+  /* tab hiện tại → body[data-tab] để ẩn/hiện Sổ từ */
+  const syncTab=()=>{const b=$('.tabs [aria-selected=true]');B.dataset.tab=b?b.dataset.t:'read';closeV()};
+  new MutationObserver(syncTab).observe($('.tabs'),{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  $('#brand').onclick=e=>{e.preventDefault();$('.tabs [data-t=read]').click();scrollTo({top:0})};
+  $('#chip').onclick=()=>$('#bSet').click();
+  /* Sổ từ: thu gọn trên máy tính, bảng trượt trên điện thoại */
+  const closeV=()=>{B.classList.remove('vo');$('#vBack').hidden=true};
+  if(g('dt_vc'))B.classList.add('vc');
+  $('#vX').onclick=()=>{if(mob())closeV();else{B.classList.add('vc');p('dt_vc','1')}};
+  $('#fabV').onclick=()=>{if(mob()){B.classList.add('vo');$('#vBack').hidden=false}else{B.classList.remove('vc');p('dt_vc','')}};
+  $('#vBack').onclick=closeV;
+  const cnt=()=>{$('#fabN').textContent=$('#cnt').textContent};
+  new MutationObserver(cnt).observe($('#cnt'),{childList:true,characterData:true,subtree:true});cnt();
+  /* Gợi ý */
+  if(g('dt_hint'))$('#hint').hidden=true;
+  $('#hintX').onclick=()=>{$('#hint').hidden=true;p('dt_hint','1')};
+  /* Công cụ đọc */
+  const doc=$('#doc');let fs=+g('dt_fs')||0;
+  const setFs=()=>{if(fs)doc.style.setProperty('--dfs',fs+'px');else doc.style.removeProperty('--dfs');p('dt_fs',fs?String(fs):'')};setFs();
+  const base=()=>parseFloat(getComputedStyle(doc).getPropertyValue('--dfs'))||18;
+  $('#fsUp').onclick=()=>{fs=Math.min(26,base()+2);setFs()};
+  $('#fsDn').onclick=()=>{fs=Math.max(14,base()-2);setFs()};
+  const sp=$('#spT');if(g('dt_sp')){B.classList.add('nosp');sp.setAttribute('aria-pressed','true')}
+  sp.onclick=()=>{const on=B.classList.toggle('nosp');sp.setAttribute('aria-pressed',on);p('dt_sp',on?'1':'')};
+  const pl=$('#playAll');
+  const stop=()=>{try{speechSynthesis.cancel()}catch(e){}pl.setAttribute('aria-pressed','false');doc.querySelectorAll('.speaking').forEach(x=>x.classList.remove('speaking'))};
+  pl.onclick=()=>{
+    if(pl.getAttribute('aria-pressed')==='true')return stop();
+    const L=[...doc.querySelectorAll('.ln')].filter(l=>l.querySelector('.tx'));if(!L.length||!('speechSynthesis' in window))return;
+    stop();pl.setAttribute('aria-pressed','true');
+    L.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l.querySelector('.tx').textContent);u.lang='en-US';u.rate=.95;
+      u.onstart=()=>{doc.querySelectorAll('.speaking').forEach(x=>x.classList.remove('speaking'));l.classList.add('speaking')};
+      if(i===L.length-1)u.onend=stop;speechSynthesis.speak(u)});
+  };
+  /* Gia sư: nút chế độ đồng bộ với ô chọn ẩn */
+  const tm=$('#tMode'),seg=$('.seg');
+  const syncSeg=()=>seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===tm.value));
+  seg.onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;tm.value=b.dataset.m;tm.dispatchEvent(new Event('change'));syncSeg()};
+  new MutationObserver(()=>{if(!$('#tutor').hidden)syncSeg()}).observe($('#tutor'),{attributes:true,attributeFilter:['hidden']});syncSeg();
+  /* Cài đặt: 3 mục */
+  const dn=$('.dnav');
+  const showS=s=>{dn.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===s));['ai','pf','bk'].forEach(k=>$('#s-'+k).hidden=k!==s)};
+  dn.onclick=e=>{const b=e.target.closest('button[data-s]');if(b)showS(b.dataset.s)};
+  syncTab();
+})();
+
 </script>
 </body>
 </html>
