@@ -81,7 +81,7 @@ a{color:var(--acc)}
 <section id="reader" class="panel" aria-label="Hội thoại">
   <div class="rhead"><h1 id="docTitle">Hội thoại</h1><button id="bEdit" class="pri">Dán hội thoại mới</button></div>
   <p class="tag" id="docTag"></p>
-  <div class="tools" role="toolbar" aria-label="Công cụ đọc"><button class="ic gh" id="fsDn" type="button" aria-label="Chữ nhỏ hơn" title="Chữ nhỏ hơn">A−</button><button class="ic gh" id="fsUp" type="button" aria-label="Chữ lớn hơn" title="Chữ lớn hơn">A+</button><button class="ic gh" id="spT" type="button" aria-pressed="false" aria-label="Ẩn tên người nói" title="Ẩn hoặc hiện tên người nói"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ic gh" id="playAll" type="button" aria-pressed="false" aria-label="Nghe cả hội thoại" title="Nghe cả hội thoại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></button><button class="tap gh" id="tapT" type="button" aria-pressed="false" title="Bật thì chạm một lần vào từ là tra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.9-2.5L4 15.5a1.6 1.6 0 0 1 2.5-2L9 16"/></svg><span>Chạm để tra</span></button></div>
+  <div class="tools" role="toolbar" aria-label="Công cụ đọc"><button class="ic gh" id="fsDn" type="button" aria-label="Chữ nhỏ hơn" title="Chữ nhỏ hơn">A−</button><button class="ic gh" id="fsUp" type="button" aria-label="Chữ lớn hơn" title="Chữ lớn hơn">A+</button><button class="ic gh" id="spT" type="button" aria-pressed="false" aria-label="Ẩn tên người nói" title="Ẩn hoặc hiện tên người nói"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ic gh" id="playAll" type="button" aria-pressed="false" aria-label="Nghe cả hội thoại" title="Nghe cả hội thoại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></button><button class="offb gh" id="offB" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg><span>Tải để học offline</span></button><button class="tap gh" id="tapT" type="button" aria-pressed="false" title="Bật thì chạm một lần vào từ là tra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.9-2.5L4 15.5a1.6 1.6 0 0 1 2.5-2L9 16"/></svg><span>Chạm để tra</span></button></div>
   <div id="ed" hidden>
     <label for="ta" class="lab">Dán hội thoại tiếng Anh vào đây</label>
     <textarea id="ta" placeholder="Dán hội thoại vào đây. Mỗi lượt lời một dòng, dạng  Tên: nội dung  sẽ được tô màu theo người nói. Dòng bắt đầu bằng # là tiêu đề."></textarea>
@@ -404,6 +404,7 @@ function renderDoc(){
   }).join('');
   const h1=$('#doc .ln.h');$('#docTitle').textContent=h1?h1.textContent:(text.trim()?'Hội thoại':'Chưa có hội thoại');if(h1)h1.remove();
   if(!text.trim())$('#doc').innerHTML='<p class="empty-st">Chưa có hội thoại. Bấm Dán hội thoại mới để bắt đầu.</p>';
+  if(typeof offLabel==='function')setTimeout(offLabel,0);
   $('#docTag').textContent=isSample?'Đang hiện hội thoại mẫu. Dán hội thoại của bạn để thay.':'';
 }
 renderDoc();renderNotes();
@@ -522,8 +523,33 @@ async function memory(q){
   const r=await fetch('https://api.mymemory.translated.net/get?langpair=en|vi&q='+encodeURIComponent(q));
   const j=await r.json();return {tr:S(j.responseData&&j.responseData.translatedText),dict:[]};
 }
-const translate=q=>gtx(q).catch(()=>memory(q));
+/* ---------- bộ nhớ tra để học offline: mọi kết quả tra đều được lưu lại trong máy ---------- */
+let OFF={};try{OFF=JSON.parse(get('dt_off')||'{}')||{}}catch(e){OFF={}}
+let offT=0;
+function offSave(){clearTimeout(offT);offT=setTimeout(()=>{let s=JSON.stringify(OFF);
+  if(s.length>3e6){const ks=Object.keys(OFF).sort((a,b)=>(OFF[a].t||0)-(OFF[b].t||0));for(const k of ks.slice(0,Math.ceil(ks.length*.3)))delete OFF[k];s=JSON.stringify(OFF)}
+  try{localStorage.setItem('dt_off',s)}catch(e){}},400)}
+const offKey=(p,q)=>p+':'+String(q).toLowerCase().replace(/\s+/g,' ').trim();
+const offGet=(p,q)=>{const e=OFF[offKey(p,q)];return e?e.v:undefined};
+const offHas=(p,q)=>offKey(p,q) in OFF;
+const offPut=(p,q,v)=>{OFF[offKey(p,q)]={v,t:Date.now()};offSave()};
+const isOff=()=>navigator.onLine===false;
+const offErr=()=>{const e=new Error('offline');e.offline=true;return e};
+async function translate(q){
+  const c=offGet('t',q);if(c)return c;
+  if(isOff())throw offErr();
+  const r=await gtx(q).catch(()=>memory(q));
+  if(r&&r.tr)offPut('t',q,r);
+  return r;
+}
 async function dictLookup(w){
+  if(offHas('d',w))return offGet('d',w)||null;
+  if(isOff())return null;
+  const r=await dictNet(w);
+  if(navigator.onLine!==false)offPut('d',w,r);
+  return r;
+}
+async function dictNet(w){
   const tries=[w];
   const l=w.toLowerCase();
   if(/ies$/.test(l))tries.push(l.replace(/ies$/,'y'));
@@ -731,6 +757,7 @@ async function lookup(q,ctx,rect,force){
   let r=null,note='';
   try{r=await freeLookup(q,ctx)}
   catch(e){
+    if(isOff()||e.offline||e instanceof TypeError){pendWord(q,ctx,my);return}
     if(!aiP){if(my===reqId)pb.innerHTML=`<p class="err">Không tra được. Kiểm tra kết nối mạng rồi thử lại.</p>`;return}
     const a=await aiP;if(a.e){if(my===reqId)pb.innerHTML=`<p class="err">Không tra được. Kiểm tra kết nối mạng rồi thử lại.</p>`;return}
     r=Object.assign(a.x,{ai:true})
@@ -758,6 +785,69 @@ async function lookup(q,ctx,rect,force){
   }
   if(my===reqId)showItem(it,false,note);
 }
+function pendWord(q,ctx,my){
+  const id='w'+hash(norm(q)),old=words.find(w=>w.id===id);
+  const it=Object.assign({},old||{},{id,q,term:old&&old.term||q,ctx,type:/\s/.test(q)?'phrase':'word',pending:true,meaning:old&&old.meaning||''});
+  saveWord(it);
+  if(my===reqId)pb.innerHTML=`<div class="hd"><div class="term">${esc(q)}</div></div><div class="note warnn">Bạn đang offline và đoạn này chưa được tải trước. Đã lưu vào Sổ từ với nhãn <b>Chờ tra</b>, app sẽ tự tra khi có mạng.</div>`;
+}
+let pendBusy=false;
+async function runPending(){
+  if(pendBusy||isOff())return;
+  const P=words.filter(w=>w.pending);if(!P.length)return;
+  pendBusy=true;let n=0;
+  for(const w of P){
+    try{
+      const r=await freeLookup(w.q,w.ctx);
+      const keep={};for(const k of ['ease','ivl','due','rv','lapse','cls','lr','t','more'])if(w[k]!==undefined)keep[k]=w[k];
+      const nw=Object.assign({q:w.q,ctx:w.ctx,more:''},r,keep);nw.id='w'+hash(norm(nw.term));
+      const i=words.indexOf(w);if(i>=0)words.splice(i,1);
+      const j=words.findIndex(x=>x.id===nw.id);if(j>=0)words.splice(j,1);
+      words.splice(Math.max(0,i),0,nw);n++;
+    }catch(e){if(isOff())break}
+  }
+  save();renderList();pendBusy=false;
+  if(n)toast(`Đã tra xong ${n} từ chờ tra`);
+}
+addEventListener('online',()=>{document.body.classList.remove('offline');showEng();setTimeout(runPending,1500)});
+addEventListener('offline',offUI);
+function offUI(){document.body.classList.add('offline');$('#eng').textContent='Offline';$('#chip').title='Đang không có mạng. Bài đã tải trước vẫn tra được.'}
+if(isOff())setTimeout(offUI,0);
+setTimeout(runPending,3000);
+
+/* ---------- tải bài để học offline ---------- */
+const STOP=new Set("a an the and or but if so to of in on at by for with from as is are was were be been being am do does did done have has had having i you he she it we they me him her us them my your his its our their this that these those there here what which who whom whose when where why how not no yes can could will would shall should may might must let just very also too than then now well okay ok sure right about into over under up down out off again more most some any all each every other such own same only both few many much one two three first last next new good get got go going make made take need want like know think see say said tell told ask give use way thing things time day week today hi hello thanks thank please sorry im it's i'm we're you're they're don't doesn't didn't can't won't isn't aren't that's let's i'll we'll i'd we've".split(' '));
+let offRun=null;
+const offDocs=()=>{try{return JSON.parse(get('dt_offdocs')||'[]')}catch(e){return []}};
+function offLabel(){
+  const b=$('#offB');if(!b||offRun)return;
+  const ok=text.trim()&&offDocs().includes(hash(text));
+  b.querySelector('span').textContent=ok?'Đã tải offline':'Tải để học offline';b.classList.toggle('ok',!!ok);
+  b.title=ok?'Bài này đã sẵn sàng học offline. Bấm để tải lại.':'Khi có mạng, tải trước nghĩa các từ và bản dịch từng câu để học khi offline';
+}
+$('#offB').onclick=async()=>{
+  const b=$('#offB'),lb=b.querySelector('span');
+  if(offRun){offRun.stop=true;return}
+  if(isOff())return toast('Cần có mạng để tải bài.');
+  const lines=[...document.querySelectorAll('#doc .ln .tx')].map(x=>x.textContent.slice(0,500)).filter(Boolean);
+  if(!lines.length)return toast('Chưa có hội thoại để tải.');
+  const seen=new Set(),jobs=[];
+  for(const l of lines){if(!offHas('t',l))jobs.push(()=>translate(l));
+    for(let m of l.match(/[A-Za-z][A-Za-z'’-]*/g)||[]){m=m.toLowerCase().replace(/’/g,"'").replace(/'s$/,'').replace(/[-']+$/,'');
+      if(m.length<3||STOP.has(m)||seen.has(m))continue;seen.add(m);
+      if(!offHas('t',m))jobs.push(()=>translate(m));
+      if(!offHas('d',m))jobs.push(()=>dictLookup(m));}}
+  offRun={stop:false};b.classList.add('run');let done=0,fail=0;const N=jobs.length;
+  const tick=()=>{lb.textContent=`Đang tải ${done}/${N} · bấm để dừng`};tick();
+  const worker=async()=>{while(jobs.length&&!offRun.stop){const f=jobs.shift();try{await f()}catch(e){fail++}done++;tick();await new Promise(r=>setTimeout(r,120))}};
+  await Promise.all([worker(),worker(),worker()]);
+  const stopped=offRun.stop;offRun=null;b.classList.remove('run');
+  if(!stopped&&fail<=N*0.2){const d=offDocs().filter(h=>h!==hash(text));d.unshift(hash(text));put('dt_offdocs',JSON.stringify(d.slice(0,40)));toast(`Đã tải xong: ${seen.size} từ và ${lines.length} câu, học offline được.`)}
+  else toast(stopped?'Đã dừng tải. Phần đã tải vẫn dùng offline được.':'Một số mục chưa tải được, thử bấm lại khi mạng ổn định.');
+  offLabel();
+};
+setTimeout(offLabel,0);
+
 async function explain(btn){
   const it=cur;if(!it)return;
   const box=pb.querySelector('.more');box.hidden=false;
@@ -859,7 +949,7 @@ function renderList(){
   document.querySelectorAll('#list details[open]').forEach(d=>open.add(d.closest('li').dataset.id));
   const L=shown();
   $('#cnt').textContent=words.length;updDue();
-  $('#list').innerHTML=L.length?L.map(w=>`<li data-id="${esc(w.id)}"><details${open.has(w.id)?' open':''}><summary><span class="w">${esc(w.term)}</span>${w.ipa?` <span class="ipa">${esc(w.ipa)}</span>`:''}<span class="m">${esc(mean(w))}</span></summary><div class="det">
+  $('#list').innerHTML=L.length?L.map(w=>`<li data-id="${esc(w.id)}"><details${open.has(w.id)?' open':''}><summary><span class="w">${esc(w.term)}</span>${w.ipa?` <span class="ipa">${esc(w.ipa)}</span>`:''}<button class="ic gh spk" type="button" data-a="say" aria-label="Nghe “${esc(w.term)}”" title="Nghe phát âm">${IC.say}</button><span class="m">${w.pending?'<span class="pend">Chờ tra khi có mạng</span>':esc(mean(w))}</span></summary><div class="det">
 ${w.pos?`<p><i>Từ loại:</i> ${esc(w.pos)}</p>`:''}${w.senses&&w.senses.length?`<p><i>Các nghĩa:</i> ${esc(w.senses.map(s=>s.pos+': '+s.terms.join(', ')).join(' · '))}</p>`:''}${w.translation&&w.meaning?`<p><i>Dịch:</i> ${esc(w.translation)}</p>`:''}${w.context?`<p><i>Trong câu:</i> ${esc(w.context)}</p>`:''}${w.ctx?`<p><i>Câu gốc:</i> ${esc(w.ctx)}</p>`:''}${w.ctxVi?`<p><i>Dịch câu:</i> ${esc(w.ctxVi)}</p>`:''}${w.note?`<p><i>Ghi chú:</i> ${esc(w.note)}</p>`:''}${w.example?`<p><i>Ví dụ:</i> ${esc(w.example)}${w.exVi?' — '+esc(w.exVi):''}</p>`:''}${w.more?`<p class="mo">${esc(w.more)}</p>`:''}
 </div></details><div class="ia"><button class="ic" data-a="copy" aria-label="Sao chép “${esc(w.term)}”">${IC.copy}</button><button class="ic" data-a="del" aria-label="Xóa “${esc(w.term)}”">${IC.del}</button></div></li>`).join('')
   :`<li class="empty">${words.length?'Không có từ nào khớp.':'Chưa có từ nào. Bôi đen một từ trong hội thoại để bắt đầu.'}</li>`;
@@ -869,6 +959,7 @@ $('#q').addEventListener('input',renderList);
 $('#list').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;
   const id=b.closest('li').dataset.id,w=words.find(x=>x.id===id);if(!w)return;
+  if(b.dataset.a==='say'){e.preventDefault();say(w);return}
   if(b.dataset.a==='del')delWord(id);else copy(line(w),'Đã sao chép “'+w.term+'”');
 });
 $('#cpList').onclick=()=>{const L=shown();if(!L.length)return toast('Sổ từ đang trống.');copy(L.map(line).join('\n'),`Đã sao chép ${L.length} từ`)};
@@ -1308,7 +1399,7 @@ function renderReview(){
   if(rv.mode==='card')return renderCard();
   const box=$('#revBox'),g=RG[rv.view],L=g.f(),now=Date.now();
   box.innerHTML=`<div class="rbar"><p class="tag">${g.d}</p><div class="bar">${L.length?`<button class="pri" data-r="start">Ôn lần lượt (${L.length})</button>`:''}<button class="sec" data-r="cp">Sao chép danh sách</button><button class="sec" data-r="tsv">Sao chép dạng bảng</button></div></div>`+
-  (L.length?`<ul class="rlist">${L.map(w=>{const o=rv.open.has(w.id);return `<li data-id="${esc(w.id)}"><div class="rh"><div class="rw"><b>${esc(w.term)}</b>${w.ipa?` <span class="ipa">${esc(w.ipa)}</span>`:''}${w.cls!==undefined?` <span class="ck ${CLC[w.cls]}">${CLS[w.cls]}</span>`:''}${rv.view==='need'&&w.due?` <span class="dd">${w.due<=now?'đến hạn':'ôn sau '+fmt(w.due-now)}</span>`:''}</div><button class="sec ans" data-r="ans" aria-expanded="${o}">${o?'Ẩn đáp án':'Đáp án'}</button></div>${w.ctx?`<p class="rc">${markCtx(w)}</p>`:''}${o?`<div class="ra">${ansHtml(w)}${rateHtml(w)}</div>`:''}</li>`}).join('')}</ul>`:`<p class="empty-st">${g.e}</p>`);
+  (L.length?`<ul class="rlist">${L.map(w=>{const o=rv.open.has(w.id);return `<li data-id="${esc(w.id)}"><div class="rh"><div class="rw"><b>${esc(w.term)}</b>${w.pending?' <span class="pend">Chờ tra</span>':''}${w.ipa?` <span class="ipa">${esc(w.ipa)}</span>`:''}<button class="ic gh spk" type="button" data-r="say" aria-label="Nghe “${esc(w.term)}”" title="Nghe phát âm">${IC.say}</button>${w.cls!==undefined?` <span class="ck ${CLC[w.cls]}">${CLS[w.cls]}</span>`:''}${rv.view==='need'&&w.due?` <span class="dd">${w.due<=now?'đến hạn':'ôn sau '+fmt(w.due-now)}</span>`:''}</div><button class="sec ans" data-r="ans" aria-expanded="${o}">${o?'Ẩn đáp án':'Đáp án'}</button></div>${w.ctx?`<p class="rc">${markCtx(w)}</p>`:''}${o?`<div class="ra">${ansHtml(w)}${rateHtml(w)}</div>`:''}</li>`}).join('')}</ul>`:`<p class="empty-st">${g.e}</p>`);
 }
 function renderCard(){
   const box=$('#revBox'),w=rv.cur;
@@ -1738,6 +1829,22 @@ body[data-tab=rev] #fabV{display:none!important}
   body.vo #list{min-height:0}
   .ia{flex:none}
 }
+
+.spk{width:28px!important;min-width:28px!important;height:28px;min-height:28px!important;padding:0!important;vertical-align:middle;margin-left:2px;color:var(--acc)!important}
+.spk svg{width:16px!important;height:16px!important}
+.rw .spk{align-self:center}
+@media(max-width:699px){.spk{width:36px!important;min-width:36px!important;height:36px;min-height:36px!important}}
+
+/* offline */
+.offb{display:inline-flex!important;align-items:center;gap:6px;min-height:40px;padding:0 10px!important;font-size:13px!important;white-space:nowrap;margin-left:auto!important;flex:none}
+.offb svg{width:20px;height:20px}
+.offb.ok{color:var(--ok)!important}
+.offb.run{color:var(--acc)!important;background:var(--accbg)!important}
+.offb+.tap{margin-left:4px!important}
+.pend{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:0 8px;line-height:22px;background:var(--warnbg);color:var(--warn)}
+.note.warnn{background:var(--warnbg);color:var(--ink);margin:12px 0 0}
+body.offline #dot{background:var(--mute)}
+@media(max-width:699px){body.offline .chip{display:flex!important}.offb span{display:none}.offb.run span{display:inline;font-size:12px}}
 </style>
 <script>
 /* ===== Điều khiển giao diện MaiBA ===== */
