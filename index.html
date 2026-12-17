@@ -625,13 +625,24 @@ async function freeLookup(q,ctx){
 }
 
 /* ---------- AI engine (Gemini) ---------- */
-async function gemini(prompt,json){
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/${MODEL}:generateContent?key=${encodeURIComponent(KEY)}`,{
-    method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:Object.assign({temperature:.3},json?{responseMimeType:'application/json'}:{})})
-  });
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}
+/* Model Flash bản mới mặc định "suy nghĩ" trước khi trả lời nên chậm; tra từ không cần nên tắt hoặc giảm */
+const thinkCfg=()=>/2\.5-flash/.test(MODEL)?{thinkingBudget:0}:/gemini-3/.test(MODEL)?{thinkingLevel:'low'}:null;
+async function gpost(body,ms){
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);
+  try{
+    const send=b=>fetch(`https://generativelanguage.googleapis.com/v1beta/${MODEL}:generateContent?key=${encodeURIComponent(KEY)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:ac.signal});
+    const tc=thinkCfg();let b=body;
+    if(tc){b=JSON.parse(JSON.stringify(body));b.generationConfig=Object.assign({},b.generationConfig,{thinkingConfig:tc})}
+    let r=await send(b);
+    if(r.status===400&&tc)r=await send(body);
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}
+    return j;
+  }catch(e){if(e.name==='AbortError'){const x=new Error('Gemini trả lời quá lâu.');x.status=408;throw x}throw e}
+  finally{clearTimeout(tm)}
+}
+async function gemini(prompt,json,ms){
+  const j=await gpost({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:Object.assign({temperature:.3},json?{responseMimeType:'application/json'}:{})},ms||90000);
   const parts=((j.candidates||[])[0]||{}).content?.parts||[];
   return parts.filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
 }
@@ -639,9 +650,7 @@ async function geminiChat(msgs,system){
   msgs=msgs.slice();while(msgs.length&&msgs[0].role!=='user')msgs.shift();
   const body={contents:msgs.map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.text}]})),generationConfig:{temperature:.6}};
   if(system)body.systemInstruction={parts:[{text:system}]};
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/${MODEL}:generateContent?key=${encodeURIComponent(KEY)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}
+  const j=await gpost(body,90000);
   const parts=((j.candidates||[])[0]||{}).content?.parts||[];
   const t=parts.filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
   if(!t)throw new Error('Gemini không trả lời (có thể bị chặn nội dung), hãy diễn đạt lại.');
@@ -664,18 +673,18 @@ Chỉ trả về MỘT JSON object với đúng các khóa:
 "example_vi": bản dịch câu ví dụ.`;
 }
 async function aiLookup(q,ctx){
-  const raw=await gemini(aiPrompt(q,ctx),true);
+  const raw=await gemini(aiPrompt(q,ctx),true,25000);
   const m=raw.match(/\{[\s\S]*\}/);const v=m?JSON.parse(m[0]):null;
   if(!v)throw new Error('AI trả về kết quả không đọc được.');
   const out={type:S(v.type),term:S(v.term)||q,ipa:S(v.ipa),pos:S(v.pos),meaning:S(v.meaning),context:S(v.context),translation:S(v.translation),note:S(v.note),example:S(v.example),exVi:S(v.example_vi)};
   if(!/\s/.test(out.term)){const d=await dictLookup(out.term).catch(()=>null);if(d){if(d.ipa)out.ipa=d.ipa;out.audio=d.audio}}
   return out;
 }
-const aiErr=e=>e&&e.status===429?'Đã hết lượt miễn phí của Gemini trong lúc này, thử lại sau hoặc dùng bản tra miễn phí.':e&&(e.status===400||e.status===403)?'Key Gemini không dùng được, kiểm tra lại trong Cài đặt.':'AI lỗi: '+((e&&e.message)||'không rõ');
+const aiErr=e=>e&&e.status===408?'Gemini trả lời quá lâu (gói miễn phí đang nghẽn).':e&&e.status===429?'Đã hết lượt miễn phí của Gemini trong lúc này, thử lại sau hoặc dùng bản tra miễn phí.':e&&(e.status===400||e.status===403)?'Key Gemini không dùng được, kiểm tra lại trong Cài đặt.':'AI lỗi: '+((e&&e.message)||'không rõ');
 
 /* ---------- popup ---------- */
 const pop=$('#pop'),pb=$('#pb');
-let cur=null,reqId=0;
+let cur=null,reqId=0,aiWait='';
 function place(rect){
   pop.hidden=false;
   if(innerWidth<700){pop.classList.add('sheet');return}
@@ -691,7 +700,8 @@ function showItem(it,cached,note){
   const L=[];
   L.push(`<div class="hd"><div class="term">${esc(it.term)}</div></div>`);
   L.push(`<div class="meta"><span class="ty">${it.type==='sentence'?'câu':it.type==='phrase'?'cụm':'từ'}</span>${it.ipa?`<span class="ipa">${esc(it.ipa)}</span>`:''}<button class="ic gh" data-a="say" aria-label="Nghe phát âm" title="Nghe phát âm">${IC.say}</button>${it.pos?`<span class="pos">${esc(it.pos)}</span>`:''}</div>`);
-  if(it.meaning)L.push(`${it.eng===3?`<p class="mlb">${it.ctxHit?'Nghĩa trong câu này':'Nghĩa hay gặp'}</p>`:''}<p class="mean">${esc(it.meaning)}</p>`);
+  if(aiWait===it.id)L.push(`<p class="aiw">AI đang giải thích theo ngữ cảnh…</p>`);
+  if(it.meaning)L.push(`${it.eng===3?`<p class="mlb">${it.ai?'Nghĩa trong câu này (AI)':it.ctxHit?'Nghĩa trong câu này':'Nghĩa hay gặp'}</p>`:''}<p class="mean">${esc(it.meaning)}</p>`);
   if(it.translation)L.push(`<p class="mean">${esc(it.translation)}</p>`);
   if(it.context)L.push(`<div class="blk"><h4>Trong câu này</h4><p>${esc(it.context)}</p></div>`);
   else if(it.phrase&&it.phraseVi)L.push(`<div class="blk"><h4>Trong cụm này</h4><p><b>${esc(it.phrase)}</b> → ${esc(it.phraseVi)}</p></div>`);
@@ -716,11 +726,14 @@ async function lookup(q,ctx,rect,force){
     if(hit){force=true;stale=hit}
   }
   const my=++reqId;showLoading(q);
+  const wantAI=hasAI()&&AIALL;
+  const aiP=wantAI?aiLookup(q,ctx).then(x=>({x}),e=>({e})):null;
   let r=null,note='';
-  if(hasAI()&&AIALL){try{r=await aiLookup(q,ctx);if(r)r.ai=true}catch(e){note=aiErr(e)+' Đang hiện bản tra miễn phí.'}}
-  if(!r){
-    try{r=await freeLookup(q,ctx)}
-    catch(e){if(my===reqId)pb.innerHTML=`<p class="err">Không tra được. Kiểm tra kết nối mạng rồi thử lại.</p>`;return}
+  try{r=await freeLookup(q,ctx)}
+  catch(e){
+    if(!aiP){if(my===reqId)pb.innerHTML=`<p class="err">Không tra được. Kiểm tra kết nối mạng rồi thử lại.</p>`;return}
+    const a=await aiP;if(a.e){if(my===reqId)pb.innerHTML=`<p class="err">Không tra được. Kiểm tra kết nối mạng rồi thử lại.</p>`;return}
+    r=Object.assign(a.x,{ai:true})
   }
   const it=Object.assign({q,ctx,more:''},r);
   it.id='w'+hash(norm(it.term));
@@ -729,6 +742,20 @@ async function lookup(q,ctx,rect,force){
   if(old&&old.more&&!force)it.more=old.more;
   if(old)for(const k of ['ease','ivl','due','rv','lapse'])if(old[k]!==undefined)it[k]=old[k];
   saveWord(it);
+  if(aiP&&!it.ai){
+    aiWait=it.id;if(my===reqId)showItem(it,false,note);
+    const a=await aiP;aiWait='';
+    const w=words.find(x=>x.id===it.id)||it;
+    if(a.x){
+      const x=a.x;
+      Object.assign(w,{ai:true,posGuess:false},
+        x.meaning?{meaning:x.meaning}:{},x.pos?{pos:x.pos}:{},x.context?{context:x.context}:{},x.translation&&!w.meaning?{translation:x.translation}:{},
+        x.note?{note:x.note}:{},x.example?{example:x.example,exVi:x.exVi}:{},x.ipa&&!w.ipa?{ipa:x.ipa}:{});
+      save();renderList();
+    }else note=aiErr(a.e)+' Đang hiện bản tra miễn phí.';
+    if(my===reqId&&cur&&cur.id===w.id)showItem(w,false,note);
+    return;
+  }
   if(my===reqId)showItem(it,false,note);
 }
 async function explain(btn){
@@ -1695,6 +1722,22 @@ body[data-tab=rev] #fabV{display:none!important}
 .tap{width:auto!important;min-width:0!important;padding:0 10px!important;display:inline-flex!important;gap:6px;align-items:center;font-size:13px!important;margin-left:8px}
 .tap[aria-pressed=true]{background:var(--accbg)!important;color:var(--acc)!important}
 @media(max-width:699px){.rtabs{gap:0;margin-left:-4px;margin-right:-4px}.rtabs button{padding:0 6px;font-size:12px;letter-spacing:-.1px}.rbar .bar button{flex:1 1 auto}.rh{align-items:flex-start}}
+
+/* v6 */
+#list li>:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.ia{flex:none}
+.tools{align-items:center}
+.tools{display:flex!important;width:100%;box-sizing:border-box}
+.tap{margin-left:auto!important;white-space:nowrap;flex:none;min-height:40px;border-radius:8px}
+.tap svg{width:20px;height:20px;flex:none}
+.aiw{margin:10px 0 0!important;font-size:13px!important;color:var(--acc);display:flex;align-items:center;gap:8px}
+.aiw::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--accbg);border-top-color:var(--acc);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:699px){
+  body.vo #vocab{max-height:calc(100dvh - 64px)!important;padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
+  body.vo #list{min-height:0}
+  .ia{flex:none}
+}
 </style>
 <script>
 /* ===== Điều khiển giao diện MaiBA ===== */
