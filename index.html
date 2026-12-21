@@ -49,7 +49,7 @@ a{color:var(--acc)}
 <header class="top"><div class="in">
   <a class="brand" href="#" id="brand" aria-label="MaiBA, về trang Đọc"><span class="logo">MB</span><span class="bt"><b class="nm">Mai<span>BA</span></b><small>Học cùng MaiBA qua các hội thoại</small></span></a>
   <nav class="tabs" role="tablist" aria-label="Chức năng">
-  <button role="tab" data-t="read" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4 4.5 7 4.5 12 6.5c5-2 8-2 10-1V19c-2-1-5-1-10 1-5-2-8-2-10-1z"/><path d="M12 6.5V20"/></svg><span class="l">Đọc</span></button>
+  <button role="tab" data-t="read" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4 4.5 7 4.5 12 6.5c5-2 8-2 10-1V19c-2-1-5-1-10 1-5-2-8-2-10-1z"/><path d="M12 6.5V20"/></svg><span class="l">Reading</span></button>
   <button role="tab" data-t="gen" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span class="l"><span class="lg">Tạo hội thoại</span><span class="ls">Tạo</span></span></button>
   <button role="tab" data-t="plan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="l">Lộ trình</span></button>
   <button role="tab" data-t="rev" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4h4"/></svg><span class="l">Ôn tập</span><span id="dueN" hidden></span></button>
@@ -91,9 +91,11 @@ a{color:var(--acc)}
       <button id="bCancel">Hủy</button>
     </div>
   </div>
+  <div class="rtabs rdtabs" role="tablist" aria-label="Chế độ đọc"><button type="button" role="tab" data-rd="en" aria-selected="true">Tiếng Anh</button><button type="button" role="tab" data-rd="vi" aria-selected="false">Tiếng Việt</button><button type="button" role="tab" data-rd="ls" aria-selected="false">Bài học</button></div>
   <div class="note info" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Bôi đen một từ, một cụm hay cả câu, chờ nửa giây là có nghĩa.</span><button class="ic gh" id="hintX" type="button" aria-label="Ẩn gợi ý"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="doc"></div>
-  <div id="notes"></div>
+  <div id="docVi" hidden></div>
+  <div id="notes" hidden></div>
 </section>
 
 <section id="gen" class="panel" aria-label="Tạo hội thoại" hidden>
@@ -120,6 +122,9 @@ a{color:var(--acc)}
       <li>Quay lại tab Đọc, bấm Dán hội thoại mới, dán vào và bấm Bắt đầu đọc. Trang tự tách phần hội thoại và phần ghi chú.</li>
     </ol>
   </details>
+  <div class="lib"><h2>Hội thoại đã có <span id="libN"></span></h2>
+  <p class="tag">Gồm hội thoại đã tạo và đã dán. Bấm tên để mở lại ở tab Reading. Bấm ↓ để tải trước, học được khi offline.</p>
+  <ul id="libList"></ul></div>
 </section>
 
 <section id="plan" class="panel" aria-label="Lộ trình" hidden>
@@ -251,8 +256,9 @@ dialog .chk input{width:20px;height:20px;accent-color:var(--pri)}
   <p id="keyMsg" aria-live="polite"></p>
   <label for="model">Model</label>
   <select id="model"><option value="">Chưa có, bấm Kiểm tra và lưu</option></select>
+  <p class="tag">Khi model này hết lượt miễn phí, app tự chuyển sang Flash-Lite rồi Gemma (khoảng 14.400 lượt mỗi ngày). Không cần tạo key mới. Nếu ô Model chưa có Gemma, bấm Kiểm tra và lưu một lần để cập nhật danh sách.</p>
   <label class="chk"><input type="checkbox" id="aiAll"> Dùng AI cho mọi lần tra</label>
-  <p class="tag sub">Tắt thì chỉ dùng AI khi bấm Giải thích bằng AI.</p>
+  <p class="tag sub">Tắt thì chỉ dùng AI khi bấm Giải thích bằng AI. Khi bật, tra từ dùng Gemma để để dành lượt Gemini cho Gia sư và Tạo hội thoại.</p>
   <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Key chỉ lưu trên trình duyệt này và chỉ gửi tới Google. Không lưu key trên máy dùng chung. Gói miễn phí giới hạn số lượt mỗi ngày, và Google có thể dùng dữ liệu gói miễn phí để cải thiện sản phẩm.</span></div>
 </div>
 <div class="dsec" id="s-pf" hidden>
@@ -405,9 +411,34 @@ function renderDoc(){
   const h1=$('#doc .ln.h');$('#docTitle').textContent=h1?h1.textContent:(text.trim()?'Hội thoại':'Chưa có hội thoại');if(h1)h1.remove();
   if(!text.trim())$('#doc').innerHTML='<p class="empty-st">Chưa có hội thoại. Bấm Dán hội thoại mới để bắt đầu.</p>';
   if(typeof offLabel==='function')setTimeout(offLabel,0);
+  viFor='';if(typeof RD!=='undefined'&&RD==='vi')setTimeout(renderVi,0);
   $('#docTag').textContent=isSample?'Đang hiện hội thoại mẫu. Dán hội thoại của bạn để thay.':'';
 }
 renderDoc();renderNotes();
+/* ---- 3 tab đọc: Tiếng Anh, Tiếng Việt, Bài học ---- */
+var RD='en',viFor='';
+function setRd(k){
+  RD=k;document.querySelectorAll('.rdtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.rd===k));
+  $('#doc').hidden=k!=='en';$('#docVi').hidden=k!=='vi';$('#notes').hidden=k!=='ls';
+  $('#reader').dataset.rd=k;
+  if(k==='vi')renderVi();
+}
+document.querySelector('.rdtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-rd]');if(b)setRd(b.dataset.rd)});
+setRd('en');
+async function renderVi(){
+  const key=hash(text);if(viFor===key)return;viFor=key;
+  const L=[...document.querySelectorAll('#doc .ln')].filter(l=>l.querySelector('.tx'));
+  const box=$('#docVi');
+  if(!L.length){box.innerHTML='<p class="empty-st">Chưa có hội thoại.</p>';return}
+  box.innerHTML='<p class="tag vinote">Bản dịch máy (Google Dịch) để đọc hiểu nhanh. Nghĩa chính xác của từng từ, bạn bôi đen ở tab Tiếng Anh.</p>'+L.map((l,i)=>{const sp=l.querySelector('.sp');return `<div class="${l.className}" data-i="${i}">${sp?sp.outerHTML:''}<div class="tx vi">…</div></div>`}).join('');
+  const jobs=L.map((l,i)=>async()=>{
+    const s=l.querySelector('.tx').textContent.slice(0,500),el=box.querySelector(`[data-i="${i}"] .tx`);
+    try{const r=await translate(s);if(el&&viFor===key)el.textContent=r.tr||s}
+    catch(e){if(el&&viFor===key){el.textContent=isOff()?'Chưa có bản dịch câu này. Cần mạng, hoặc bấm Tải để học offline khi có mạng.':'Chưa dịch được câu này, mở lại tab để thử lại.';el.classList.add('dim');viFor=''}}
+  });
+  const w=async()=>{while(jobs.length)await jobs.shift()()};
+  await Promise.all([w(),w(),w()]);
+}
 const ed=$('#ed'),ta=$('#ta');
 $('#bEdit').onclick=()=>{ed.hidden=!ed.hidden;if(!ed.hidden){ta.value=isSample?'':text+(notesTxt?'\n\n=== GHI CHÚ ===\n'+notesTxt:'');ta.focus()}};
 $('#bCancel').onclick=()=>{ed.hidden=true};
@@ -469,9 +500,9 @@ $('#bKey').onclick=async()=>{
     const j=await r.json();
     if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
     let list=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name)
-      .filter(n=>/gemini/.test(n)&&/flash/.test(n)&&!/(image|tts|audio|live|embed|vision|thinking-exp|robotics|computer)/.test(n));
+      .filter(n=>(/gemini/.test(n)&&/flash/.test(n)||/gemma-3-(27|12)b/.test(n))&&!/(image|tts|audio|live|embed|vision|thinking-exp|robotics|computer|-e\d)/.test(n));
     const stable=n=>!/(preview|exp)/.test(n);
-    list.sort((a,b)=>(stable(b)-stable(a))||(ver(b)-ver(a))||(/lite/.test(b)-/lite/.test(a)));
+    list.sort((a,b)=>(/gemma/.test(a)-/gemma/.test(b))||(stable(b)-stable(a))||(ver(b)-ver(a))||(/lite/.test(a)-/lite/.test(b)));
     if(!list.length)throw new Error('Key hợp lệ nhưng không thấy model Flash nào.');
     KEY=k;put('dt_key',k);put('dt_models',JSON.stringify(list));
     if(!list.includes(MODEL)){MODEL=list[0];put('dt_model',MODEL)}
@@ -479,7 +510,7 @@ $('#bKey').onclick=async()=>{
     msg.textContent='Key dùng được. Đã chọn '+MODEL.replace(/^models\//,'')+', có thể đổi bên dưới.';
   }catch(e){msg.textContent='Không dùng được key: '+e.message}
 };
-const BK=['dt_words','dt_plan','dt_score','dt_prof','dt_lvl','dt_text','dt_notes','dt_glog','dt_chat','dt_aiall','dt_model','dt_models','dt_hint','dt_fs','dt_vc','dt_sp'];
+const BK=['dt_lib','dt_offdocs','dt_words','dt_plan','dt_score','dt_prof','dt_lvl','dt_text','dt_notes','dt_glog','dt_chat','dt_aiall','dt_model','dt_models','dt_hint','dt_fs','dt_vc','dt_sp'];
 $('#bExp').onclick=()=>{
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   const a=document.createElement('a');
@@ -652,12 +683,47 @@ async function freeLookup(q,ctx){
 
 /* ---------- AI engine (Gemini) ---------- */
 /* Model Flash bản mới mặc định "suy nghĩ" trước khi trả lời nên chậm; tra từ không cần nên tắt hoặc giảm */
-const thinkCfg=()=>/2\.5-flash/.test(MODEL)?{thinkingBudget:0}:/gemini-3/.test(MODEL)?{thinkingLevel:'low'}:null;
-async function gpost(body,ms){
+const thinkCfg=m=>/2\.5-flash/.test(m)?{thinkingBudget:0}:/gemini-3/.test(m)?{thinkingLevel:'low'}:null;
+/* Lượt miễn phí tính theo dự án Google và theo từng model, làm mới lúc 0 giờ giờ Thái Bình Dương (15:00 giờ Việt Nam).
+   Khi một model hết lượt, app tự chuyển sang model khác cùng key, không cần tạo key mới. */
+const GEMMA='models/gemma-3-27b-it';
+let EXH=(()=>{try{return JSON.parse(get('dt_exh')||'{}')||{}}catch(e){return {}}})();
+const nextReset=()=>{const d=new Date();d.setUTCHours(8,0,0,0);if(d<=new Date())d.setUTCDate(d.getUTCDate()+1);return +d};
+const isExh=m=>(EXH[m]||0)>Date.now();
+function chain(kind){
+  let ms=[];try{ms=JSON.parse(get('dt_models')||'[]')}catch(e){}
+  const lite=ms.filter(m=>/lite/.test(m)&&/gemini/.test(m)).sort((a,b)=>ver(b)-ver(a));
+  if(!lite.length)lite.push('models/gemini-2.5-flash-lite');
+  const gem=ms.filter(m=>/gemma-3-27b/.test(m));if(!gem.length)gem.push(GEMMA);
+  let c=kind==='look'?[...gem,...lite,MODEL]:[MODEL,...lite,...gem];
+  c=[...new Set(c.filter(Boolean))];
+  return c.filter(m=>!isExh(m)).concat(c.filter(isExh));
+}
+let lastModel='';
+async function callAI(body,ms,kind){
+  let err=null;
+  for(const m of chain(kind)){
+    try{const j=await gpost(body,ms,m);lastModel=m;return j}
+    catch(e){
+      err=e;
+      if(e.status===429){EXH[m]=/day|ngày|daily|PerDay/i.test(e.message)?nextReset():Date.now()+60000;put('dt_exh',JSON.stringify(EXH));continue}
+      if(e.status===404||e.status===408||e.status===500||e.status===503||(e.status===400&&/model|not supported|not found|instruction/i.test(e.message)))continue;
+      throw e;
+    }
+  }
+  throw err||new Error('Không gọi được AI.');
+}
+async function gpost(body,ms,model){
+  const M=model||MODEL;
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);
   try{
-    const send=b=>fetch(`https://generativelanguage.googleapis.com/v1beta/${MODEL}:generateContent?key=${encodeURIComponent(KEY)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:ac.signal});
-    const tc=thinkCfg();let b=body;
+    if(/gemma/.test(M)){
+      body=JSON.parse(JSON.stringify(body));
+      if(body.systemInstruction){const s=body.systemInstruction.parts.map(p=>p.text).join('\n');delete body.systemInstruction;const u=body.contents.find(c=>c.role==='user');if(u)u.parts[0].text='[Hướng dẫn cho bạn]\n'+s+'\n\n[Tin nhắn]\n'+u.parts[0].text}
+      if(body.generationConfig){delete body.generationConfig.responseMimeType}
+    }
+    const send=b=>fetch(`https://generativelanguage.googleapis.com/v1beta/${M}:generateContent?key=${encodeURIComponent(KEY)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:ac.signal});
+    const tc=thinkCfg(M);let b=body;
     if(tc){b=JSON.parse(JSON.stringify(body));b.generationConfig=Object.assign({},b.generationConfig,{thinkingConfig:tc})}
     let r=await send(b);
     if(r.status===400&&tc)r=await send(body);
@@ -667,8 +733,8 @@ async function gpost(body,ms){
   }catch(e){if(e.name==='AbortError'){const x=new Error('Gemini trả lời quá lâu.');x.status=408;throw x}throw e}
   finally{clearTimeout(tm)}
 }
-async function gemini(prompt,json,ms){
-  const j=await gpost({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:Object.assign({temperature:.3},json?{responseMimeType:'application/json'}:{})},ms||90000);
+async function gemini(prompt,json,ms,kind){
+  const j=await callAI({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:Object.assign({temperature:.3},json?{responseMimeType:'application/json'}:{})},ms||90000,kind||'gen');
   const parts=((j.candidates||[])[0]||{}).content?.parts||[];
   return parts.filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
 }
@@ -676,7 +742,7 @@ async function geminiChat(msgs,system){
   msgs=msgs.slice();while(msgs.length&&msgs[0].role!=='user')msgs.shift();
   const body={contents:msgs.map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.text}]})),generationConfig:{temperature:.6}};
   if(system)body.systemInstruction={parts:[{text:system}]};
-  const j=await gpost(body,90000);
+  const j=await callAI(body,90000,'chat');
   const parts=((j.candidates||[])[0]||{}).content?.parts||[];
   const t=parts.filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
   if(!t)throw new Error('Gemini không trả lời (có thể bị chặn nội dung), hãy diễn đạt lại.');
@@ -699,14 +765,14 @@ Chỉ trả về MỘT JSON object với đúng các khóa:
 "example_vi": bản dịch câu ví dụ.`;
 }
 async function aiLookup(q,ctx){
-  const raw=await gemini(aiPrompt(q,ctx),true,25000);
+  const raw=await gemini(aiPrompt(q,ctx),true,25000,'look');
   const m=raw.match(/\{[\s\S]*\}/);const v=m?JSON.parse(m[0]):null;
   if(!v)throw new Error('AI trả về kết quả không đọc được.');
   const out={type:S(v.type),term:S(v.term)||q,ipa:S(v.ipa),pos:S(v.pos),meaning:S(v.meaning),context:S(v.context),translation:S(v.translation),note:S(v.note),example:S(v.example),exVi:S(v.example_vi)};
   if(!/\s/.test(out.term)){const d=await dictLookup(out.term).catch(()=>null);if(d){if(d.ipa)out.ipa=d.ipa;out.audio=d.audio}}
   return out;
 }
-const aiErr=e=>e&&e.status===408?'Gemini trả lời quá lâu (gói miễn phí đang nghẽn).':e&&e.status===429?'Đã hết lượt miễn phí của Gemini trong lúc này, thử lại sau hoặc dùng bản tra miễn phí.':e&&(e.status===400||e.status===403)?'Key Gemini không dùng được, kiểm tra lại trong Cài đặt.':'AI lỗi: '+((e&&e.message)||'không rõ');
+const aiErr=e=>e&&e.status===408?'Gemini trả lời quá lâu (gói miễn phí đang nghẽn).':e&&e.status===429?'Mọi model miễn phí đều đã hết lượt. Lượt tính theo dự án Google chứ không theo key, nên tạo key mới không giúp được. Lượt mới có lúc 15:00 giờ Việt Nam.':e&&(e.status===400||e.status===403)?'Key Gemini không dùng được, kiểm tra lại trong Cài đặt.':'AI lỗi: '+((e&&e.message)||'không rõ');
 
 /* ---------- popup ---------- */
 const pop=$('#pop'),pb=$('#pb');
@@ -818,6 +884,7 @@ setTimeout(runPending,3000);
 /* ---------- tải bài để học offline ---------- */
 const STOP=new Set("a an the and or but if so to of in on at by for with from as is are was were be been being am do does did done have has had having i you he she it we they me him her us them my your his its our their this that these those there here what which who whom whose when where why how not no yes can could will would shall should may might must let just very also too than then now well okay ok sure right about into over under up down out off again more most some any all each every other such own same only both few many much one two three first last next new good get got go going make made take need want like know think see say said tell told ask give use way thing things time day week today hi hello thanks thank please sorry im it's i'm we're you're they're don't doesn't didn't can't won't isn't aren't that's let's i'll we'll i'd we've".split(' '));
 let offRun=null;
+setTimeout(()=>{if(!isSample&&text.trim()&&!LIB.some(x=>x.id===hash(text)))libAdd(text,notesTxt);else renderLib()},0);
 const offDocs=()=>{try{return JSON.parse(get('dt_offdocs')||'[]')}catch(e){return []}};
 function offLabel(){
   const b=$('#offB');if(!b||offRun)return;
@@ -844,7 +911,7 @@ $('#offB').onclick=async()=>{
   const stopped=offRun.stop;offRun=null;b.classList.remove('run');
   if(!stopped&&fail<=N*0.2){const d=offDocs().filter(h=>h!==hash(text));d.unshift(hash(text));put('dt_offdocs',JSON.stringify(d.slice(0,40)));toast(`Đã tải xong: ${seen.size} từ và ${lines.length} câu, học offline được.`)}
   else toast(stopped?'Đã dừng tải. Phần đã tải vẫn dùng offline được.':'Một số mục chưa tải được, thử bấm lại khi mạng ổn định.');
-  offLabel();
+  offLabel();renderLib();
 };
 setTimeout(offLabel,0);
 
@@ -1020,9 +1087,36 @@ function notesHtml(t){
 }
 function renderNotes(){
   const el=$('#notes');
-  el.innerHTML=notesTxt.trim()?`<details class="nt"><summary>Bài học BA, giải pháp và thuật ngữ (mở sau khi đọc xong)</summary><div class="ntb">${notesHtml(notesTxt)}</div></details>`:'';
+  el.innerHTML=notesTxt.trim()?`<div class="ntb">${notesHtml(notesTxt)}</div>`:'<p class="empty-st">Hội thoại này chưa có bài học. Hội thoại tạo bằng Gemini, hoặc dán từ Claude có phần === GHI CHÚ ===, sẽ có bài học ở đây.</p>';
+  const b=document.querySelector('.rdtabs [data-rd=ls]');if(b)b.textContent=notesTxt.trim()?'Bài học':'Bài học (trống)';
 }
+let LIB=(()=>{try{const a=JSON.parse(get('dt_lib')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})();
+const libTitle=d=>{const m=String(d).match(/^\s*#\s*(.+)$/m);return m?m[1].trim().slice(0,120):String(d).trim().split(/\r?\n/)[0].slice(0,80)};
+function libAdd(d,n){
+  if(!String(d).trim())return;
+  const id=hash(d),old=LIB.find(x=>x.id===id);
+  LIB=LIB.filter(x=>x.id!==id);LIB.unshift({id,title:libTitle(d),d,n:n||'',t:old?old.t:Date.now(),o:Date.now()});
+  LIB=LIB.slice(0,60);let s=JSON.stringify(LIB);
+  while(s.length>1.5e6&&LIB.length>5){LIB.pop();s=JSON.stringify(LIB)}
+  try{localStorage.setItem('dt_lib',s)}catch(e){}
+  renderLib();
+}
+function renderLib(){
+  const ul=$('#libList');if(!ul)return;
+  const od=typeof offDocs==='function'?offDocs():[],curId=isSample?'':hash(text);
+  $('#libN').textContent=LIB.length?'('+LIB.length+')':'';
+  const dt=x=>{const d=new Date(x);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+  ul.innerHTML=LIB.length?LIB.map(x=>`<li data-id="${x.id}"><button class="lt" data-l="open"><b>${esc(x.title)}</b><small>${dt(x.t)}${x.n?' · có bài học':''}</small></button><span class="lb2">${x.id===curId?'<span class="ck good">Đang đọc</span>':''}${od.includes(x.id)?'<span class="ck mid2">✓ Offline</span>':''}</span><button class="ic gh" data-l="off" aria-label="Tải “${esc(x.title)}” để học offline" title="Tải để học offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg></button><button class="ic gh del" data-l="del" aria-label="Xóa “${esc(x.title)}” khỏi danh sách" title="Xóa khỏi danh sách">${IC.del}</button></li>`).join(''):'<li class="empty-st">Chưa có hội thoại nào. Tạo hoặc dán một hội thoại để bắt đầu.</li>';
+}
+$('#libList').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-l]');if(!b)return;
+  const x=LIB.find(y=>y.id===b.closest('li').dataset.id);if(!x)return;
+  if(b.dataset.l==='del'){if(!confirm('Xóa “'+x.title+'” khỏi danh sách? Từ đã lưu trong Sổ từ vẫn giữ nguyên.'))return;LIB=LIB.filter(y=>y!==x);put('dt_lib',JSON.stringify(LIB));renderLib();return}
+  setConv(x.d,x.n);setRd('en');go('read');
+  if(b.dataset.l==='off')setTimeout(()=>$('#offB').click(),400);
+});
 function setConv(d,n){
+  libAdd(d,n);
   try{const L=JSON.parse(get('dt_glog')||'[]');const m=String(d).match(/^\s*#\s*(.+)$/m);L.unshift({t:Date.now(),title:m?m[1].trim().slice(0,90):String(d).trim().slice(0,60)});put('dt_glog',JSON.stringify(L.slice(0,60)))}catch(e){}
   text=d;notesTxt=n||'';isSample=false;put('dt_text',text);put('dt_notes',notesTxt);
   renderDoc();renderNotes();
@@ -1457,7 +1551,7 @@ const bubHtml=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 function renderTutor(){
   $('#tNoKey').hidden=hasAI();
   const c=$('#chat');
-  c.innerHTML=CH.length?CH.map(m=>`<div class="bub ${m.role==='user'?'u':'m'}">${bubHtml(m.text)}</div>`).join(''):'<p class="tag">Chưa có câu hỏi nào. Chọn một gợi ý bên dưới hoặc tự gõ câu hỏi.</p>';
+  c.innerHTML=CH.length?CH.map(m=>`<div class="bub ${m.role==='user'?'u':'m'}">${bubHtml(m.text)}${m.m?`<p class="bm">Trả lời bằng ${esc(m.m)} vì model chính đã hết lượt hôm nay.</p>`:''}</div>`).join(''):'<p class="tag">Chưa có câu hỏi nào. Chọn một gợi ý bên dưới hoặc tự gõ câu hỏi.</p>';
   $('#tChips').innerHTML=(CHIPS[$('#tMode').value]||[]).map((x,i)=>`<button type="button" data-c="${i}">${esc(x)}</button>`).join('');
   if(pendingQ){$('#tIn').value=pendingQ;pendingQ='';$('#tIn').focus()}
   c.scrollTop=c.scrollHeight;
@@ -1477,7 +1571,7 @@ $('#tForm').addEventListener('submit',async e=>{
   const c=$('#chat');c.insertAdjacentHTML('beforeend','<div class="bub m ld">Đang trả lời</div>');c.scrollTop=c.scrollHeight;
   try{
     const reply=await geminiChat(CH.slice(-12),sysPrompt($('#tMode').value));
-    CH.push({role:'model',text:reply.replace(/^#+\s*/gm,'')});
+    CH.push({role:'model',text:reply.replace(/^#+\s*/gm,''),m:lastModel!==MODEL?lastModel.replace(/^models\//,''):''});
   }catch(err){
     CH.pop();inp.value=t;
     toast(err.status?aiErr(err):err.name==='TypeError'?'Không kết nối được tới Gemini, kiểm tra mạng.':(err.message||'Lỗi không rõ'));
@@ -1845,6 +1939,35 @@ body[data-tab=rev] #fabV{display:none!important}
 .note.warnn{background:var(--warnbg);color:var(--ink);margin:12px 0 0}
 body.offline #dot{background:var(--mute)}
 @media(max-width:699px){body.offline .chip{display:flex!important}.offb span{display:none}.offb.run span{display:inline;font-size:12px}}
+
+/* v9: tab đọc, thư viện, gia sư */
+.rdtabs{margin:0 0 16px}
+#reader[data-rd=vi] .tools .ic:not(#fsDn):not(#fsUp),#reader[data-rd=ls] .tools .ic:not(#fsDn):not(#fsUp),#reader[data-rd=vi] .tap,#reader[data-rd=ls] .tap{display:none!important}
+#reader:not([data-rd=en]):not([data-rd=""]) #hint{display:none}
+#reader[data-rd] #hint{display:none}
+#reader[data-rd=en] #hint:not([hidden]){display:flex}
+#docVi{--dfs:inherit}
+#docVi .ln{margin:0 0 16px;padding-left:16px;border-left:3px solid var(--c,var(--line));font-size:var(--dfs,18px);line-height:1.65}
+#docVi .sp{color:var(--c);font-size:13px;font-weight:600;line-height:18px;margin-bottom:4px}
+#docVi .tx.dim{font-size:14px;color:var(--mute)}
+.vinote{margin:0 0 16px}
+#notes .ntb{font-size:16px;line-height:1.65}
+#notes .ntb h4{margin:20px 0 6px;font-size:13px;letter-spacing:.3px}
+#notes .ntb h4:first-child{margin-top:0}
+.lib{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
+.lib h2{margin:0 0 4px}
+.lib h2 span{color:var(--mute);font-weight:500}
+#libList{list-style:none;margin:12px 0 0;padding:0}
+#libList li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+#libList .lt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:transparent;padding:8px 4px;height:auto;min-height:48px;color:var(--ink)}
+#libList .lt b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#libList .lt small{font-size:12px;color:var(--mute);font-weight:400}
+#libList .lt:hover b{color:var(--acc);text-decoration:underline}
+#libList .lb2{display:flex;gap:6px;flex:none}
+#libList .del{color:var(--err)}
+.ck.mid2{background:var(--infobg);color:var(--info)}
+.bm{margin:8px 0 0!important;font-size:12px!important;color:var(--mute)}
+@media(max-width:699px){#libList .lb2{display:none}#libList li{gap:2px}}
 </style>
 <script>
 /* ===== Điều khiển giao diện MaiBA ===== */
