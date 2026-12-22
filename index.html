@@ -1572,10 +1572,11 @@ function startReview(){
   if(!rv.view)rv.view=RG.today.f().length||!RG.new.f().length?'today':'new';
   rv.mode='list';renderReview();
 }
+const az=L=>L.slice().sort((x,y)=>String(x.term||x.q||'').localeCompare(String(y.term||y.q||''),'en',{sensitivity:'base'}));
 function renderReview(){
   document.querySelectorAll('#rev .rtabs button[data-v]').forEach(b=>{const k=b.dataset.v;b.querySelector('span').textContent=RG[k].f().length;b.setAttribute('aria-selected',k===rv.view)});
   if(rv.mode==='card')return renderCard();
-  const box=$('#revBox'),g=RG[rv.view],L=g.f(),now=Date.now();
+  const box=$('#revBox'),g=RG[rv.view],L=az(g.f()),now=Date.now();
   box.innerHTML=`<div class="rbar"><p class="tag">${g.d}</p><div class="bar">${L.length?`<button class="pri" data-r="start">Ôn lần lượt (${L.length})</button>`:''}<button class="sec" data-r="cp">Sao chép danh sách</button><button class="sec" data-r="tsv">Sao chép dạng bảng</button></div></div>`+
   (L.length?`<ul class="rlist">${L.map(w=>{const o=rv.open.has(w.id);return `<li data-id="${esc(w.id)}"><div class="rh"><div class="rw"><b>${esc(w.term)}</b>${w.pending?' <span class="pend">Chờ tra</span>':''}${w.ipa?` <span class="ipa">${esc(w.ipa)}</span>`:''}<button class="ic gh spk" type="button" data-r="say" aria-label="Nghe “${esc(w.term)}”" title="Nghe phát âm">${IC.say}</button>${w.cls!==undefined?` <span class="ck ${CLC[w.cls]}">${CLS[w.cls]}</span>`:''}${rv.view==='need'&&w.due?` <span class="dd">${w.due<=now?'đến hạn':'ôn sau '+fmt(w.due-now)}</span>`:''}</div><div class="rbt"><button class="sec ans" data-r="ans" aria-expanded="${o}">${o?'Ẩn đáp án':'Đáp án'}</button><button class="ic rdel" type="button" data-r="del" aria-label="Xóa “${esc(w.term)}”" title="Xóa từ">${IC.del}</button></div></div>${w.ctx?`<p class="rc">${markCtx(w)}</p>`:''}${o?`<div class="ra">${ansHtml(w)}${rateHtml(w)}</div>`:''}</li>`}).join('')}</ul>`:`<p class="empty-st">${g.e}</p>`);
 }
@@ -1597,7 +1598,7 @@ $('#rev').addEventListener('click',e=>{
   const tb=e.target.closest('#rev .rtabs button[data-v]');if(tb){rv.view=tb.dataset.v;rv.mode='list';renderReview();return}
   const b=e.target.closest('#revBox button');if(!b)return;
   const li=b.closest('li'),w=li?words.find(x=>x.id===li.dataset.id):rv.cur;
-  const a=b.dataset.r,L=RG[rv.view].f();
+  const a=b.dataset.r,L=az(RG[rv.view].f());
   if(b.dataset.g!==undefined&&w)rate(w,+b.dataset.g);
   else if(a==='ans'&&w){rv.open.has(w.id)?rv.open.delete(w.id):rv.open.add(w.id);renderReview()}
   else if(a==='start'){rv.q=L.slice(0,30);rv.cur=rv.q.shift()||null;rv.shown=false;rv.mode='card';renderReview()}
