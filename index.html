@@ -616,7 +616,7 @@ async function dictNet(w){
       const audio=(ph.find(p=>/-us\.mp3$/.test(p.audio||''))||ph.find(p=>p.audio)||{}).audio||'';
       const defs=[];
       for(const en of j)for(const m of en.meanings||[]){for(const d of (m.definitions||[])){if(defs.filter(x=>x.pos===m.partOfSpeech).length>=3||defs.length>=10)break;if(!defs.some(x=>x.def===d.definition))defs.push({pos:m.partOfSpeech,def:d.definition,ex:d.example||''})}}
-      return {lemma:e.word||t,ipa,audio,defs};
+      return {lemma:e.word||t,ipa,audio,defs,src:'Free Dictionary'};
     }catch(_){}
   }
   return wikt(tries);
@@ -665,7 +665,7 @@ async function wikt(tries){
       const j=await r.json(),L=j&&j.en;if(!Array.isArray(L)||!L.length)continue;
       const defs=[];
       for(const m of L)for(const d of m.definitions||[]){const def=strip(d.definition);if(!def)continue;if(defs.filter(x=>x.pos===m.partOfSpeech.toLowerCase()).length>=3||defs.length>=10)break;defs.push({pos:m.partOfSpeech.toLowerCase(),def,ex:strip((d.examples||[])[0])})}
-      if(defs.length)return {lemma:t,ipa:'',audio:'',defs};
+      if(defs.length)return {lemma:t,ipa:'',audio:'',defs,src:'Wiktionary'};
     }catch(_){}
   }
   return null;
@@ -755,7 +755,7 @@ async function freeLookup(q,ctx){
   const defs=d?d.defs.slice().sort((a,b)=>(npos(b.pos)===posEn)-(npos(a.pos)===posEn)):[];
   const ex=defs.find(x=>x.ex);
   return {type:single?'word':'phrase',eng:4,vi:viS,msrc,term,ipa:d?d.ipa:'',audio:d?d.audio:'',pos:vpos(posEn),posGuess:!!posEn&&!hit,ctxHit:hit?hit.term:'',
-    meaning,literal:t.tr,senses,phrase:ph,phraseVi:pv?pv.tr:'',ctxVi:c?c.tr:'',defs:defs.map(x=>({pos:vpos(x.pos),def:x.def,ex:x.ex})),example:ex?ex.ex:''};
+    meaning,literal:t.tr,senses,phrase:ph,phraseVi:pv?pv.tr:'',ctxVi:c?c.tr:'',defs:defs.map(x=>({pos:vpos(x.pos),def:x.def,ex:x.ex})),dsrc:d?d.src||'Free Dictionary':'',example:ex?ex.ex:''};
 }
 
 /* ---------- AI engine (Gemini) ---------- */
@@ -869,16 +869,16 @@ function showItem(it,cached,note){
   const L=[],E=(it.eng||0)>=3,u=encodeURIComponent(String(it.term).toLowerCase());
   L.push(`<div class="hd"><div class="term">${esc(it.term)}</div></div>`);
   L.push(`<div class="meta"><span class="ty">${it.type==='sentence'?'câu':it.type==='phrase'?'cụm':'từ'}</span>${it.ipa?`<span class="ipa">${esc(it.ipa)}</span>`:''}<button class="ic gh" data-a="say" aria-label="Nghe phát âm" title="Nghe phát âm">${IC.say}</button>${it.pos?`<span class="pos">${esc(it.pos)}</span>`:''}</div>`);
-  if(it.type==='word')L.push(`<div class="dbtn"><a href="https://dictionary.cambridge.org/vi/dictionary/english-vietnamese/${u}" target="_blank" rel="noopener">Cambridge Anh–Việt ↗</a><a href="https://www.oxfordlearnersdictionaries.com/definition/english/${u}" target="_blank" rel="noopener">Oxford ↗</a><a href="https://dict.laban.vn/find?type=1&query=${u}" target="_blank" rel="noopener">Laban ↗</a></div>`);
   if(aiWait===it.id)L.push(`<p class="aiw">AI đang giải thích theo ngữ cảnh…</p>`);
   const src=it.ai?'':it.msrc==='w'?' · Wiktionary':it.msrc==='g'||it.eng===3?' · Google Dịch, tham khảo':'';
   if(it.meaning)L.push(`${E?`<p class="mlb">${it.ai?'Nghĩa trong câu này (AI)':it.ctxHit?'Nghĩa trong câu này':'Nghĩa hay gặp'}<span class="src">${src}</span></p>`:''}<p class="mean">${esc(it.meaning)}</p>`);
   if(it.translation)L.push(`<p class="mlb">Dịch máy<span class="src"> · Google Dịch, tham khảo</span></p><p class="mean">${esc(it.translation)}</p>`);
   if(it.context)L.push(`<div class="blk"><h4>Trong câu này</h4><p>${esc(it.context)}</p></div>`);
-  if(it.defs&&it.defs.length)L.push(`<h4>Định nghĩa tiếng Anh <span class="src">· Free Dictionary, Wiktionary</span></h4><ul class="defs">${it.defs.map(d=>`<li><span class="pos">${esc(d.pos)}</span> ${esc(d.def)}${d.ex?`<br><i class="dim">“${esc(d.ex)}”</i>`:''}</li>`).join('')}</ul>`);
+  const D1=[];for(const d of it.defs||[])if(!D1.some(x=>x.pos===d.pos))D1.push(d);
+  if(D1.length)L.push(`<h4>Định nghĩa tiếng Anh <span class="src">· ${esc(it.dsrc||'Free Dictionary')}</span></h4><ul class="defs">${D1.map(d=>`<li><span class="pos">${esc(d.pos)}</span> ${esc(d.def)}${d.ex?`<br><i class="dim">“${esc(d.ex)}”</i>`:''}</li>`).join('')}</ul>`);
   else if(it.example)L.push(`<h4>Ví dụ</h4><p class="ex">${esc(it.example)}${it.exVi?`<br><span>${esc(it.exVi)}</span>`:''}</p>`);
   if(it.vi&&it.vi.length)L.push(`<h4>Nghĩa tiếng Việt <span class="src">· Wiktionary</span></h4><div class="sgs">${it.vi.map(s=>`<div class="sg${s.best?' best':''}"><span class="pos">${esc(s.pos||'nghĩa')}</span><span>${s.gloss?`<span class="dim">${esc(s.gloss)}:</span> `:''}${s.terms.map(x=>norm(x)===norm(it.ctxHit)?`<b>${esc(x)}</b>`:esc(x)).join(', ')}</span></div>`).join('')}</div>`);
-  else if(it.eng>=4&&it.type!=='sentence')L.push(`<p class="dim" style="font-size:13px;margin-top:10px">Wiktionary chưa có nghĩa tiếng Việt cho ${it.type==='word'?'từ':'cụm'} này. Xem Cambridge hoặc Oxford ở trên, hoặc phần dịch máy bên dưới.</p>`);
+  else if(it.eng>=4&&it.type!=='sentence')L.push(`<p class="dim" style="font-size:13px;margin-top:10px">Wiktionary chưa có nghĩa tiếng Việt cho ${it.type==='word'?'từ':'cụm'} này. Xem phần dịch máy bên dưới.</p>`);
   if(it.note)L.push(`<h4>Ghi chú</h4><p>${esc(it.note)}</p>`);
   const M=[];
   if(it.senses&&it.senses.length)M.push(`<div class="sgs">${it.senses.map(s=>`<div class="sg${s.best&&it.msrc!=='w'?' best':''}"><span class="pos">${esc(s.pos)}</span><span>${s.terms.map(x=>norm(x)===norm(it.ctxHit)?`<b>${esc(x)}</b>`:esc(x)).join(', ')}</span></div>`).join('')}</div>`);
@@ -887,7 +887,7 @@ function showItem(it,cached,note){
   if(it.ctxVi)M.push(`<p style="margin-top:6px"><i>Cả câu:</i> ${esc(it.ctxVi)}</p>`);
   if(M.length)L.push(`<details class="acc mach"${it.eng>=4&&(it.vi||[]).length?'':' open'}><summary>Dịch máy · Google (tham khảo, có thể sai)</summary><div class="mb">${M.join('')}</div></details>`);
   L.push(`<div class="more" ${it.more?'':'hidden'}>${esc(it.more)}</div>`);
-  if(E&&!it.context)L.push(`<p class="guess">${it.ctxHit?'Nghĩa in đậm là nghĩa khớp với bản dịch cả câu.':'Chưa tìm được nghĩa khớp với câu, máy đoán theo các từ đứng cạnh.'} Cần chắc chắn thì mở Cambridge hoặc bấm Giải thích bằng AI.</p>`);
+  if(E&&!it.context)L.push(`<p class="guess">${it.ctxHit?'Nghĩa in đậm là nghĩa khớp với bản dịch cả câu.':'Chưa tìm được nghĩa khớp với câu, máy đoán theo các từ đứng cạnh.'} Cần chắc chắn thì bấm Giải thích bằng AI.</p>`);
   L.push(`<div class="acts"><button class="saved" type="button" disabled>✓ ${cached?'Đã có trong sổ từ':'Đã lưu vào sổ từ'}</button><button class="sec" data-a="more">${it.more?'Giải thích lại':(it.context?'Giải thích thêm':'Giải thích bằng AI')}</button>${cached?'<button class="gh" data-a="redo">Tra lại theo câu này</button>':''}</div>`);
   if(note)L.push(`<p class="ok2">${esc(note)}</p>`);
   pb.innerHTML=L.join('');
