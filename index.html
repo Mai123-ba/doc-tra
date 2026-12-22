@@ -49,7 +49,7 @@ a{color:var(--acc)}
 .top button{background:transparent;color:#fff;border-color:#4a403c}
 </style>
 <header class="top"><div class="in">
-  <a class="brand" href="#" id="brand" aria-label="MaiBA, về trang Đọc"><img class="logo" src="logo-40.png" srcset="logo-40.png 1x, logo-80.png 2x, logo-120.png 3x" width="40" height="40" alt=""><span class="bt"><b class="nm">Mai<span>BA</span></b><small>Học cùng MaiBA qua các hội thoại</small></span></a>
+  <a class="brand" href="#" id="brand" aria-label="MaiBA, về trang Đọc"><img class="logo" src="logo-40.png" srcset="logo-40.png 1x, logo-80.png 2x, logo-120.png 3x" width="56" height="40" alt=""><span class="bt"><b class="nm">Mai<span>BA</span></b><small>Học cùng MaiBA qua các hội thoại</small></span></a>
   <nav class="tabs" role="tablist" aria-label="Chức năng">
   <button role="tab" data-t="read" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4 4.5 7 4.5 12 6.5c5-2 8-2 10-1V19c-2-1-5-1-10 1-5-2-8-2-10-1z"/><path d="M12 6.5V20"/></svg><span class="l">Reading</span></button>
   <button role="tab" data-t="gen" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span class="l"><span class="lg">Tạo hội thoại</span><span class="ls">Tạo</span></span></button>
@@ -259,8 +259,8 @@ dialog .chk input{width:20px;height:20px;accent-color:var(--pri)}
   <label for="model">Model</label>
   <select id="model"><option value="">Chưa có, bấm Kiểm tra và lưu</option></select>
   <p class="tag">Khi model này hết lượt miễn phí, app tự chuyển sang Flash-Lite rồi Gemma (khoảng 14.400 lượt mỗi ngày). Không cần tạo key mới. Nếu ô Model chưa có Gemma, bấm Kiểm tra và lưu một lần để cập nhật danh sách.</p>
-  <label class="chk"><input type="checkbox" id="aiAll"> Dùng AI cho mọi lần tra</label>
-  <p class="tag sub">Tắt thì chỉ dùng AI khi bấm Giải thích bằng AI. Khi bật, tra từ dùng Gemma để để dành lượt Gemini cho Gia sư và Tạo hội thoại.</p>
+  <label class="chk"><input type="checkbox" id="aiAll"> Dùng AI tự động khi tra cụm từ và câu</label>
+  <p class="tag sub">Từ lẻ luôn tra bằng từ điển miễn phí (Google Dịch, Free Dictionary, Wiktionary), không tốn lượt AI. Muốn AI giải thích một từ thì bấm Giải thích bằng AI trong ô tra.</p>
   <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Key chỉ lưu trên trình duyệt này và chỉ gửi tới Google. Không lưu key trên máy dùng chung. Gói miễn phí giới hạn số lượt mỗi ngày, và Google có thể dùng dữ liệu gói miễn phí để cải thiện sản phẩm.</span></div>
 </div>
 <div class="dsec" id="s-pf" hidden>
@@ -477,10 +477,11 @@ function saveWord(w){
   const i=words.findIndex(x=>x.id===w.id);if(i>=0)words.splice(i,1);
   words.unshift(w);save();renderList();
 }
+function revRefresh(){try{updDue();if(!$('#rev').hidden)renderReview()}catch(e){}}
 function delWord(id){
   const i=words.findIndex(x=>x.id===id);if(i<0)return;
-  const [w]=words.splice(i,1);save();renderList();
-  toast(`Đã xóa “${w.term}”`,()=>{words.splice(Math.min(i,words.length),0,w);save();renderList()});
+  const [w]=words.splice(i,1);save();renderList();revRefresh();
+  toast(`Đã xóa “${w.term}”`,()=>{words.splice(Math.min(i,words.length),0,w);save();renderList();revRefresh()});
 }
 
 /* ---------- settings ---------- */
@@ -616,6 +617,21 @@ async function dictNet(w){
       const defs=[];
       for(const en of j)for(const m of en.meanings||[]){for(const d of (m.definitions||[])){if(defs.filter(x=>x.pos===m.partOfSpeech).length>=3||defs.length>=10)break;if(!defs.some(x=>x.def===d.definition))defs.push({pos:m.partOfSpeech,def:d.definition,ex:d.example||''})}}
       return {lemma:e.word||t,ipa,audio,defs};
+    }catch(_){}
+  }
+  return wikt(tries);
+}
+/* Dự phòng khi Free Dictionary không có từ: định nghĩa tiếng Anh từ Wiktionary (miễn phí) */
+async function wikt(tries){
+  const strip=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
+  for(const t of [...new Set(tries)]){
+    try{
+      const r=await fetch('https://en.wiktionary.org/api/rest_v1/page/definition/'+encodeURIComponent(t));
+      if(!r.ok)continue;
+      const j=await r.json(),L=j&&j.en;if(!Array.isArray(L)||!L.length)continue;
+      const defs=[];
+      for(const m of L)for(const d of m.definitions||[]){const def=strip(d.definition);if(!def)continue;if(defs.filter(x=>x.pos===m.partOfSpeech.toLowerCase()).length>=3||defs.length>=10)break;defs.push({pos:m.partOfSpeech.toLowerCase(),def,ex:strip((d.examples||[])[0])})}
+      if(defs.length)return {lemma:t,ipa:'',audio:'',defs};
     }catch(_){}
   }
   return null;
@@ -819,6 +835,7 @@ function showItem(it,cached,note){
   if(it.note)L.push(`<h4>Ghi chú</h4><p>${esc(it.note)}</p>`);
   if(it.defs&&it.defs.length)L.push(`<details class="acc" open><summary>Định nghĩa tiếng Anh</summary><ul>${it.defs.map(d=>`<li><span class="dim">${esc(d.pos)}:</span> ${esc(d.def)}${d.ex?`<br><i class="dim">“${esc(d.ex)}”</i>`:''}</li>`).join('')}</ul></details>`);
   else if(it.example)L.push(`<h4>Ví dụ</h4><p class="ex">${esc(it.example)}${it.exVi?`<br><span>${esc(it.exVi)}</span>`:''}</p>`);
+  if(it.type==='word'){const u=encodeURIComponent(String(it.term).toLowerCase());L.push(`<p class="dlink">Xem thêm: <a href="https://dictionary.cambridge.org/vi/dictionary/english-vietnamese/${u}" target="_blank" rel="noopener">Cambridge Anh–Việt</a> · <a href="https://dict.laban.vn/find?type=1&query=${u}" target="_blank" rel="noopener">Laban</a> · <a href="https://www.oxfordlearnersdictionaries.com/definition/english/${u}" target="_blank" rel="noopener">Oxford</a></p>`)}
   L.push(`<div class="more" ${it.more?'':'hidden'}>${esc(it.more)}</div>`);
   if(it.eng===3&&!it.context)L.push(`<p class="guess">${it.ctxHit?'Nghĩa in đậm là nghĩa khớp với bản dịch cả câu.':'Chưa tìm được nghĩa khớp với câu, máy đoán theo các từ đứng cạnh.'} Cần chắc chắn thì bấm Giải thích bằng AI.</p>`);
   L.push(`<div class="acts"><button class="saved" type="button" disabled>✓ ${cached?'Đã có trong sổ từ':'Đã lưu vào sổ từ'}</button><button class="sec" data-a="more">${it.more?'Giải thích lại':(it.context?'Giải thích thêm':'Giải thích bằng AI')}</button>${cached?'<button class="gh" data-a="redo">Tra lại theo câu này</button>':''}</div>`);
@@ -834,7 +851,7 @@ async function lookup(q,ctx,rect,force){
     if(hit){force=true;stale=hit}
   }
   const my=++reqId;showLoading(q);
-  const wantAI=hasAI()&&AIALL;
+  const wantAI=hasAI()&&AIALL&&/\s/.test(q.trim());
   const aiP=wantAI?aiLookup(q,ctx).then(x=>({x}),e=>({e})):null;
   let r=null,note='';
   try{r=await freeLookup(q,ctx)}
@@ -1509,7 +1526,7 @@ function renderReview(){
   if(rv.mode==='card')return renderCard();
   const box=$('#revBox'),g=RG[rv.view],L=g.f(),now=Date.now();
   box.innerHTML=`<div class="rbar"><p class="tag">${g.d}</p><div class="bar">${L.length?`<button class="pri" data-r="start">Ôn lần lượt (${L.length})</button>`:''}<button class="sec" data-r="cp">Sao chép danh sách</button><button class="sec" data-r="tsv">Sao chép dạng bảng</button></div></div>`+
-  (L.length?`<ul class="rlist">${L.map(w=>{const o=rv.open.has(w.id);return `<li data-id="${esc(w.id)}"><div class="rh"><div class="rw"><b>${esc(w.term)}</b>${w.pending?' <span class="pend">Chờ tra</span>':''}${w.ipa?` <span class="ipa">${esc(w.ipa)}</span>`:''}<button class="ic gh spk" type="button" data-r="say" aria-label="Nghe “${esc(w.term)}”" title="Nghe phát âm">${IC.say}</button>${w.cls!==undefined?` <span class="ck ${CLC[w.cls]}">${CLS[w.cls]}</span>`:''}${rv.view==='need'&&w.due?` <span class="dd">${w.due<=now?'đến hạn':'ôn sau '+fmt(w.due-now)}</span>`:''}</div><button class="sec ans" data-r="ans" aria-expanded="${o}">${o?'Ẩn đáp án':'Đáp án'}</button></div>${w.ctx?`<p class="rc">${markCtx(w)}</p>`:''}${o?`<div class="ra">${ansHtml(w)}${rateHtml(w)}</div>`:''}</li>`}).join('')}</ul>`:`<p class="empty-st">${g.e}</p>`);
+  (L.length?`<ul class="rlist">${L.map(w=>{const o=rv.open.has(w.id);return `<li data-id="${esc(w.id)}"><div class="rh"><div class="rw"><b>${esc(w.term)}</b>${w.pending?' <span class="pend">Chờ tra</span>':''}${w.ipa?` <span class="ipa">${esc(w.ipa)}</span>`:''}<button class="ic gh spk" type="button" data-r="say" aria-label="Nghe “${esc(w.term)}”" title="Nghe phát âm">${IC.say}</button>${w.cls!==undefined?` <span class="ck ${CLC[w.cls]}">${CLS[w.cls]}</span>`:''}${rv.view==='need'&&w.due?` <span class="dd">${w.due<=now?'đến hạn':'ôn sau '+fmt(w.due-now)}</span>`:''}</div><div class="rbt"><button class="sec ans" data-r="ans" aria-expanded="${o}">${o?'Ẩn đáp án':'Đáp án'}</button><button class="ic rdel" type="button" data-r="del" aria-label="Xóa “${esc(w.term)}”" title="Xóa từ">${IC.del}</button></div></div>${w.ctx?`<p class="rc">${markCtx(w)}</p>`:''}${o?`<div class="ra">${ansHtml(w)}${rateHtml(w)}</div>`:''}</li>`}).join('')}</ul>`:`<p class="empty-st">${g.e}</p>`);
 }
 function renderCard(){
   const box=$('#revBox'),w=rv.cur;
@@ -1518,7 +1535,7 @@ function renderCard(){
   box.innerHTML=`${back}<div class="card"><p class="tag" style="text-align:center">Còn ${rv.q.length+1} từ</p><div class="cterm">${esc(w.term)}</div>${w.ipa?`<div class="cipa">${esc(w.ipa)}</div>`:''}
 <div class="bar" style="justify-content:center;margin:10px 0 0"><button class="ic" data-r="say" aria-label="Nghe phát âm">${IC.say}</button></div>
 ${rv.shown?`<div class="cans">${ansHtml(w)}${w.ctx?`<p><i>Câu gốc:</i> ${esc(w.ctx)}</p>`:''}</div>${rateHtml(w)}`
-:`${w.ctx?`<p class="rctx">${markCtx(w)}</p>`:''}<p class="rq">Nhớ lại nghĩa${w.ctx?' của từ trong câu trên':''}, rồi lật thẻ để kiểm tra.</p><div class="cans" style="text-align:center"><button class="pri" data-r="show">Hiện đáp án (Space)</button></div>`}</div>`;
+:`${w.ctx?`<p class="rctx">${markCtx(w)}</p>`:''}<p class="rq">Nhớ lại nghĩa${w.ctx?' của từ trong câu trên':''}, rồi lật thẻ để kiểm tra.</p><div class="cans" style="text-align:center"><button class="pri" data-r="show">Hiện đáp án (Space)</button></div>`}<button class="gh cdel" data-r="del">Xóa từ này khỏi sổ từ</button></div>`;
 }
 function rate(w,g){
   const r=calc(w,g);w.ivl=r.ivl;w.ease=r.ease;w.due=r.due;w.rv=(w.rv||0)+1;w.cls=g;w.lr=Date.now();if(g===0)w.lapse=(w.lapse||0)+1;save();updDue();
@@ -1536,6 +1553,7 @@ $('#rev').addEventListener('click',e=>{
   else if(a==='list'){rv.mode='list';renderReview()}
   else if(a==='show'){rv.shown=true;renderReview()}
   else if(a==='say'&&w)say(w);
+  else if(a==='del'&&w){rv.open.delete(w.id);if(rv.mode==='card'){rv.q=rv.q.filter(x=>x.id!==w.id);rv.cur=rv.q.shift()||null;rv.shown=false}delWord(w.id)}
   else if(a==='cp'){if(!L.length)return toast('Nhóm này đang trống.');copy(L.map(line).join('\n'),`Đã sao chép ${L.length} từ`)}
   else if(a==='tsv'){if(!L.length)return toast('Nhóm này đang trống.');copy(tsv(L),`Đã sao chép ${L.length} dòng, dán được vào Excel hoặc Sheets`)}
 });
@@ -1903,6 +1921,11 @@ body[data-tab=rev] #fabV{display:none!important}
 .rlist{list-style:none;margin:0;padding:0}
 .rlist li{border-bottom:1px solid var(--line);padding:14px 0}
 .rh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rbt{display:flex;align-items:center;gap:6px;flex:none}
+.rbt .ic.rdel{width:36px;min-width:36px;min-height:36px;border-color:transparent;background:transparent;color:var(--err)}
+.rbt .ic.rdel:hover{background:var(--accbg)}
+.dlink{font-size:13px;color:var(--mute);margin-top:10px}.dlink a{color:var(--acc)}
+.cdel{display:block;margin:14px auto 0;color:var(--err)}
 .rw{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px}
 .rw b{font-size:17px;font-weight:600}
 .rw .ipa{color:var(--mute);font-size:13px}
@@ -1999,8 +2022,8 @@ body.offline #dot{background:var(--mute)}
 @media(max-width:699px){#sbar{top:64px}.dnav button{font-size:13px}}
 
 /* logo hồ ly */
-img.logo{width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line);object-fit:contain;display:block;flex:none}
-@media(max-width:699px){img.logo{width:34px;height:34px;border-radius:8px}}
+img.logo{width:auto;height:40px;border-radius:0;background:none;border:0;object-fit:contain;display:block;flex:none}
+@media(max-width:699px){img.logo{height:34px}}
 
 /* tài khoản */
 .acb{min-height:34px;height:34px;border-radius:999px;padding:0 12px;font-size:13px;border-color:var(--acc);color:var(--acc);background:var(--card);display:inline-flex;align-items:center;gap:6px}
