@@ -1505,7 +1505,7 @@ function startReview(){
   rv.mode='list';renderReview();
 }
 function renderReview(){
-  document.querySelectorAll('.rtabs button').forEach(b=>{const k=b.dataset.v;b.querySelector('span').textContent=RG[k].f().length;b.setAttribute('aria-selected',k===rv.view)});
+  document.querySelectorAll('#rev .rtabs button[data-v]').forEach(b=>{const k=b.dataset.v;b.querySelector('span').textContent=RG[k].f().length;b.setAttribute('aria-selected',k===rv.view)});
   if(rv.mode==='card')return renderCard();
   const box=$('#revBox'),g=RG[rv.view],L=g.f(),now=Date.now();
   box.innerHTML=`<div class="rbar"><p class="tag">${g.d}</p><div class="bar">${L.length?`<button class="pri" data-r="start">Ôn lần lượt (${L.length})</button>`:''}<button class="sec" data-r="cp">Sao chép danh sách</button><button class="sec" data-r="tsv">Sao chép dạng bảng</button></div></div>`+
@@ -1526,7 +1526,7 @@ function rate(w,g){
   else{renderReview();toast(`Đã xếp “${w.term}” vào ${CLS[g]}, ôn lại sau ${fmt(r.due-Date.now())}`)}
 }
 $('#rev').addEventListener('click',e=>{
-  const tb=e.target.closest('.rtabs button');if(tb){rv.view=tb.dataset.v;rv.mode='list';renderReview();return}
+  const tb=e.target.closest('#rev .rtabs button[data-v]');if(tb){rv.view=tb.dataset.v;rv.mode='list';renderReview();return}
   const b=e.target.closest('#revBox button');if(!b)return;
   const li=b.closest('li'),w=li?words.find(x=>x.id===li.dataset.id):rv.cur;
   const a=b.dataset.r,L=RG[rv.view].f();
