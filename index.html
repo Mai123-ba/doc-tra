@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4F46E5">
 <link rel="manifest" href="manifest.webmanifest">
+<script>window.MAIBA_FB={apiKey:"AIzaSyC5-MFyNro9jN3v4V4MnJ7gRQhNnJN4VIo",authDomain:"maiba-901aa.firebaseapp.com",projectId:"maiba-901aa",storageBucket:"maiba-901aa.firebasestorage.app",messagingSenderId:"682346528953",appId:"1:682346528953:web:efb35f0a7c65322b735b68"};</script>
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -56,7 +57,7 @@ a{color:var(--acc)}
   <button role="tab" data-t="rev" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4h4"/></svg><span class="l">Ôn tập</span><span id="dueN" hidden></span></button>
   <button role="tab" data-t="tutor" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><span class="l">Gia sư</span></button>
 </nav>
-  <div class="st"><button id="chip" class="chip" type="button"><b id="dot"></b><span id="eng">Miễn phí</span></button><button id="bSet" class="ic gh" type="button" aria-label="Cài đặt" title="Cài đặt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  <div class="st"><button id="chip" class="chip" type="button"><b id="dot"></b><span id="eng">Miễn phí</span></button><button id="acB" class="acb" type="button" hidden><span>Đăng nhập</span></button><button id="bSet" class="ic gh" type="button" aria-label="Cài đặt" title="Cài đặt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </div></header>
 
 <style>
@@ -247,7 +248,7 @@ dialog .chk input{width:20px;height:20px;accent-color:var(--pri)}
 <dialog id="set" aria-label="Cài đặt">
 <div class="dh"><h1>Cài đặt</h1><button class="ic gh" id="bClose" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="dbody">
-<nav class="dnav" role="tablist" aria-label="Mục cài đặt"><button type="button" role="tab" data-s="ai" aria-selected="true">Gemini AI</button><button type="button" role="tab" data-s="pf" aria-selected="false">Hồ sơ học viên</button><button type="button" role="tab" data-s="sy" aria-selected="false">Đồng bộ thiết bị</button><button type="button" role="tab" data-s="bk" aria-selected="false">Sao lưu và khôi phục</button></nav>
+<nav class="dnav" role="tablist" aria-label="Mục cài đặt"><button type="button" role="tab" data-s="ai" aria-selected="true">Gemini AI</button><button type="button" role="tab" data-s="pf" aria-selected="false">Hồ sơ học viên</button><button type="button" role="tab" data-s="sy" aria-selected="false">Tài khoản</button><button type="button" role="tab" data-s="bk" aria-selected="false">Sao lưu và khôi phục</button></nav>
 <div class="dsec" id="s-ai">
   <p class="intro">Không có key vẫn tra được nghĩa từ. Key Gemini miễn phí thêm phần giải thích theo ngữ cảnh, tạo hội thoại và gia sư.</p>
   <label for="key">Gemini API key</label>
@@ -269,25 +270,18 @@ dialog .chk input{width:20px;height:20px;accent-color:var(--pri)}
   <p class="tag" id="profMsg" aria-live="polite"></p>
 </div>
 <div class="dsec" id="s-sy" hidden>
-  <p class="intro">Học trên máy này, mở máy khác vẫn học tiếp: Sổ từ và lịch ôn, lộ trình và điểm, hồ sơ, hội thoại đang đọc và chỗ đang đọc, danh sách hội thoại, lịch sử gia sư. Dữ liệu lưu trong một Gist bí mật trên tài khoản GitHub của bạn, miễn phí. Key Gemini và mã GitHub không được đồng bộ.</p>
-  <div id="gConn">
-    <h3>Bật đồng bộ (làm trên từng thiết bị)</h3>
-    <ol class="steps">
-      <li>Lần đầu: mở <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=MaiBA%20dong%20bo" target="_blank" rel="noopener">trang tạo mã truy cập GitHub</a> (đã chọn sẵn quyền <b>gist</b>). Ô <b>Expiration</b> chọn <b>No expiration</b>, rồi bấm <b>Generate token</b> ở cuối trang.</li>
-      <li>Chép mã bắt đầu bằng <b>ghp_</b>. GitHub chỉ hiện mã một lần, hãy cất mã vào ghi chú riêng để dùng cho máy khác.</li>
-      <li>Dán mã vào ô dưới rồi bấm Kết nối. Ở máy thứ hai, thứ ba: chỉ cần dán lại cùng mã đó.</li>
-    </ol>
-    <label for="gTok">Mã truy cập GitHub</label>
-    <input id="gTok" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_…">
-    <div class="row"><button id="gTokB" class="pri" type="button">Kết nối</button></div>
+  <p class="intro">Đăng nhập cùng một tài khoản Google trên máy tính và điện thoại: hội thoại đã có, sổ từ, từ ôn tập, lộ trình và điểm, hồ sơ, chỗ đang đọc được gộp chung và tự lưu. Từ trùng chỉ giữ một. Key Gemini không được lưu lên tài khoản.</p>
+  <div id="acNoCfg" hidden><p class="tag">Phần tài khoản chưa được cài đặt cho trang này.</p></div>
+  <div id="acOff" hidden>
+    <button id="acIn" class="pri gsi" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Đăng nhập bằng Google</span></button>
+    <p class="tag">Mỗi thiết bị chỉ cần đăng nhập một lần. Dữ liệu đang có trên máy này sẽ được gộp vào tài khoản.</p>
   </div>
-  <div id="gOn" hidden>
-    <p id="gUser" class="tag"></p>
-    <div class="row" style="justify-content:flex-start"><button id="gSyncB" class="pri" type="button">Đồng bộ ngay</button><button id="gOffB" type="button">Ngắt đồng bộ trên máy này</button></div>
-    <p class="tag">App tự đồng bộ khi mở, khi bạn rời app và vài giây sau mỗi thay đổi.</p>
+  <div id="acOn" hidden>
+    <div class="acu"><img id="acPic" alt="" referrerpolicy="no-referrer" hidden><div><b id="acName"></b><small id="acMail"></small></div></div>
+    <div class="row" style="justify-content:flex-start"><button id="acSync" class="pri" type="button">Lưu ngay</button><button id="acOut" type="button">Đăng xuất</button></div>
+    <p class="tag">App tự lưu sau mỗi thay đổi, khi mở app và khi bạn rời app.</p>
   </div>
-  <p id="syncMsg" aria-live="polite"></p>
-  <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Gist bí mật không hiện công khai, nhưng ai có đường link của nó vẫn xem được. Đừng chia sẻ link Gist hay mã truy cập. Mã chỉ có quyền với Gist, không đụng được vào kho mã của bạn.</span></div>
+  <p id="acMsg" aria-live="polite"></p>
 </div>
 <div class="dsec" id="s-bk" hidden>
   <p>Dữ liệu chỉ nằm trên trình duyệt này. Tải bản sao lưu để mang sang máy khác, hoặc cất vào Google Drive, OneDrive cho chắc.</p>
@@ -2007,6 +2001,22 @@ body.offline #dot{background:var(--mute)}
 /* logo hồ ly */
 img.logo{width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid var(--line);object-fit:contain;display:block;flex:none}
 @media(max-width:699px){img.logo{width:34px;height:34px;border-radius:8px}}
+
+/* tài khoản */
+.acb{min-height:34px;height:34px;border-radius:999px;padding:0 12px;font-size:13px;border-color:var(--acc);color:var(--acc);background:var(--card);display:inline-flex;align-items:center;gap:6px}
+.top .acb{color:var(--acc)!important;background:var(--card)!important;border:1px solid var(--acc)!important}
+.top .acb.on{border-color:var(--line)!important}
+.acb.on{padding:0;width:34px;min-width:34px;border-color:var(--line);overflow:hidden}
+.acb img{width:100%;height:100%;object-fit:cover;display:block}
+.acb .ini{font-weight:600;color:var(--acc)}
+.gsi{display:inline-flex;align-items:center;gap:10px;background:#fff!important;color:#1F2937!important;border:1px solid var(--vien)!important;min-height:44px}
+.gsi svg{width:20px;height:20px}
+.acu{display:flex;align-items:center;gap:12px;margin:8px 0 12px}
+.acu img{width:44px;height:44px;border-radius:50%}
+.acu b{display:block;font-size:15px}.acu small{color:var(--mute);font-size:13px}
+#acMsg{font-size:13px;color:var(--mute);margin:12px 0 0}#acMsg.err{color:var(--err)}
+#acOn .row button{margin-right:8px}
+@media(max-width:699px){.acb{height:32px;min-height:32px}}
 </style>
 <script>
 /* ===== Điều khiển giao diện MaiBA ===== */
@@ -2063,157 +2073,196 @@ img.logo{width:40px;height:40px;border-radius:10px;background:#fff;border:1px so
 
 </script>
 <script>
-/* ===== Đồng bộ giữa các thiết bị qua GitHub Gist bí mật ===== */
+/* ===== Tài khoản MaiBA: đăng nhập Google (Firebase), tự gộp dữ liệu giữa các thiết bị ===== */
 (()=>{
   const $=s=>document.querySelector(s);
+  const CFG=window.MAIBA_FB||null;
+  const SDK='https://www.gstatic.com/firebasejs/10.14.1/';
   const LSg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
   const rawSet=Storage.prototype.setItem,rawDel=Storage.prototype.removeItem;
   const LSs=(k,v)=>{try{v===''||v==null?rawDel.call(localStorage,k):rawSet.call(localStorage,k,v)}catch(e){}};
   const H=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
   const J=(s,d)=>{try{const v=JSON.parse(s);return v==null?d:v}catch(e){return d}};
-  const DESC='MaiBA – dữ liệu đồng bộ (đừng sửa tay)';
+  const nrm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+  LSs('dt_gtok','');LSs('dt_sync','');LSs('dt_syncsig','');           /* bỏ cách đồng bộ GitHub cũ */
   const KV=['dt_prof','dt_lvl','dt_text','dt_notes','dt_chat','dt_glog','dt_pos'];
-  /* Mỗi nhóm dữ liệu là một bảng khóa → giá trị; mỗi khóa có mốc thời gian sửa và mốc xóa */
   const COLL={
-    words:{file:'words.json',read:()=>{const m={};for(const w of J(LSg('dt_words'),[]))if(w&&w.id)m[w.id]=w;return m},write:m=>LSs('dt_words',JSON.stringify(Object.values(m).sort((a,b)=>(b.t||0)-(a.t||0))))},
-    lib:{file:'lib.json',read:()=>{const m={};for(const x of J(LSg('dt_lib'),[]))if(x&&x.id)m[x.id]=x;return m},write:m=>LSs('dt_lib',JSON.stringify(Object.values(m).sort((a,b)=>(b.o||0)-(a.o||0))))},
-    plan:{file:'other.json',read:()=>J(LSg('dt_plan'),{}),write:m=>LSs('dt_plan',JSON.stringify(m))},
-    score:{file:'other.json',read:()=>J(LSg('dt_score'),{}),write:m=>LSs('dt_score',JSON.stringify(m))},
-    kv:{file:'other.json',read:()=>{const m={};for(const k of KV){const v=LSg(k);if(v)m[k]=v}return m},write:m=>{for(const k of KV)LSs(k,m[k]||'')}}
+    words:{read:()=>{const m={};for(const w of J(LSg('dt_words'),[]))if(w&&w.id)m[w.id]=w;return m},write:m=>LSs('dt_words',JSON.stringify(Object.values(m).sort((a,b)=>(b.t||0)-(a.t||0))))},
+    lib:{read:()=>{const m={};for(const x of J(LSg('dt_lib'),[]))if(x&&x.id)m[x.id]=x;return m},write:m=>LSs('dt_lib',JSON.stringify(Object.values(m).sort((a,b)=>(b.o||0)-(a.o||0))))},
+    plan:{read:()=>J(LSg('dt_plan'),{}),write:m=>LSs('dt_plan',JSON.stringify(m))},
+    score:{read:()=>J(LSg('dt_score'),{}),write:m=>LSs('dt_score',JSON.stringify(m))},
+    kv:{read:()=>{const m={};for(const k of KV){const v=LSg(k);if(v)m[k]=v}return m},write:m=>{for(const k of KV)LSs(k,m[k]||'')}}
   };
+  const DOCS=['words','lib'];                  /* mỗi từ, mỗi hội thoại là một bản ghi riêng trên máy chủ */
   const SYNCED=new Set(['dt_words','dt_lib','dt_plan','dt_score',...KV]);
-  let META=J(LSg('dt_sync'),{});META.t=META.t||{};META.h=META.h||{};META.del=META.del||{};
-  const saveMeta=()=>LSs('dt_sync',JSON.stringify(META));
-  const tok=()=>LSg('dt_gtok');
-  /* Ghi nhận thay đổi trên máy này: so với lần đồng bộ trước */
-  function stamp(){
-    /* Máy chưa đồng bộ lần nào: dữ liệu cũ của máy này nhường bản trên Gist khi trùng, nhưng mục chỉ có ở máy này vẫn được thêm vào */
-    const now=META.last?Date.now():1;
-    for(const c in COLL){
-      const m=COLL[c].read(),t=META.t[c]=META.t[c]||{},h=META.h[c]=META.h[c]||{},d=META.del[c]=META.del[c]||{};
-      for(const k in m){const hv=H(JSON.stringify(m[k]));if(h[k]!==hv){h[k]=hv;t[k]=now;delete d[k]}}
-      for(const k in h)if(!(k in m)){d[k]=now;delete h[k];delete t[k]}
-    }
-    saveMeta();
+  let M=J(LSg('dt_acct'),{});
+  const fixM=()=>{for(const k of ['t','h','del','s','st'])M[k]=M[k]||{}};fixM();
+  const saveM=()=>LSs('dt_acct',JSON.stringify(M));
+  /* Sổ từ: từ trùng (cùng chữ) chỉ giữ một, ưu tiên bản đã ôn nhiều hơn */
+  function dedupe(){
+    const L=J(LSg('dt_words'),[]),g={};
+    for(const w of L){const k=nrm(w.term||w.q);(g[k]=g[k]||[]).push(w)}
+    let out=[],gone=0;
+    for(const k in g){const a=g[k].sort((x,y)=>((y.rv||0)-(x.rv||0))||((y.lr||0)-(x.lr||0))||((y.t||0)-(x.t||0)));out.push(a[0]);gone+=a.length-1}
+    if(gone)LSs('dt_words',JSON.stringify(out.sort((a,b)=>(b.t||0)-(a.t||0))));
+    /* Hội thoại: cùng nội dung chỉ giữ một */
+    const lib=J(LSg('dt_lib'),[]),seen={},keep=[];
+    for(const x of lib.sort((a,b)=>(b.o||0)-(a.o||0))){const k=nrm(x.d);if(seen[k])continue;seen[k]=1;keep.push(x)}
+    if(keep.length!==lib.length)LSs('dt_lib',JSON.stringify(keep));
   }
-  /* Gộp: với mỗi khóa, lấy bản sửa hoặc xóa mới nhất giữa máy này và Gist */
-  function merge(R,fresh){
-    let changed=false;const out={};const cut=Date.now()-90*864e5;
+  function stamp(){
+    const now=M.last?Date.now():1;
     for(const c in COLL){
-      const L=COLL[c].read(),r=(R&&R[c])||{items:{},t:{},del:{}},lt=META.t[c]||{},ld=META.del[c]||{};
-      const items={},t={},del={};
-      const keys=new Set([...Object.keys(L),...Object.keys(ld),...Object.keys(r.items||{}),...Object.keys(r.del||{})]);
+      const m=COLL[c].read(),t=M.t[c]=M.t[c]||{},h=M.h[c]=M.h[c]||{},d=M.del[c]=M.del[c]||{};
+      for(const k in m){const hv=H(JSON.stringify(m[k]));if(h[k]!==hv){h[k]=hv;t[k]=Date.now()>now?(M.last?Date.now():1):now;delete d[k]}}
+      for(const k in h)if(!(k in m)){d[k]=Date.now();delete h[k];delete t[k]}
+    }
+    saveM();
+  }
+  function merge(R,fresh){
+    let changed=false;const out={},cut=Date.now()-120*864e5;
+    for(const c in COLL){
+      const L=COLL[c].read(),r=R[c]||{items:{},t:{},del:{}},lt=M.t[c]||{},ld=M.del[c]||{};
+      const items={},t={},del={};let ch=false;
+      const keys=new Set([...Object.keys(L),...Object.keys(ld),...Object.keys(r.items),...Object.keys(r.del)]);
       for(const k of keys){
-        const a=k in L?(lt[k]||1):0,b=ld[k]||0,x=(r.items&&k in r.items)?((r.t||{})[k]||1):0,y=(r.del||{})[k]||0;
+        const a=k in L?(lt[k]||1):0,b=ld[k]||0,x=k in r.items?(r.t[k]||1):0,y=r.del[k]||0;
         const best=Math.max(a,b,x,y);
         if(best===a&&a&&!(fresh&&x>=a)){items[k]=L[k];t[k]=a}
-        else if(x&&(best===x||fresh&&x>=a&&best===a)){items[k]=r.items[k];t[k]=x;if(!(k in L)||H(JSON.stringify(L[k]))!==H(JSON.stringify(r.items[k])))changed=true}
-        else{const dt=Math.max(b,y);if(dt>cut)del[k]=dt;if(k in L)changed=true}
+        else if(x&&(best===x||fresh&&x>=a&&best===a)){items[k]=r.items[k];t[k]=x;if(!(k in L)||H(JSON.stringify(L[k]))!==H(JSON.stringify(r.items[k])))ch=true}
+        else{const dt=Math.max(b,y);if(dt>cut)del[k]=dt;if(k in L)ch=true}
       }
-      out[c]={items,t,del};
-      if(changed){COLL[c].write(items)}
-      META.t[c]=t;META.del[c]=del;META.h[c]={};for(const k in items)META.h[c][k]=H(JSON.stringify(items[k]));
+      if(ch){COLL[c].write(items);changed=true}
+      out[c]={items,t,del};M.t[c]=t;M.del[c]=del;M.h[c]={};for(const k in items)M.h[c][k]=H(JSON.stringify(items[k]));
     }
-    saveMeta();return {out,changed};
+    saveM();return {out,changed};
   }
-  /* ---- GitHub ---- */
-  const api=(path,opt={})=>fetch('https://api.github.com'+path,Object.assign({},opt,{headers:Object.assign({'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json'},opt.body?{'Content-Type':'application/json'}:{})}))
-    .then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.message||('HTTP '+r.status));e.status=r.status;throw e}return j});
-  async function findGist(){
-    if(META.gist)return META.gist;
-    for(let pg=1;pg<=5;pg++){const L=await api('/gists?per_page=100&page='+pg);const g=L.find(x=>x.description===DESC);if(g){META.gist=g.id;saveMeta();return g.id}if(L.length<100)break}
-    return '';
-  }
-  async function pull(id){
-    const g=await api('/gists/'+id);const R={};
-    for(const f of ['words.json','lib.json','other.json']){
-      const fi=g.files&&g.files[f];if(!fi)continue;
-      const txt=fi.truncated?await fetch(fi.raw_url).then(r=>r.text()):fi.content;
-      const v=J(txt,{});for(const c in v)R[c]=v[c];
-    }
-    return R;
-  }
-  const files=out=>{const F={};for(const c in COLL){const f=COLL[c].file;(F[f]=F[f]||{})[c]=out[c]}const o={};for(const f in F)o[f]={content:JSON.stringify(F[f])};return o};
-  let busy=false,needReload=false,lastPushed=LSg('dt_syncsig');
-  async function syncNow(opt={}){
-    if(!tok()||busy||needReload||navigator.onLine===false)return;
-    busy=true;setMsg('Đang đồng bộ…');
+  /* ---- Firebase ---- */
+  let fb=null,USER=null,busy=false,needReload=false;
+  const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+  async function init(){
+    if(!CFG){paint();return}
     try{
-      const fresh=!META.last;stamp();
-      let id=await findGist(),R={};
-      if(id){try{R=await pull(id)}catch(e){if(e.status===404){META.gist='';saveMeta();id=''}else throw e}}
-      const {out,changed}=merge(R,fresh);
-      const F=files(out),sig=H(JSON.stringify(F));
-      if(!id){const g=await api('/gists',{method:'POST',body:JSON.stringify({description:DESC,public:false,files:F})});META.gist=g.id;saveMeta()}
-      else if(sig!==lastPushed||changed)await api('/gists/'+id,{method:'PATCH',keepalive:!!opt.leaving,body:JSON.stringify({files:F})});
-      lastPushed=sig;LSs('dt_syncsig',sig);
-      META.last=Date.now();saveMeta();setMsg();
-      if(changed)onRemoteChange(opt.startup||opt.manual);
-    }catch(e){
-      setMsg(e.status===401?'Mã truy cập GitHub sai hoặc đã hết hạn. Tạo mã mới rồi bấm Kết nối.':e.status===403||e.status===429?'GitHub tạm giới hạn, app sẽ thử lại sau.':'Chưa đồng bộ được ('+(e.message||'lỗi mạng')+'). App sẽ thử lại.',true);
-    }finally{busy=false}
+      if(!window.firebase){await load(SDK+'firebase-app-compat.js');await load(SDK+'firebase-auth-compat.js');await load(SDK+'firebase-firestore-compat.js')}
+      fb=firebase.apps&&firebase.apps.length?firebase.app():firebase.initializeApp(CFG);
+      firebase.auth().onAuthStateChanged(u=>{
+        const was=USER&&USER.uid;USER=u||null;
+        if(USER&&M.uid&&M.uid!==USER.uid){M={uid:USER.uid};fixM();saveM()}
+        if(USER&&!M.uid){M.uid=USER.uid;saveM()}
+        paint();if(USER&&!was)syncNow({startup:true});
+      });
+      firebase.auth().getRedirectResult&&firebase.auth().getRedirectResult().catch(e=>setMsg(errText(e),true));
+    }catch(e){setMsg(navigator.onLine===false?'Đang offline, sẽ đăng nhập lại khi có mạng.':'Không tải được phần đăng nhập. Thử tải lại trang.',true);paint()}
   }
-  function onRemoteChange(startup){
+  const errText=e=>{const c=(e&&e.code)||'';
+    return c.includes('popup-closed')||c.includes('cancelled-popup')?'Bạn đã đóng cửa sổ đăng nhập.':c.includes('unauthorized-domain')?'Trang này chưa được thêm vào danh sách tên miền của Firebase (Authorized domains).':c.includes('network')?'Lỗi mạng, thử lại.':c.includes('permission-denied')?'Máy chủ từ chối: kiểm tra lại quy tắc bảo mật Firestore.':'Lỗi: '+((e&&e.message)||c)};
+  async function signIn(){
+    if(!fb){setMsg('Phần đăng nhập chưa sẵn sàng.',true);return}
+    const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+    try{await firebase.auth().signInWithPopup(p)}
+    catch(e){const c=e&&e.code||'';if(/popup-blocked|operation-not-supported|web-storage/.test(c))await firebase.auth().signInWithRedirect(p);else setMsg(errText(e),true)}
+  }
+  async function signOut(){
+    if(!confirm('Đăng xuất khỏi thiết bị này? Dữ liệu đã lưu trên tài khoản vẫn còn; dữ liệu trên máy này vẫn giữ.'))return;
+    await firebase.auth().signOut();M={};fixM();saveM();paint();
+  }
+  const ts=ms=>firebase.firestore.Timestamp.fromMillis(Math.max(0,ms));
+  async function pull(base){
+    const R={};
+    for(const c of DOCS){
+      R[c]={items:{},t:{},del:{}};
+      let q=base.collection(c);const last=M.st[c]||0;
+      if(last)q=q.where('st','>',ts(last-120000));
+      const snap=await q.get();let mx=last;
+      snap.forEach(d=>{const v=d.data()||{},k=d.id;M.s[c]=M.s[c]||{};
+        if(v.del)R[c].del[k]=v.t||1;else{const it=J(v.v,null);if(it){R[c].items[k]=it;R[c].t[k]=v.t||1}}
+        M.s[c][k]=v.t||1;const s=v.st&&v.st.toMillis?v.st.toMillis():0;if(s>mx)mx=s});
+      M.st[c]=mx;
+    }
+    const o=await base.collection('data').doc('other').get();
+    const od=o.exists?o.data():{};
+    for(const c of ['plan','score','kv'])R[c]=od[c]?{items:od[c].items||{},t:od[c].t||{},del:od[c].del||{}}:{items:{},t:{},del:{}};
+    return {R,otherSig:o.exists?H(JSON.stringify([od.plan,od.score,od.kv])):''};
+  }
+  async function push(base,out,otherSig){
+    const ops=[];const SV=firebase.firestore.FieldValue.serverTimestamp();
+    for(const c of DOCS){M.s[c]=M.s[c]||{};
+      for(const k in out[c].items){const t=out[c].t[k];if(t>(M.s[c][k]||0)){ops.push([base.collection(c).doc(k),{v:JSON.stringify(out[c].items[k]),t,st:SV}]);M.s[c][k]=t}}
+      for(const k in out[c].del){const t=out[c].del[k];if(t>(M.s[c][k]||0)){ops.push([base.collection(c).doc(k),{del:true,t,st:SV}]);M.s[c][k]=t}}
+    }
+    const other={plan:out.plan,score:out.score,kv:out.kv};
+    if(H(JSON.stringify([other.plan,other.score,other.kv]))!==otherSig)ops.push([base.collection('data').doc('other'),Object.assign({st:SV},other)]);
+    for(let i=0;i<ops.length;i+=400){const b=firebase.firestore().batch();for(const [ref,d] of ops.slice(i,i+400))b.set(ref,d);await b.commit()}
+    return ops.length;
+  }
+  async function syncNow(opt={}){
+    if(!USER||busy||needReload||navigator.onLine===false)return;
+    busy=true;setMsg('Đang lưu lên tài khoản…');
+    try{
+      const base=firebase.firestore().collection('users').doc(USER.uid);
+      const fresh=!M.last;dedupe();stamp();
+      const {R,otherSig}=await pull(base);
+      let {out,changed}=merge(R,fresh);
+      if(changed){const before=LSg('dt_words');dedupe();if(LSg('dt_words')!==before){stamp();({out}=merge({},false))}}
+      await push(base,out,otherSig);
+      M.last=Date.now();saveM();setMsg();
+      if(changed)onRemote(opt.startup||opt.manual);
+    }catch(e){setMsg(errText(e)+' App sẽ thử lại sau.',true)}
+    finally{busy=false}
+  }
+  function onRemote(startup){
     const typing=document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-    const dlg=document.querySelector('dialog[open]');
-    const n=+sessionStorage.getItem('dt_sr')||0;
-    if((startup||!typing&&!dlg)&&n<3){sessionStorage.setItem('dt_sr',n+1);sessionStorage.setItem('dt_sr_msg','1');location.reload();return}
+    const n=+sessionStorage.getItem('dt_ar')||0;
+    if((startup||!typing&&!document.querySelector('dialog[open]'))&&n<3){sessionStorage.setItem('dt_ar',n+1);sessionStorage.setItem('dt_ar_msg','1');location.reload();return}
     needReload=true;banner('Có dữ liệu mới từ thiết bị khác.','Tải lại',()=>location.reload());
   }
   /* ---- giao diện ---- */
   function setMsg(err,bad){
-    const m=$('#syncMsg');const st=tok()?(err||(META.last?'Đã đồng bộ lúc '+new Date(META.last).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+', '+new Date(META.last).toLocaleDateString('vi-VN'):'Chưa đồng bộ lần nào.')):'Chưa kết nối.';
-    if(m){m.textContent=st;m.className=bad?'err':''}
-    const c=$('#chip');if(c&&tok())c.dataset.sync=bad?'bad':(err?'run':'ok');
-    const s=$('#syncState');if(s){s.hidden=!tok();s.title=st}
+    const st=!CFG?'':USER?(err||(M.last?'Đã lưu lên tài khoản lúc '+new Date(M.last).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+', '+new Date(M.last).toLocaleDateString('vi-VN'):'Đang chuẩn bị…')):(err||'Chưa đăng nhập. Dữ liệu chỉ nằm trên máy này.');
+    const m=$('#acMsg');if(m){m.textContent=st;m.className=bad?'err':''}
+  }
+  function paint(){
+    const on=!!USER,b=$('#acB');
+    $('#acOff').hidden=on||!CFG;$('#acOn').hidden=!on;$('#acNoCfg').hidden=!!CFG;
+    if(on){$('#acName').textContent=USER.displayName||'Tài khoản Google';$('#acMail').textContent=USER.email||'';
+      const p=$('#acPic');if(USER.photoURL){p.src=USER.photoURL;p.hidden=false}else p.hidden=true}
+    if(b){b.hidden=!CFG;b.innerHTML=on?(USER.photoURL?`<img src="${USER.photoURL}" alt="" referrerpolicy="no-referrer">`:`<span class="ini">${(USER.displayName||USER.email||'?').trim()[0].toUpperCase()}</span>`):'<span>Đăng nhập</span>';
+      b.setAttribute('aria-label',on?'Tài khoản: '+(USER.email||''):'Đăng nhập bằng Google');b.classList.toggle('on',on)}
+    setMsg();
   }
   function banner(t,btn,fn){
     let b=$('#sbar');if(!b){b=document.createElement('div');b.id='sbar';b.setAttribute('role','status');document.body.appendChild(b)}
     b.innerHTML=`<span>${t}</span>${btn?`<button type="button" class="pri">${btn}</button>`:''}<button type="button" class="ic gh" aria-label="Đóng">✕</button>`;
-    b.hidden=false;if(btn)b.querySelector('.pri').onclick=fn;b.querySelector('.gh').onclick=()=>b.hidden=true;
-    if(!btn)setTimeout(()=>b.hidden=true,4000);
+    b.hidden=false;if(btn)b.querySelector('.pri').onclick=fn;b.querySelector('.gh').onclick=()=>b.hidden=true;if(!btn)setTimeout(()=>b.hidden=true,4000);
   }
-  $('#gTokB').onclick=async()=>{
-    const v=$('#gTok').value.trim();if(!v){setMsg('Chưa dán mã truy cập.',true);return}
-    LSs('dt_gtok',v);setMsg('Đang kiểm tra mã…');
-    try{const u=await api('/user');META.gist='';saveMeta();$('#gTok').value='';$('#gUser').textContent='Tài khoản GitHub: '+u.login;await syncNow({startup:true});banner('Đã bật đồng bộ cho thiết bị này.')}
-    catch(e){LSs('dt_gtok','');setMsg(e.status===401?'Mã không đúng. Kiểm tra đã chép đủ mã bắt đầu bằng ghp_ chưa.':'Không kiểm tra được mã: '+e.message,true)}
-    paint();
-  };
-  $('#gSyncB').onclick=()=>syncNow({manual:true});
-  $('#gOffB').onclick=()=>{if(!confirm('Ngắt đồng bộ trên thiết bị này? Dữ liệu trên máy và trên Gist vẫn giữ nguyên.'))return;LSs('dt_gtok','');META.gist='';saveMeta();paint();setMsg()};
-  function paint(){const on=!!tok();$('#gConn').hidden=on;$('#gOn').hidden=!on;setMsg()}
-  /* ---- khi nào đồng bộ ---- */
-  let deb=0;const soon=(ms)=>{if(!tok())return;clearTimeout(deb);deb=setTimeout(()=>syncNow(),ms)};
-  Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this===localStorage&&SYNCED.has(k)&&k!=='dt_pos')soon(15000)};
-  Storage.prototype.removeItem=function(k){rawDel.call(this,k);if(this===localStorage&&SYNCED.has(k))soon(15000)};
+  const openAcct=()=>{$('#bSet').click();const x=document.querySelector('.dnav [data-s=sy]');x&&x.click()};
+  $('#acB').onclick=()=>USER?openAcct():signIn();
+  $('#acIn').onclick=signIn;$('#acOut').onclick=signOut;$('#acSync').onclick=()=>syncNow({manual:true});
+  /* ---- khi nào lưu ---- */
+  let deb=0;const soon=ms=>{if(!USER)return;clearTimeout(deb);deb=setTimeout(()=>syncNow(),ms)};
+  Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this===localStorage&&SYNCED.has(k)&&k!=='dt_pos')soon(8000)};
+  Storage.prototype.removeItem=function(k){rawDel.call(this,k);if(this===localStorage&&SYNCED.has(k))soon(8000)};
   let lastPull=0;
-  document.addEventListener('visibilitychange',()=>{
-    if(document.visibilityState==='hidden')syncNow({leaving:true});
-    else if(Date.now()-lastPull>30000){lastPull=Date.now();syncNow()}
-  });
-  addEventListener('online',()=>soon(2000));
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')syncNow();else if(Date.now()-lastPull>20000){lastPull=Date.now();syncNow()}});
+  addEventListener('online',()=>soon(1500));
   setInterval(()=>{if(document.visibilityState==='visible')syncNow()},5*60000);
-  /* ---- chỗ đang đọc: lưu câu đang ở đầu màn hình, mở ở máy khác thì cuộn tới đó ---- */
+  /* ---- chỗ đang đọc ---- */
   const curLines=()=>{const v=document.querySelector('#docVi:not([hidden])')?'#docVi':'#doc';return [...document.querySelectorAll(v+' .ln')].filter(l=>l.querySelector('.tx'))};
   let posT=0;
   addEventListener('scroll',()=>{clearTimeout(posT);posT=setTimeout(()=>{
-    if(document.querySelector('#reader[hidden]'))return;
-    const L=curLines();if(!L.length)return;
+    if(document.querySelector('#reader[hidden]'))return;const L=curLines();if(!L.length)return;
     let i=L.findIndex(l=>l.getBoundingClientRect().bottom>90);if(i<0)i=L.length-1;
     LSs('dt_pos',JSON.stringify({h:H(LSg('dt_text')),i,n:L.length,t:Date.now()}));
   },1200)},{passive:true});
   function restorePos(){
     const p=J(LSg('dt_pos'),null);if(!p||p.h!==H(LSg('dt_text'))||p.i<2||document.querySelector('#reader[hidden]'))return;
-    const L=curLines();const l=L[Math.min(p.i,L.length-1)];if(!l)return;
-    l.scrollIntoView({block:'start'});scrollBy(0,-80);
-    banner(`Đọc tiếp từ câu ${p.i+1}/${p.n}.`);
+    const L=curLines(),l=L[Math.min(p.i,L.length-1)];if(!l)return;l.scrollIntoView({block:'start'});scrollBy(0,-80);banner(`Đọc tiếp từ câu ${p.i+1}/${p.n}.`);
   }
-  paint();
   setTimeout(restorePos,600);
-  if(sessionStorage.getItem('dt_sr_msg')){sessionStorage.removeItem('dt_sr_msg');setTimeout(()=>banner('Đã nhận dữ liệu mới từ thiết bị khác.'),900)}else sessionStorage.removeItem('dt_sr');
-  if(tok())setTimeout(()=>syncNow({startup:true}),800);
+  if(sessionStorage.getItem('dt_ar_msg')){sessionStorage.removeItem('dt_ar_msg');setTimeout(()=>banner('Đã nhận dữ liệu mới từ thiết bị khác.'),900)}else sessionStorage.removeItem('dt_ar');
+  paint();init();
 })();
+
 
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
