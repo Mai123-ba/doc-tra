@@ -1540,13 +1540,14 @@ $('#thisWk').addEventListener('click',e=>{const b=e.target.closest('button[data-
 const rv={view:'',mode:'list',q:[],cur:null,shown:false,open:new Set()};
 const CLS=['Không biết','Không nhớ','Cần ôn lại'],CLC=['bad','mid','good'];
 const dueList=()=>{const now=Date.now();return words.filter(w=>(w.due||0)<=now).sort((a,b)=>(a.due||0)-(b.due||0))};
-function updDue(){const n=dueList().length,e=$('#dueN');e.textContent=n>99?'99+':String(n);e.hidden=!n}
+function updDue(){const n=RG.new.f().length+RG.today.f().length,e=$('#dueN');e.textContent=n>99?'99+':String(n);e.hidden=!n}
 const sod=()=>{const d=new Date();d.setHours(0,0,0,0);return +d};
+const lqOf=w=>w.lq||w.lrv||0;
 const RG={
-  new:{t:'Từ mới',d:'Từ vừa tra, chưa phân loại. Bấm Đáp án rồi chọn một mức để đưa từ vào lịch ôn.',e:'Không có từ mới. Qua tab Đọc, bôi đen từ chưa biết để thêm.',f:()=>words.filter(w=>!w.rv)},
-  today:{t:'Ôn tập hôm nay',d:'Từ đến hạn ôn hôm nay.',e:'Hôm nay không còn từ nào cần ôn.',f:()=>{const n=Date.now();return words.filter(w=>w.rv&&(w.due||0)<=n).sort((a,b)=>(a.due||0)-(b.due||0))}},
-  done:{t:'Đã ôn',d:'Từ bạn đã ôn trong hôm nay.',e:'Hôm nay bạn chưa ôn từ nào.',f:()=>{const s=sod();return words.filter(w=>(w.lr||0)>=s).sort((a,b)=>b.lr-a.lr)}},
-  need:{t:'Cần ôn',d:'Mọi từ đang trong lịch ôn, xếp theo ngày ôn tới.',e:'Chưa có từ nào trong lịch ôn. Phân loại từ ở tab Từ mới trước.',f:()=>words.filter(w=>w.rv).sort((a,b)=>(a.due||0)-(b.due||0))}
+  new:{t:'Từ mới',d:'Từ vừa tra, chưa phân loại. Bấm Đáp án rồi chọn một mức để đưa từ vào lịch ôn.',e:'Không có từ mới. Qua tab Reading, bôi đen từ chưa biết để thêm.',f:()=>words.filter(w=>!w.rv)},
+  today:{t:'Ôn tập hôm nay',d:'Từ đã đến hạn ôn. Làm bài ôn tập, đúng hết thì từ chuyển sang Đã ôn.',e:'Hôm nay không còn từ nào đến hạn ôn.',f:()=>{const n=Date.now(),s=sod();return words.filter(w=>w.rv&&(w.due||0)<=n&&lqOf(w)<s).sort((a,b)=>(a.due||0)-(b.due||0))}},
+  done:{t:'Đã ôn',d:'Từ bạn đã làm bài ôn xong trong hôm nay.',e:'Hôm nay bạn chưa ôn xong từ nào.',f:()=>{const s=sod();return words.filter(w=>w.rv&&lqOf(w)>=s)}},
+  need:{t:'Cần ôn',d:'Từ đã phân loại, chưa đến hạn ôn. Đến hạn, từ tự chuyển sang Ôn tập hôm nay.',e:'Không có từ nào đang chờ đến hạn. Phân loại từ ở tab Từ mới để đưa vào lịch ôn.',f:()=>{const s=sod(),n=Date.now();return words.filter(w=>w.rv&&(w.due||0)>n&&lqOf(w)<s).sort((a,b)=>(a.due||0)-(b.due||0))}}
 };
 function calc(w,g){
   const now=Date.now();let ease=w.ease||2.5,ivl=w.ivl||0,due;
@@ -1576,8 +1577,9 @@ const az=L=>L.slice().sort((x,y)=>String(x.term||x.q||'').localeCompare(String(y
 function renderReview(){
   document.querySelectorAll('#rev .rtabs button[data-v]').forEach(b=>{const k=b.dataset.v;b.querySelector('span').textContent=RG[k].f().length;b.setAttribute('aria-selected',k===rv.view)});
   if(rv.mode==='card')return renderCard();
+  if(rv.mode==='quiz')return renderQuiz();
   const box=$('#revBox'),g=RG[rv.view],L=az(g.f()),now=Date.now();
-  box.innerHTML=`<div class="rbar"><p class="tag">${g.d}</p><div class="bar">${L.length?`<button class="pri" data-r="start">Ôn lần lượt (${L.length})</button>`:''}<button class="sec" data-r="cp">Sao chép danh sách</button><button class="sec" data-r="tsv">Sao chép dạng bảng</button></div></div>`+
+  box.innerHTML=`<div class="rbar"><p class="tag">${g.d}</p><div class="bar">${!L.length?'':rv.view==='new'?`<button class="pri" data-r="start">Phân loại lần lượt (${L.length})</button>`:rv.view==='today'?`<button class="pri" data-r="quiz">Bắt đầu ôn tập (${Math.min(L.length,20)} từ)</button>`:rv.view==='need'?`<button class="pri" data-r="quiz">Ôn sớm (${Math.min(L.length,20)} từ)</button>`:''}<button class="sec" data-r="cp">Sao chép danh sách</button><button class="sec" data-r="tsv">Sao chép dạng bảng</button></div></div>`+
   (L.length?`<ul class="rlist">${L.map(w=>{const o=rv.open.has(w.id);return `<li data-id="${esc(w.id)}"><div class="rh"><div class="rw"><b>${esc(w.term)}</b>${w.pending?' <span class="pend">Chờ tra</span>':''}${w.ipa?` <span class="ipa">${esc(w.ipa)}</span>`:''}<button class="ic gh spk" type="button" data-r="say" aria-label="Nghe “${esc(w.term)}”" title="Nghe phát âm">${IC.say}</button>${w.cls!==undefined?` <span class="ck ${CLC[w.cls]}">${CLS[w.cls]}</span>`:''}${rv.view==='need'&&w.due?` <span class="dd">${w.due<=now?'đến hạn':'ôn sau '+fmt(w.due-now)}</span>`:''}</div><div class="rbt"><button class="sec ans" data-r="ans" aria-expanded="${o}">${o?'Ẩn đáp án':'Đáp án'}</button><button class="ic rdel" type="button" data-r="del" aria-label="Xóa “${esc(w.term)}”" title="Xóa từ">${IC.del}</button></div></div>${w.ctx?`<p class="rc">${markCtx(w)}</p>`:''}${o?`<div class="ra">${ansHtml(w)}${rateHtml(w)}</div>`:''}</li>`}).join('')}</ul>`:`<p class="empty-st">${g.e}</p>`);
 }
 function renderCard(){
@@ -1589,7 +1591,63 @@ function renderCard(){
 ${rv.shown?`<div class="cans">${ansHtml(w)}${w.ctx?`<p><i>Câu gốc:</i> ${esc(w.ctx)}</p>`:''}</div>${rateHtml(w)}`
 :`${w.ctx?`<p class="rctx">${markCtx(w)}</p>`:''}<p class="rq">Nhớ lại nghĩa${w.ctx?' của từ trong câu trên':''}, rồi lật thẻ để kiểm tra.</p><div class="cans" style="text-align:center"><button class="pri" data-r="show">Hiện đáp án (Space)</button></div>`}<button class="gh cdel" data-r="del">Xóa từ này khỏi sổ từ</button></div>`;
 }
+/* ---- bài ôn tập: chọn nghĩa, chọn từ, viết lại từ; sai thì làm lại tới khi đúng hết ---- */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const short=s=>{s=String(s||'').trim();return s.length>70?s.slice(0,70)+'…':s};
+const tnorm=s=>norm(s).replace(/[’‘]/g,"'").replace(/[^\p{L}\p{N}' -]/gu,'').replace(/\s+/g,' ').trim();
+function qOpts(w,kind){
+  const pool=shuf(words.filter(x=>x.id!==w.id&&mean(x)&&!x.pending&&norm(mean(x))!==norm(mean(w))&&norm(x.term)!==norm(w.term))).slice(0,3);
+  const lab=x=>kind==='ev'?short(mean(x)):x.term;
+  return shuf([w,...pool]).map(x=>({t:lab(x),ok:x.id===w.id}));
+}
+function qMake(w,type){
+  const q={id:w.id,type};
+  if(type!=='wr'){q.opts=qOpts(w,type);if(q.opts.length<2){q.type='wr';delete q.opts}}
+  return q;
+}
+function quizStart(L){
+  const W=L.filter(w=>mean(w)&&!w.pending).slice(0,20);
+  if(!W.length)return toast('Các từ này chưa có nghĩa để làm bài. Tra lại từ khi có mạng.');
+  const Q=[];
+  for(const w of W){const d=(w.defs||[]).find(x=>x.def);Q.push(qMake(w,'ev'),qMake(w,d?'de':'ve'),qMake(w,'wr'))}
+  rv.qz={q:shuf(Q),cur:null,err:{},ids:W.map(w=>w.id),n:Q.length,ok:0,ans:null,val:''};
+  rv.qz.cur=rv.qz.q.shift();rv.cur=null;rv.mode='quiz';renderReview();
+}
+function qWord(){return words.find(x=>x.id===rv.qz.cur.id)}
+function renderQuiz(){
+  const box=$('#revBox'),z=rv.qz,back='<button class="gh back" data-r="qstop">← Dừng ôn</button>';
+  if(!z.cur){
+    const bad=z.ids.map(id=>words.find(x=>x.id===id)).filter(w=>w&&z.err[w.id]);
+    box.innerHTML=`<div class="card"><div class="cterm">Ôn xong!</div><p>Bạn đã làm đúng hết ${z.ids.length} từ.${bad.length?` Từ làm sai trong lúc ôn sẽ được hẹn ôn lại sớm hơn: <b>${bad.map(w=>esc(w.term)).join(', ')}</b>.`:' Không sai câu nào, giỏi lắm!'}</p><button class="pri" data-r="list">Về danh sách</button></div>`;return}
+  const w=qWord();if(!w){z.cur=z.q.shift()||null;return renderQuiz()}
+  const q=z.cur,a=z.ans,left=z.q.length+1;
+  const pct=Math.round(100*z.ok/(z.ok+left));
+  let head='',body='';
+  const spk=`<button class="ic" data-r="say" aria-label="Nghe phát âm">${IC.say}</button>`;
+  if(q.type==='ev'){head=`<p class="rq">Chọn nghĩa tiếng Việt đúng</p><div class="cterm">${esc(w.term)}</div>${w.ipa?`<div class="cipa">${esc(w.ipa)}</div>`:''}<div class="bar" style="justify-content:center;margin:8px 0 0">${spk}</div>${w.ctx?`<p class="rctx">${markCtx(w)}</p>`:''}`}
+  else if(q.type==='ve'){head=`<p class="rq">Chọn từ tiếng Anh có nghĩa</p><div class="qmean">${esc(mean(w))}</div>`}
+  else if(q.type==='de'){const d=(w.defs||[]).find(x=>x.def);const hide=s=>esc(s).replace(new RegExp(reEsc(esc(w.term)),'ig'),'____');head=`<p class="rq">Chọn từ khớp với định nghĩa tiếng Anh</p><div class="qdef">${d.pos?`<span class="pos">${esc(d.pos)}</span> `:''}${hide(d.def)}</div>`}
+  else{head=`<p class="rq">Viết lại từ tiếng Anh có nghĩa</p><div class="qmean">${esc(mean(w))}</div>${w.ipa?`<div class="cipa">${esc(w.ipa)}</div>`:''}<div class="bar" style="justify-content:center;margin:8px 0 0">${spk}</div>`}
+  if(q.opts)body=`<div class="qopts">${q.opts.map((o,i)=>`<button class="qo${a?o.ok?' right':a.i===i?' wrong':'':''}" data-r="qo" data-i="${i}" ${a?'disabled':''}><span class="qk">${i+1}</span>${esc(o.t)}</button>`).join('')}</div>`;
+  else body=`<form class="qwr" data-r="qform"><input id="qIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh" value="${esc(z.val)}" ${a?'disabled':''} class="${a?a.ok?'right':'wrong':''}"><button class="pri" data-r="qsub" ${a?'hidden':''}>Kiểm tra</button></form>`;
+  const fb=a?`<div class="qfb ${a.ok?'ok':'no'}">${a.ok?'Đúng rồi!':`Chưa đúng. Đáp án: <b>${esc(q.type==='ev'?mean(w):w.term)}</b>${q.type!=='ev'?` = ${esc(short(mean(w)))}`:''}. Câu này sẽ hỏi lại sau.`}</div><button class="pri qnext" data-r="qnext">Tiếp (Enter)</button>`:'';
+  box.innerHTML=`${back}<div class="card qz"><div class="qbar"><span style="width:${pct}%"></span></div><p class="tag" style="text-align:center">Còn ${left} câu</p>${head}${body}${fb}</div>`;
+  const i=$('#qIn');if(i&&!a)setTimeout(()=>i.focus(),0);
+  const nx=box.querySelector('.qnext');if(nx)setTimeout(()=>nx.focus(),0);
+}
+function qAnswer(ok,i){
+  const z=rv.qz,q=z.cur;z.ans={ok,i};
+  if(ok)z.ok++;else{z.err[q.id]=(z.err[q.id]||0)+1;const r=qMake(words.find(x=>x.id===q.id)||{id:q.id},q.type);const pos=Math.min(z.q.length,2+Math.floor(Math.random()*Math.max(1,z.q.length-1)));z.q.splice(pos,0,r)}
+  renderQuiz();
+}
+function qNext(){
+  const z=rv.qz;z.ans=null;z.val='';z.cur=z.q.shift()||null;
+  if(!z.cur){const now=Date.now();for(const id of z.ids){const w=words.find(x=>x.id===id);if(!w)continue;const e=z.err[id]||0,g=e===0?2:e===1?1:0;const r=calc(w,g);Object.assign(w,{ivl:r.ivl,ease:r.ease,due:r.due,rv:(w.rv||0)+1,cls:g,lr:now,lq:now});if(g===0)w.lapse=(w.lapse||0)+1}save();updDue()}
+  renderReview();
+}
+$('#revBox').addEventListener('submit',e=>{if(!e.target.matches('.qwr'))return;e.preventDefault();const z=rv.qz;if(!z||z.ans)return;const v=$('#qIn').value;if(!v.trim())return;z.val=v;const w=qWord();qAnswer(tnorm(v)===tnorm(w.term)||tnorm(v)===tnorm(w.q),-1)});
 function rate(w,g){
+  if(w.rv&&(w.due||0)<=Date.now())w.lq=Date.now();
   const r=calc(w,g);w.ivl=r.ivl;w.ease=r.ease;w.due=r.due;w.rv=(w.rv||0)+1;w.cls=g;w.lr=Date.now();if(g===0)w.lapse=(w.lapse||0)+1;save();updDue();
   if(rv.mode==='card'){if(g===0)rv.q.push(w);rv.cur=rv.q.shift()||null;rv.shown=false;renderReview()}
   else{renderReview();toast(`Đã xếp “${w.term}” vào ${CLS[g]}, ôn lại sau ${fmt(r.due-Date.now())}`)}
@@ -1605,11 +1663,22 @@ $('#rev').addEventListener('click',e=>{
   else if(a==='list'){rv.mode='list';renderReview()}
   else if(a==='show'){rv.shown=true;renderReview()}
   else if(a==='say'&&w)say(w);
+  else if(a==='quiz')quizStart(L);
+  else if(a==='qo'&&rv.qz&&!rv.qz.ans){const i=+b.dataset.i;qAnswer(rv.qz.cur.opts[i].ok,i)}
+  else if(a==='qnext')qNext();
+  else if(a==='qstop'){rv.mode='list';rv.qz=null;renderReview()}
+  else if(rv.mode==='quiz'&&a==='say'){const x=qWord();if(x)say(x)}
   else if(a==='del'&&w){rv.open.delete(w.id);if(rv.mode==='card'){rv.q=rv.q.filter(x=>x.id!==w.id);rv.cur=rv.q.shift()||null;rv.shown=false}delWord(w.id)}
   else if(a==='cp'){if(!L.length)return toast('Nhóm này đang trống.');copy(L.map(line).join('\n'),`Đã sao chép ${L.length} từ`)}
   else if(a==='tsv'){if(!L.length)return toast('Nhóm này đang trống.');copy(tsv(L),`Đã sao chép ${L.length} dòng, dán được vào Excel hoặc Sheets`)}
 });
 document.addEventListener('keydown',e=>{
+  if(!$('#rev').hidden&&!dlg.open&&rv.mode==='quiz'&&rv.qz&&rv.qz.cur&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    const z=rv.qz;
+    if(z.ans&&e.key==='Enter'){e.preventDefault();qNext();return}
+    if(!z.ans&&z.cur.opts&&/^[1-4]$/.test(e.key)&&e.target.tagName!=='INPUT'){const i=+e.key-1;if(z.cur.opts[i]){qAnswer(z.cur.opts[i].ok,i)}return}
+    return;
+  }
   if($('#rev').hidden||dlg.open||rv.mode!=='card'||e.ctrlKey||e.metaKey||e.altKey)return;
   const tg=e.target.tagName;if(/INPUT|TEXTAREA|SELECT/.test(tg)||!rv.cur)return;
   if(!rv.shown&&(e.key===' '||e.key==='Enter')&&tg!=='BUTTON'){e.preventDefault();rv.shown=true;renderReview()}
@@ -1954,6 +2023,20 @@ details.how summary::after,.nt>summary::after{color:var(--acc)}
 .rt{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .rt small{color:inherit;opacity:.85}
 .rq{color:var(--mute);font-size:14px;text-align:center;margin:16px 0 8px}
+.qz .rq{margin-top:4px}
+.qbar{height:6px;border-radius:3px;background:var(--accbg);overflow:hidden;margin-bottom:8px}.qbar span{display:block;height:100%;background:var(--acc);transition:width .2s}
+.qmean{font-size:20px;font-weight:600;text-align:center;line-height:1.4}
+.qdef{font-size:16px;line-height:1.55;text-align:center}
+.qopts{display:grid;gap:8px;margin-top:18px}
+.qo{display:flex;align-items:center;gap:10px;text-align:left;min-height:48px;padding:8px 12px;border:1px solid var(--vien);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px;line-height:1.35;cursor:pointer}
+.qo:hover:not([disabled]){border-color:var(--acc);background:var(--accbg)}
+.qo .qk{flex:none;width:24px;height:24px;border-radius:6px;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-size:12px;font-weight:700}
+.qo.right{border-color:var(--ok);background:#E8F5EC;color:#14532D}.qo.wrong{border-color:var(--err);background:#FDECEC;color:#7F1D1D}
+.qo[disabled],.qwr input[disabled]{cursor:default;opacity:1}
+.qwr{display:flex;gap:8px;margin-top:18px}.qwr input{flex:1;min-width:0;min-height:48px;font-size:18px;padding:0 12px;border:1px solid var(--vien);border-radius:10px}
+.qwr input.right{border-color:var(--ok);background:#E8F5EC}.qwr input.wrong{border-color:var(--err);background:#FDECEC}
+.qfb{margin-top:14px;padding:10px 12px;border-radius:10px;font-size:15px;line-height:1.45;text-align:left}.qfb.ok{background:#E8F5EC;color:#14532D}.qfb.no{background:#FDECEC;color:#7F1D1D}
+.qnext{display:block;margin:12px auto 0;min-width:160px}
 .rctx{font-size:16px;line-height:1.6;text-align:center;margin:16px 0 0;color:var(--ink)}
 .rctx mark{background:var(--accbg);color:var(--acc);font-weight:600;border-radius:4px;padding:0 2px}
 .cans .sgs{text-align:left;margin:8px 0}
