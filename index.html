@@ -65,10 +65,6 @@ a{color:var(--acc)}
 @media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 390px}#vocab{position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column}#list{overflow:auto;flex:1}}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 .tag{font-size:13px;color:var(--mute)}
-#ed{margin-bottom:20px}
-#ed[hidden]{display:none}
-#ed textarea{width:100%;min-height:260px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;line-height:1.55;resize:vertical}
-#ed .bar{margin:10px 0 0}
 #doc{max-width:72ch}
 #doc .ln{margin:0 0 16px;padding-left:14px;border-left:3px solid var(--c,var(--line));font-size:18px;line-height:1.75}
 #doc .sp{display:block;font-size:13px;font-weight:700;color:var(--c);line-height:1.4;user-select:none;-webkit-user-select:none}
@@ -81,18 +77,9 @@ a{color:var(--acc)}
 <main class="wrap">
 <div id="left">
 <section id="reader" class="panel" aria-label="Hội thoại">
-  <div class="rhead"><h1 id="docTitle">Hội thoại</h1><button id="bEdit" class="pri">Dán hội thoại mới</button></div>
+  <div class="rhead"><h1 id="docTitle">Hội thoại</h1></div>
   <p class="tag" id="docTag"></p>
   <div class="tools" role="toolbar" aria-label="Công cụ đọc"><button class="ic gh" id="fsDn" type="button" aria-label="Chữ nhỏ hơn" title="Chữ nhỏ hơn">A−</button><button class="ic gh" id="fsUp" type="button" aria-label="Chữ lớn hơn" title="Chữ lớn hơn">A+</button><button class="ic gh" id="spT" type="button" aria-pressed="false" aria-label="Ẩn tên người nói" title="Ẩn hoặc hiện tên người nói"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ic gh" id="playAll" type="button" aria-pressed="false" aria-label="Nghe cả hội thoại" title="Nghe cả hội thoại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></button><button class="offb gh" id="offB" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg><span>Tải để học offline</span></button><button class="tap gh" id="tapT" type="button" aria-pressed="false" title="Bật thì chạm một lần vào từ là tra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.9-2.5L4 15.5a1.6 1.6 0 0 1 2.5-2L9 16"/></svg><span>Chạm để tra</span></button></div>
-  <div id="ed" hidden>
-    <label for="ta" class="lab">Dán hội thoại tiếng Anh vào đây</label>
-    <textarea id="ta" placeholder="Dán hội thoại vào đây. Mỗi lượt lời một dòng, dạng  Tên: nội dung  sẽ được tô màu theo người nói. Dòng bắt đầu bằng # là tiêu đề."></textarea>
-    <div class="bar">
-      <button id="bGo" class="pri">Bắt đầu đọc</button>
-      <button id="bClr">Xóa trắng</button>
-      <button id="bCancel">Hủy</button>
-    </div>
-  </div>
   <div class="rtabs rdtabs" role="tablist" aria-label="Chế độ đọc"><button type="button" role="tab" data-rd="en" aria-selected="true">Tiếng Anh</button><button type="button" role="tab" data-rd="vi" aria-selected="false">Tiếng Việt</button><button type="button" role="tab" data-rd="ls" aria-selected="false">Bài học</button></div>
   <div class="note info" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Bôi đen một từ, một cụm hay cả câu, chờ nửa giây là có nghĩa.</span><button class="ic gh" id="hintX" type="button" aria-label="Ẩn gợi ý"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="doc"></div>
@@ -102,41 +89,52 @@ a{color:var(--acc)}
 
 <section id="gen" class="panel" aria-label="Tạo hội thoại" hidden>
   <h1>Tạo hội thoại</h1>
-  <p class="tag">Chọn tình huống, ngành và trình độ. Mở từ tab Lộ trình thì tình huống và phần lý thuyết của tuần được điền sẵn. Hội thoại tạo xong mở ở tab Đọc, kèm phần bài học: lý thuyết trong hội thoại, BA đã xử lý thế nào, giải pháp công nghệ, thuật ngữ và câu hỏi tự kiểm tra có đáp án.</p>
+  <div class="rtabs gmtabs" role="tablist" aria-label="Cách thêm hội thoại"><button type="button" role="tab" data-gm="ai" aria-selected="true">Tạo bằng AI</button><button type="button" role="tab" data-gm="paste" aria-selected="false">Dán hội thoại</button></div>
+  <div id="gmAi">
+  <p class="tag">Bạn chỉ cần chọn tình huống. Ứng dụng tự chọn kiến thức BA và công nghệ nên học tiếp, đưa vào hội thoại và giảng lại từ đầu ở phần Bài học.</p>
   <div class="form">
     <label>Tình huống<select id="gScen"></select></label>
     <label>Ngành<select id="gInd"></select></label>
     <label>Trình độ tiếng Anh<select id="gLvl"><option>B1</option><option>B2</option><option>C1</option></select></label>
     <label>Độ dài<select id="gLen"><option value="12">Ngắn, khoảng 12 lượt lời</option><option value="18" selected>Vừa, khoảng 18 lượt</option><option value="24">Dài, khoảng 24 lượt</option></select></label>
-    <label class="wide">Công nghệ muốn đưa vào (không bắt buộc)<input id="gTech" type="text" maxlength="200" placeholder="Ví dụ: OCR, webhook, SSO, low-code"></label>
-    <label class="wide">Lý thuyết BA cần lồng ghép vào hội thoại (không bắt buộc, mỗi ý một dòng)<textarea id="gTheory" maxlength="1500" placeholder="Ví dụ: Daily Scrum dành cho Developers&#10;Việc chưa đạt DoD quay về Product Backlog"></textarea></label>
   </div>
+  <div id="gRev" class="gmem"></div>
   <div class="bar">
     <button id="gAI" class="pri">Tạo hội thoại</button>
     <button id="gCopy">Sao chép lời nhắc cho Claude</button>
   </div>
-  <p id="gRev" class="tag" hidden></p>
   <p id="gMsg" class="tag" aria-live="polite"></p>
-  <details class="how"><summary>Muốn dùng Claude thay cho Gemini?</summary>
-    <ol>
-      <li>Bấm Sao chép lời nhắc ở trên.</li>
-      <li>Mở claude.ai, bắt đầu một cuộc trò chuyện mới, dán lời nhắc vào và gửi.</li>
-      <li>Khi Claude trả lời xong, chọn và sao chép toàn bộ câu trả lời.</li>
-      <li>Quay lại tab Đọc, bấm Dán hội thoại mới, dán vào và bấm Bắt đầu đọc. Trang tự tách phần hội thoại và phần ghi chú.</li>
-    </ol>
-  </details>
+  </div>
+  <div id="gmPaste" hidden>
+  <ol class="psteps" id="pSteps">
+    <li>Ở tab Tạo bằng AI, chọn tình huống rồi bấm <b>Sao chép lời nhắc cho Claude</b>.</li>
+    <li>Dán lời nhắc vào một cuộc trò chuyện mới trên claude.ai và gửi.</li>
+    <li>Sao chép toàn bộ câu trả lời, dán vào ô đầu tiên. Ứng dụng tự tách thành 3 phần.</li>
+  </ol>
+  <p class="pedit" id="pEdit" hidden></p>
+  <div class="pform">
+    <label for="pEn">Hội thoại tiếng Anh</label>
+    <textarea id="pEn" class="big" spellcheck="false" placeholder="Dán cả câu trả lời của Claude, hoặc chỉ phần tiếng Anh. Mỗi lượt lời một dòng, dạng  Tên (Vai trò): lời thoại"></textarea>
+    <label for="pVi">Bản tiếng Việt <span class="opt">không bắt buộc, để trống thì dùng Google Dịch</span></label>
+    <textarea id="pVi" spellcheck="false" placeholder="Mỗi lượt lời một dòng, cùng thứ tự với bản tiếng Anh"></textarea>
+    <label for="pLs">Bài học <span class="opt">không bắt buộc</span></label>
+    <textarea id="pLs" spellcheck="false" placeholder="Kiến thức, thuật ngữ, câu hỏi tự kiểm tra"></textarea>
+  </div>
+  <div class="bar"><button id="pGo" class="pri">Lưu và đọc</button><button id="pSave">Chỉ lưu</button><button id="pClr" class="gh">Xóa trắng</button></div>
+  <p id="pMsg" class="tag" aria-live="polite"></p>
+  </div>
   <div class="lib"><h2>Hội thoại đã có <span id="libN"></span></h2>
-  <p class="tag">Gồm hội thoại đã tạo và đã dán. Bấm tên để mở lại ở tab Reading. Bấm ↓ để tải trước, học được khi offline.</p>
+  <p class="tag">Gồm hội thoại đã tạo và đã dán. Bấm tên để mở ở thẻ Reading, bút chì để sửa hoặc dán thêm bản dịch, bài học, ↓ để tải trước cho lúc offline.</p>
   <ul id="libList"></ul></div>
 </section>
 
 <section id="plan" class="panel" aria-label="Lộ trình" hidden>
-  <div class="phead"><div><h1>Lộ trình 18 tuần</h1><p class="tag">Tuần chỉ tính là đạt khi điểm thực hành từ 8/10. Tiến độ lưu trên trình duyệt này.</p></div>
+  <div class="phead"><div><h1>Lộ trình 18 tuần</h1><p class="tag">Tuần chỉ tính là đạt khi điểm thực hành từ 8/10. Đăng nhập tài khoản để tiến độ dùng chung trên các thiết bị.</p></div>
   <label class="lv">Trình độ tiếng Anh hiện tại<select id="pLvl"><option>B1</option><option>B2</option><option>C1</option></select></label></div>
   <div id="thisWk" class="tw"></div>
   <div class="pg"><div id="prog" role="progressbar" aria-label="Tiến độ lộ trình" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progBar"></div></div><p class="tag" id="progTxt"></p></div>
   <button id="bRep" type="button" hidden>Sao chép báo cáo tuần</button>
-  <details class="wk howp"><summary><span class="wt">Cách học mỗi tuần</span></summary><div class="wb"><p class="tag">Khớp với chương trình học BA cùng Claude. Mỗi tuần: đọc hội thoại có lồng ghép lý thuyết trước, rồi học và trả lời câu hỏi hiểu bài với Claude, đạt mới làm bài thực hành. Tuần chỉ tính là đạt khi điểm thực hành từ 8/10. Tiến độ lưu trên trình duyệt này.</p></div></details>
+  <details class="wk howp"><summary><span class="wt">Cách học mỗi tuần</span></summary><div class="wb"><p class="tag">Khớp với chương trình học BA cùng Claude. Mỗi tuần: đọc hội thoại có lồng ghép lý thuyết trước, rồi học và trả lời câu hỏi hiểu bài với Claude, đạt mới làm bài thực hành. Tuần chỉ tính là đạt khi điểm thực hành từ 8/10. Đăng nhập tài khoản để tiến độ dùng chung trên các thiết bị.</p></div></details>
   <div id="weeks"></div>
   <details class="wk exw"><summary><span class="wt">Chủ đề mở rộng · <span id="exN">8</span></span></summary><div class="wb"><p class="tag">Các chủ đề bạn đã vững theo bài đánh giá đầu vào. Đọc thêm khi rảnh để ôn và mở rộng vốn từ.</p><div id="extra"></div></div></details>
 </section>
@@ -196,7 +194,7 @@ a{color:var(--acc)}
   </div>
   <div id="cpbox" hidden><p>Trình duyệt chặn tự sao chép. Văn bản đã được chọn sẵn, bấm Ctrl+C (hoặc Cmd+C).</p><textarea id="cpta" readonly></textarea></div>
   <ul id="list"></ul>
-  <p class="sm">Sổ từ lưu trên trình duyệt này. Muốn mang sang máy khác: Cài đặt → Sao lưu và khôi phục.</p>
+  <p class="sm">Đăng nhập tài khoản để Sổ từ tự lưu và dùng chung trên các thiết bị.</p>
 </aside>
 </main>
 <button id="fabV" type="button" aria-label="Mở sổ từ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg><span>Sổ từ</span><b id="fabN">0</b></button>
@@ -262,16 +260,16 @@ dialog .chk input{width:20px;height:20px;accent-color:var(--pri)}
   <p class="tag">Khi model này hết lượt miễn phí, app tự chuyển sang Flash-Lite rồi Gemma (khoảng 14.400 lượt mỗi ngày). Không cần tạo key mới. Nếu ô Model chưa có Gemma, bấm Kiểm tra và lưu một lần để cập nhật danh sách.</p>
   <label class="chk"><input type="checkbox" id="aiAll"> Dùng AI tự động khi tra cụm từ và câu</label>
   <p class="tag sub">Từ lẻ luôn tra bằng từ điển miễn phí (Google Dịch, Free Dictionary, Wiktionary), không tốn lượt AI. Muốn AI giải thích một từ thì bấm Giải thích bằng AI trong ô tra.</p>
-  <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Key chỉ lưu trên trình duyệt này và chỉ gửi tới Google. Không lưu key trên máy dùng chung. Gói miễn phí giới hạn số lượt mỗi ngày, và Google có thể dùng dữ liệu gói miễn phí để cải thiện sản phẩm.</span></div>
+  <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Key chỉ lưu trên trình duyệt này và chỉ gửi tới Google, trừ khi bạn bật Dùng chung key ở mục Tài khoản. Không lưu key trên máy dùng chung. Gói miễn phí giới hạn số lượt mỗi ngày, và Google có thể dùng dữ liệu gói miễn phí để cải thiện sản phẩm.</span></div>
 </div>
 <div class="dsec" id="s-pf" hidden>
-  <p>Dán hồ sơ năng lực (điểm mạnh, lỗ hổng, lỗi hay lặp lại, mục tiêu). Gia sư và lời nhắc cho Claude sẽ dựa vào đây để kèm đúng chỗ. Chỉ lưu trên trình duyệt này, không nằm trong mã nguồn công khai.</p>
+  <p>Dán hồ sơ năng lực (điểm mạnh, lỗ hổng, lỗi hay lặp lại, mục tiêu). Gia sư và lời nhắc cho Claude sẽ dựa vào đây để kèm đúng chỗ. Tạo hội thoại cũng dựa vào đây để chọn nội dung dạy. Hồ sơ lưu trên máy và trong tài khoản của bạn, không nằm trong mã nguồn công khai.</p>
   <label for="prof">Hồ sơ</label>
   <textarea id="prof" spellcheck="false" placeholder="Ví dụ: Mục tiêu Senior BA rồi PO/PM. Vững: khảo sát, mô hình hóa, API (lý thuyết). Hổng: Scrum, viết AC, lập kế hoạch BA. Lỗi hay lặp: Given viết thành thao tác, thiếu điều kiện biên…"></textarea>
   <p class="tag" id="profMsg" aria-live="polite"></p>
 </div>
 <div class="dsec" id="s-sy" hidden>
-  <p class="intro">Đăng nhập cùng một tài khoản Google trên máy tính và điện thoại: hội thoại đã có, sổ từ, từ ôn tập, lộ trình và điểm, hồ sơ, chỗ đang đọc được gộp chung và tự lưu. Từ trùng chỉ giữ một. Key Gemini không được lưu lên tài khoản.</p>
+  <p class="intro">Đăng nhập cùng một tài khoản Google trên máy tính và điện thoại: hội thoại đã có, sổ từ, từ ôn tập, lộ trình và điểm, hồ sơ, chỗ đang đọc được gộp chung và tự lưu. Từ trùng chỉ giữ một.</p>
   <div id="acNoCfg" hidden><p class="tag">Phần tài khoản chưa được cài đặt cho trang này.</p></div>
   <div id="acOff" hidden>
     <button id="acIn" class="pri gsi" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Đăng nhập bằng Google</span></button>
@@ -281,11 +279,13 @@ dialog .chk input{width:20px;height:20px;accent-color:var(--pri)}
     <div class="acu"><img id="acPic" alt="" referrerpolicy="no-referrer" hidden><div><b id="acName"></b><small id="acMail"></small></div></div>
     <div class="row" style="justify-content:flex-start"><button id="acSync" class="pri" type="button">Lưu ngay</button><button id="acOut" type="button">Đăng xuất</button></div>
     <p class="tag">App tự lưu sau mỗi thay đổi, khi mở app và khi bạn rời app.</p>
+    <label class="chk"><input type="checkbox" id="acKey"> Dùng chung key Gemini cho các thiết bị của tôi</label>
+    <p class="tag sub">Bật trên máy đã có key: key được lưu vào tài khoản của bạn, máy khác đăng nhập là dùng được, không phải dán lại. Chỉ tài khoản này đọc được. Tắt thì key bị xóa khỏi tài khoản, các máy đã nhận key vẫn giữ.</p>
   </div>
   <p id="acMsg" aria-live="polite"></p>
 </div>
 <div class="dsec" id="s-bk" hidden>
-  <p>Dữ liệu chỉ nằm trên trình duyệt này. Tải bản sao lưu để mang sang máy khác, hoặc cất vào Google Drive, OneDrive cho chắc.</p>
+  <p>Đăng nhập tài khoản thì dữ liệu tự lưu và dùng chung. Muốn giữ thêm một bản riêng, tải tệp sao lưu rồi cất vào Google Drive, OneDrive cho chắc.</p>
   <button id="bExp" class="pri" type="button">Tải bản sao lưu</button>
   <p class="tag">Gồm: từ đã lưu và lịch ôn, tiến độ và điểm lộ trình, hồ sơ học viên, trình độ, hội thoại đang đọc và ghi chú, nhật ký đã đọc, lịch sử gia sư. Không gồm key Gemini.</p>
   <h3>Khôi phục</h3>
@@ -426,10 +426,10 @@ function renderDoc(){
     return `<p class="ln"><span class="tx">${esc(l)}</span></p>`;
   }).join('');
   const h1=$('#doc .ln.h');$('#docTitle').textContent=h1?h1.textContent:(text.trim()?'Hội thoại':'Chưa có hội thoại');if(h1)h1.remove();
-  if(!text.trim())$('#doc').innerHTML='<p class="empty-st">Chưa có hội thoại. Bấm Dán hội thoại mới để bắt đầu.</p>';
+  if(!text.trim())$('#doc').innerHTML='<p class="empty-st">Chưa có hội thoại. Vào thẻ Tạo hội thoại để tạo hoặc dán một bài.</p>';
   if(typeof offLabel==='function')setTimeout(offLabel,0);
   viFor='';if(typeof RD!=='undefined'&&RD==='vi')setTimeout(renderVi,0);
-  $('#docTag').textContent=isSample?'Đang hiện hội thoại mẫu. Dán hội thoại của bạn để thay.':'';
+  $('#docTag').textContent=isSample?'Đang hiện hội thoại mẫu. Vào thẻ Tạo hội thoại để tạo hoặc dán bài của bạn.':'';
 }
 renderDoc();renderNotes();
 /* ---- 3 tab đọc: Tiếng Anh, Tiếng Việt, Bài học ---- */
@@ -447,6 +447,12 @@ async function renderVi(){
   const L=[...document.querySelectorAll('#doc .ln')].filter(l=>l.querySelector('.tx'));
   const box=$('#docVi');
   if(!L.length){box.innerHTML='<p class="empty-st">Chưa có hội thoại.</p>';return}
+  const it=curItem(),own=it&&it.v?it.v.split(/\r?\n/).filter(l=>l.trim()&&!/^\s*#/.test(l)):[];
+  if(own.length){
+    const same=own.length===L.length;
+    box.innerHTML='<p class="tag vinote">Bản dịch đi kèm hội thoại.</p>'+own.map((l,i)=>{const m=l.match(SPK),e=same?L[i]:null,sp=e&&e.querySelector('.sp');return `<div class="${e?e.className:'ln'}">${sp?sp.outerHTML:m?`<b class="sp">${esc(m[1].trim())}</b>`:''}<div class="tx vi">${esc(m&&(sp||!e)?m[2]:l.trim())}</div></div>`}).join('');
+    return;
+  }
   box.innerHTML='<p class="tag vinote">Bản dịch máy (Google Dịch) để đọc hiểu nhanh. Nghĩa chính xác của từng từ, bạn bôi đen ở tab Tiếng Anh.</p>'+L.map((l,i)=>{const sp=l.querySelector('.sp');return `<div class="${l.className}" data-i="${i}">${sp?sp.outerHTML:''}<div class="tx vi">…</div></div>`}).join('');
   const jobs=L.map((l,i)=>async()=>{
     const s=l.querySelector('.tx').textContent.slice(0,500),el=box.querySelector(`[data-i="${i}"] .tx`);
@@ -456,17 +462,6 @@ async function renderVi(){
   const w=async()=>{while(jobs.length)await jobs.shift()()};
   await Promise.all([w(),w(),w()]);
 }
-const ed=$('#ed'),ta=$('#ta');
-$('#bEdit').onclick=()=>{ed.hidden=!ed.hidden;if(!ed.hidden){ta.value=isSample?'':text+(notesTxt?'\n\n=== GHI CHÚ ===\n'+notesTxt:'');ta.focus()}};
-$('#bCancel').onclick=()=>{ed.hidden=true};
-$('#bClr').onclick=()=>{ta.value='';ta.focus()};
-$('#bGo').onclick=()=>{
-  const v=ta.value.trim();if(!v){ta.focus();return}
-  const p=splitDoc(v);
-  setConv(p.dlg||v,p.notes);
-  ed.hidden=true;$('#doc').scrollIntoView({block:'start'});
-};
-
 /* ---------- storage ---------- */
 const LS='dt_words';
 let words=(()=>{try{const a=JSON.parse(get(LS)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})().sort((a,b)=>(b.t||0)-(a.t||0));
@@ -507,7 +502,7 @@ $('#bClose').onclick=()=>dlg.close();
 dlg.addEventListener('close',showEng);
 $('#aiAll').onchange=e=>{AIALL=e.target.checked;put('dt_aiall',AIALL?'1':'0')};
 $('#model').onchange=e=>{MODEL=e.target.value;put('dt_model',MODEL)};
-$('#bKeyDel').onclick=()=>{KEY='';MODEL='';put('dt_key','');put('dt_model','');put('dt_models','');$('#key').value='';fillModels([]);$('#keyMsg').textContent='Đã xóa key khỏi trình duyệt này.'};
+$('#bKeyDel').onclick=()=>{KEY='';MODEL='';put('dt_kt',String(Date.now()));put('dt_key','');put('dt_model','');put('dt_models','');$('#key').value='';fillModels([]);$('#keyMsg').textContent='Đã xóa key khỏi trình duyệt này.'};
 const ver=n=>{const m=n.match(/gemini-(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):0};
 $('#bKey').onclick=async()=>{
   const k=$('#key').value.trim(),msg=$('#keyMsg');
@@ -522,7 +517,7 @@ $('#bKey').onclick=async()=>{
     const stable=n=>!/(preview|exp)/.test(n);
     list.sort((a,b)=>(/gemma/.test(a)-/gemma/.test(b))||(stable(b)-stable(a))||(ver(b)-ver(a))||(/lite/.test(a)-/lite/.test(b)));
     if(!list.length)throw new Error('Key hợp lệ nhưng không thấy model Flash nào.');
-    KEY=k;put('dt_key',k);put('dt_models',JSON.stringify(list));
+    KEY=k;put('dt_kt',String(Date.now()));put('dt_key',k);put('dt_models',JSON.stringify(list));
     if(!list.includes(MODEL)){MODEL=list[0];put('dt_model',MODEL)}
     fillModels(list);showEng();
     msg.textContent='Key dùng được. Đã chọn '+MODEL.replace(/^models\//,'')+', có thể đổi bên dưới.';
@@ -1146,7 +1141,7 @@ $('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]
 /* ===== hồ sơ học viên ===== */
 let PROF=get('dt_prof');
 $('#prof').value=PROF;
-$('#prof').addEventListener('input',e=>{PROF=e.target.value.trim();put('dt_prof',PROF);$('#profMsg').textContent=PROF?'Đã lưu hồ sơ trên trình duyệt này.':'Đã xóa hồ sơ.'});
+$('#prof').addEventListener('input',e=>{PROF=e.target.value.trim();put('dt_prof',PROF);$('#profMsg').textContent=PROF?'Đã lưu hồ sơ.':'Đã xóa hồ sơ.'});
 
 /* ===== level ===== */
 let LVL=get('dt_lvl')||'B2';
@@ -1156,12 +1151,25 @@ $('#pLvl').onchange=e=>setLvl(e.target.value);
 setLvl(LVL);
 
 /* ===== conversation + notes ===== */
+/* Tách câu trả lời thành tiếng Anh, tiếng Việt, bài học theo các dòng === TÊN PHẦN === */
+const cleanAI=s=>String(s||'').normalize('NFC').replace(/^[ \t]*```.*$/gm,'').replace(/\*\*/g,'').trim();
 function splitDoc(raw){
   raw=String(raw).normalize('NFC');
-  const m=raw.match(/^[ \t]*={2,}[ \t]*(?:GHI CHÚ|GHI CHU|NOTES?)[ \t]*={2,}[ \t]*$/im);
-  if(!m)return {dlg:raw.trim(),notes:''};
-  return {dlg:raw.slice(0,m.index).trim(),notes:raw.slice(m.index+m[0].length).trim()};
+  const re=/^[ \t#*]*={2,}[ \t]*(HỘI THOẠI|TIẾNG ANH|ENGLISH|BẢN TIẾNG VIỆT|TIẾNG VIỆT|BẢN DỊCH|VIETNAMESE|GHI CHÚ|GHI CHU|BÀI HỌC|NOTES?)[ \t]*={2,}[ \t*]*$/gim;
+  const o={dlg:'',vi:'',notes:''};let k='dlg',at=0,m;
+  const add=s=>{s=s.trim();if(s)o[k]+=(o[k]?'\n':'')+s};
+  while((m=re.exec(raw))){add(raw.slice(at,m.index));at=m.index+m[0].length;const h=m[1].toUpperCase();k=/VIỆT|DỊCH|VIETNAM/.test(h)?'vi':/GHI|HỌC|NOTE/.test(h)?'notes':'dlg'}
+  add(raw.slice(at));return o;
 }
+const SPK=/^\s*([\p{L}][\p{L}\p{N} .()'\/&-]{0,34}?)\s*[:：]\s+(.+)$/u;
+/* dòng đầu là tiêu đề nhưng mất dấu # khi sao chép */
+function fixTitle(d){
+  if(/^\s*#/m.test(d))return d;
+  const L=d.split(/\r?\n/),i=L.findIndex(l=>l.trim());
+  if(i>=0&&L[i].trim().length<100&&!SPK.test(L[i])&&L.slice(i+1).some(l=>SPK.test(l)))L[i]='# '+L[i].trim();
+  return L.join('\n');
+}
+const curItem=()=>isSample?null:LIB.find(x=>x.id===hash(text));
 function notesHtml(t){
   return t.replace(/\*\*/g,'').split(/\r?\n/).map(l=>{
     const s=l.trim();if(!s)return '';
@@ -1172,15 +1180,15 @@ function notesHtml(t){
 }
 function renderNotes(){
   const el=$('#notes');
-  el.innerHTML=notesTxt.trim()?`<div class="ntb">${notesHtml(notesTxt)}</div>`:'<p class="empty-st">Hội thoại này chưa có bài học. Hội thoại tạo bằng Gemini, hoặc dán từ Claude có phần === GHI CHÚ ===, sẽ có bài học ở đây.</p>';
+  el.innerHTML=notesTxt.trim()?`<div class="ntb">${notesHtml(notesTxt)}</div>`:'<p class="empty-st">Hội thoại này chưa có bài học. Vào thẻ Tạo hội thoại, bấm bút chì cạnh tên bài để dán thêm.</p>';
   const b=document.querySelector('.rdtabs [data-rd=ls]');if(b)b.textContent=notesTxt.trim()?'Bài học':'Bài học (trống)';
 }
 let LIB=(()=>{try{const a=JSON.parse(get('dt_lib')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}})();
 const libTitle=d=>{const m=String(d).match(/^\s*#\s*(.+)$/m);return m?m[1].trim().slice(0,120):String(d).trim().split(/\r?\n/)[0].slice(0,80)};
-function libAdd(d,n){
+function libAdd(d,n,v){
   if(!String(d).trim())return;
   const id=hash(d),old=LIB.find(x=>x.id===id);
-  LIB=LIB.filter(x=>x.id!==id);LIB.unshift({id,title:libTitle(d),d,n:n||'',t:old?old.t:Date.now(),o:Date.now()});
+  LIB=LIB.filter(x=>x.id!==id);{const it={id,title:libTitle(d),d,n:n||'',t:old?old.t:Date.now(),o:Date.now()};const vv=v===undefined?old&&old.v:v;if(vv)it.v=vv;LIB.unshift(it)}
   LIB=LIB.slice(0,60);let s=JSON.stringify(LIB);
   while(s.length>1.5e6&&LIB.length>5){LIB.pop();s=JSON.stringify(LIB)}
   try{localStorage.setItem('dt_lib',s)}catch(e){}
@@ -1191,17 +1199,18 @@ function renderLib(){
   const od=typeof offDocs==='function'?offDocs():[],curId=isSample?'':hash(text);
   $('#libN').textContent=LIB.length?'('+LIB.length+')':'';
   const dt=x=>{const d=new Date(x);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
-  ul.innerHTML=LIB.length?LIB.map(x=>`<li data-id="${x.id}"><button class="lt" data-l="open"><b>${esc(x.title)}</b><small>${dt(x.t)}${x.n?' · có bài học':''}</small></button><span class="lb2">${x.id===curId?'<span class="ck good">Đang đọc</span>':''}${od.includes(x.id)?'<span class="ck mid2">✓ Offline</span>':''}</span><button class="ic gh" data-l="off" aria-label="Tải “${esc(x.title)}” để học offline" title="Tải để học offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg></button><button class="ic gh del" data-l="del" aria-label="Xóa “${esc(x.title)}” khỏi danh sách" title="Xóa khỏi danh sách">${IC.del}</button></li>`).join(''):'<li class="empty-st">Chưa có hội thoại nào. Tạo hoặc dán một hội thoại để bắt đầu.</li>';
+  ul.innerHTML=LIB.length?LIB.map(x=>`<li data-id="${x.id}"><button class="lt" data-l="open"><b>${esc(x.title)}</b><small>${dt(x.t)}${x.v?' · có bản dịch':''}${x.n?' · có bài học':''}</small></button><span class="lb2">${x.id===curId?'<span class="ck good">Đang đọc</span>':''}${od.includes(x.id)?'<span class="ck mid2">✓ Offline</span>':''}</span><button class="ic gh" data-l="edit" aria-label="Sửa “${esc(x.title)}”" title="Sửa, dán thêm bản dịch hoặc bài học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button><button class="ic gh" data-l="off" aria-label="Tải “${esc(x.title)}” để học offline" title="Tải để học offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg></button><button class="ic gh del" data-l="del" aria-label="Xóa “${esc(x.title)}” khỏi danh sách" title="Xóa khỏi danh sách">${IC.del}</button></li>`).join(''):'<li class="empty-st">Chưa có hội thoại nào. Tạo hoặc dán một hội thoại để bắt đầu.</li>';
 }
 $('#libList').addEventListener('click',e=>{
   const b=e.target.closest('button[data-l]');if(!b)return;
   const x=LIB.find(y=>y.id===b.closest('li').dataset.id);if(!x)return;
   if(b.dataset.l==='del'){if(!confirm('Xóa “'+x.title+'” khỏi danh sách? Từ đã lưu trong Sổ từ vẫn giữ nguyên.'))return;LIB=LIB.filter(y=>y!==x);put('dt_lib',JSON.stringify(LIB));renderLib();return}
-  setConv(x.d,x.n);setRd('en');go('read');
+  if(b.dataset.l==='edit')return pasteEdit(x);
+  setConv(x.d,x.n,x.v);setRd('en');go('read');
   if(b.dataset.l==='off')setTimeout(()=>$('#offB').click(),400);
 });
-function setConv(d,n){
-  libAdd(d,n);
+function setConv(d,n,v){
+  libAdd(d,n,v);
   try{const L=JSON.parse(get('dt_glog')||'[]');const m=String(d).match(/^\s*#\s*(.+)$/m);L.unshift({t:Date.now(),title:m?m[1].trim().slice(0,90):String(d).trim().slice(0,60)});put('dt_glog',JSON.stringify(L.slice(0,60)))}catch(e){}
   text=d;notesTxt=n||'';isSample=false;put('dt_text',text);put('dt_notes',notesTxt);
   renderDoc();renderNotes();
@@ -1233,10 +1242,10 @@ let genInit=false;
 function initGen(){
   if(!genInit){
     genInit=true;
-    $('#gScen').innerHTML=SCEN.map(s=>`<option value="${s.id}">${esc(s.label)}</option>`).join('');
+    $('#gScen').innerHTML='<option value="auto">Tự chọn theo lộ trình của tôi</option>'+SCEN.map(s=>`<option value="${s.id}">${esc(s.label)}</option>`).join('');
     $('#gInd').innerHTML=IND.map(s=>`<option>${esc(s)}</option>`).join('');
   }
-  $('#gLvl').value=LVL;showReuse();
+  GX=null;$('#gLvl').value=LVL;setGm($('#pEn').value.trim()?'paste':'ai');showReuse();
 }
 /* từ cần ôn được ưu tiên dùng lại: đến hạn trước, rồi tới từ sắp đến hạn */
 function reuseWords(){
@@ -1244,58 +1253,140 @@ function reuseWords(){
   const ok=w=>w.type!=='sentence'&&!w.pending&&String(w.term||'').split(/\s+/).length<=5;
   return [...RG.today.f(),...RG.need.f()].filter(ok).slice(0,n);
 }
-function showReuse(){const L=reuseWords(),e=$('#gRev');e.hidden=!L.length;e.innerHTML=L.length?`Sẽ ưu tiên dùng lại ${L.length} từ cần ôn: <b>${L.map(w=>esc(w.term)).join(', ')}</b>.`:''}
+function showReuse(){
+  const L=reuseWords(),n=taught().length,wk=GX||curWeek();
+  $('#gRev').innerHTML=`<b>Ứng dụng tự chọn nội dung dạy, dựa trên:</b><ul><li>Lộ trình: ${esc(wk.t)}</li><li>${PROF?'Hồ sơ học viên của bạn':'Hồ sơ học viên: chưa có. <button type="button" class="lnk" data-g="pf">Thêm hồ sơ</button>'}</li><li>${n?`${n} kiến thức đã gặp ở các bài trước, để không dạy lặp`:'Bài đã học: chưa có kiến thức nào được ghi lại'}</li>${L.length?`<li>Dùng lại ${L.length} từ cần ôn: ${L.map(w=>esc(w.term)).join(', ')}</li>`:''}</ul>`;
+}
+const openSet=s=>{$('#bSet').click();const b=document.querySelector(`.dnav [data-s=${s}]`);if(b)b.click()};
+$('#gmAi').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b)openSet(b.dataset.g)});
 $('#gLen').addEventListener('change',showReuse);
 function usedIn(L,d){
   return L.filter(w=>{const x=norm(w.term),s=reEsc(x).replace(/\s+/g,'\\s+'),st=/[ey]$/.test(x)?'|'+reEsc(x.slice(0,-1))+'(ing|ed|ies|ied)':'';return new RegExp('(^|[^a-z])('+s+'(s|es|d|ed|ing|ly)?'+st+')(?![a-z])','i').test(d)});
 }
-function openGen(id,tech,theory,ind){go('gen');$('#gScen').value=id;$('#gTech').value=tech||'';$('#gTheory').value=theory||'';if(ind)$('#gInd').value=ind}
-function genPrompt(RW=reuseWords()){
-  const sc=SCEN.find(s=>s.id===$('#gScen').value)||SCEN[0];
-  const ind=$('#gInd').value,lvl=$('#gLvl').value,len=$('#gLen').value,tech=$('#gTech').value.trim(),theory=$('#gTheory').value.trim();
-  return `Bạn là một business analyst (BA) giàu kinh nghiệm triển khai phần mềm thực tế, đồng thời là giáo viên tiếng Anh chuyên ngành.
-Hãy viết MỘT hội thoại tiếng Anh để người học Việt Nam luyện đọc và học cách làm việc của BA.
+let GX=null;   /* tuần được chọn khi mở từ thẻ Lộ trình */
+function openGen(w){go('gen');setGm('ai');GX=w;$('#gScen').value=w.scen;if(w.ind)$('#gInd').value=w.ind;showReuse()}
+$('#gScen').addEventListener('change',()=>showReuse());
+/* kiến thức đã gặp trong các bài trước, đọc từ phần Bài học đã lưu */
+function taught(){
+  const out=[];
+  for(const x of LIB.slice(0,15)){let on=false;
+    for(const l of String(x.n||'').split(/\r?\n/)){const s=l.trim();
+      if(/^LÝ THUYẾT/i.test(s)){on=true;continue}
+      if(on&&s.length>4&&s===s.toUpperCase()&&/\p{L}/u.test(s))break;
+      const m=on&&s.match(/^[-•*]\s+(.+)$/);if(m){const k=m[1].split(/[:：]/)[0].trim().slice(0,90);if(k&&!out.some(y=>norm(y)===norm(k)))out.push(k)}
+    }}
+  return out.slice(0,25);
+}
+function genPrompt(RW=reuseWords(),claude){
+  const wk=GX||curWeek(),sv=$('#gScen').value,sc=SCEN.find(s=>s.id===(sv==='auto'?wk.scen:sv))||SCEN[0];
+  const ind=$('#gInd').value,lvl=$('#gLvl').value,len=$('#gLen').value,learned=taught();
+  const titles=LIB.slice(0,8).map(x=>x.title),asked=CH.filter(m=>m.role==='user').slice(-5).map(m=>m.text.replace(/\s+/g,' ').slice(0,140));
+  return `Bạn là một business analyst (BA) giàu kinh nghiệm triển khai phần mềm thực tế, đồng thời là giáo viên kèm riêng cho một người Việt Nam mới học nghề BA và tiếng Anh chuyên ngành.
+Hãy viết MỘT hội thoại tiếng Anh, bản dịch tiếng Việt và phần bài học.
 
 Tình huống: ${sc.label}. ${sc.hint}
 Ngành: ${ind}
 Trình độ tiếng Anh của người học: ${lvl}. Dùng từ vựng và cấu trúc câu phù hợp trình độ này, giọng nói tự nhiên như đồng nghiệp đi làm.
-Độ dài: khoảng ${len} lượt lời.${tech?'\nCông nghệ cần đưa vào hội thoại: '+tech+'.':''}${theory?'\nKiến thức BA cần lồng ghép tự nhiên vào hội thoại (nhân vật áp dụng đúng hoặc giải thích ngắn khi tình huống cần, không giảng bài khô):\n'+theory:''}${RW.length?'\nTừ người học đang cần ôn, ưu tiên dùng lại: '+RW.map(w=>w.term).join('; ')+'.\nMỗi từ xuất hiện ít nhất một lần trong lời thoại, đúng nghĩa thường dùng trong công việc, được chia theo ngữ pháp. Câu phải tự nhiên; từ nào thật sự không hợp tình huống thì bỏ qua.':''}${PROF?'\nHồ sơ người học (để chọn chi tiết sát với lỗ hổng của họ, không nhắc tới hồ sơ trong hội thoại):\n'+PROF:''}
+Độ dài: khoảng ${len} lượt lời.
+
+NHỮNG GÌ ĐÃ BIẾT VỀ NGƯỜI HỌC
+- Đang ở: ${wk.t}. Mục tiêu: ${wk.goal}
+- Kiến thức của tuần này: ${wk.ba.join('; ')}${wk.tech?'\n- Công nghệ của tuần này: '+wk.tech:''}
+- Kiến thức đã gặp trong các bài trước: ${learned.length?learned.join('; '):'chưa có'}
+- Bài đã đọc: ${titles.length?titles.join('; '):'chưa có'}${asked.length?'\n- Câu người học hỏi gia sư gần đây: '+asked.join(' | '):''}${PROF?'\n- Hồ sơ năng lực:\n'+PROF:''}${RW.length?'\n- Từ đang cần ôn: '+RW.map(w=>w.term).join('; '):''}
+
+TỰ CHỌN NỘI DUNG DẠY
+- Người học là người mới nên không biết cần học gì. Bạn tự chọn 2 đến 3 kiến thức BA hợp tình huống nhất: ưu tiên kiến thức của tuần chưa gặp, rồi tới lỗ hổng trong hồ sơ và điều họ hay hỏi. Chỉ ôn lại tối đa 1 kiến thức đã gặp.
+- Tự chọn tối đa 2 công nghệ có ích thật cho tình huống. Không cần công nghệ thì bỏ qua.
+- Nhân vật áp dụng đúng các kiến thức đó trong lời thoại một cách tự nhiên, không giảng bài khô.
+- Dựng tình tiết khác các bài đã đọc.${RW.length?'\n- Dùng mỗi từ đang cần ôn ít nhất một lần trong lời thoại, đúng nghĩa thường dùng trong công việc, được chia theo ngữ pháp. Câu phải tự nhiên; từ nào thật sự không hợp thì bỏ qua.':''}
+- Không nhắc tới hồ sơ hay việc bạn đang dạy trong lời thoại.
 
 Yêu cầu nội dung:
 - Có 2 đến 4 người nói, mỗi người có tên và vai trò rõ ràng. Nhân vật BA thể hiện kỹ năng nghề thật: câu hỏi mở, hỏi số liệu, tóm tắt để xác nhận, tách vấn đề khỏi giải pháp, chốt phạm vi, ghi nhận quy tắc nghiệp vụ, hẹn bước tiếp theo.
-- Chỉ nhắc giải pháp và công nghệ có thật, đang được dùng phổ biến (ví dụ OCR, RPA, API và webhook, SSO, low-code, workflow engine, cổng thanh toán). Không bịa tên sản phẩm hoặc tính năng. Nếu không chắc một chi tiết kỹ thuật thì nói chung chung thay vì đoán.
+- Chỉ nhắc giải pháp và công nghệ có thật, đang được dùng phổ biến. Không bịa tên sản phẩm hoặc tính năng. Nếu không chắc một chi tiết kỹ thuật thì nói chung chung thay vì đoán.
 - Số liệu và chi tiết nghiệp vụ hợp lý như một dự án thật, có điểm vướng và có điểm chưa thống nhất.
+- Bản tiếng Việt dịch tự nhiên theo nghĩa trong công việc, giữ nguyên thuật ngữ BA quen dùng (backlog, sprint, stakeholder…), đúng số dòng và thứ tự của bản tiếng Anh.
 
-Định dạng đầu ra: đúng từng dòng như dưới đây, không lời dẫn, không markdown, không dấu sao.
+Định dạng đầu ra: đúng từng dòng như dưới đây, không lời dẫn, không in đậm, không dấu sao.${claude?' Đặt toàn bộ kết quả trong MỘT khối mã (code block) để sao chép một lần.':''}
 # Tiêu đề tiếng Anh ngắn
 Tên (Vai trò): lời thoại
 Tên (Vai trò): lời thoại
 (mỗi lượt lời một dòng, tiếp tục cho đủ độ dài)
+=== TIẾNG VIỆT ===
+Tên (Vai trò): lời thoại đã dịch
+(mỗi lượt lời một dòng)
 === GHI CHÚ ===
-${theory?`LÝ THUYẾT TRONG HỘI THOẠI:
-- Mỗi kiến thức được yêu cầu lồng ghép một gạch: trích câu thoại thể hiện nó, giải thích bằng tiếng Việt và nói nhân vật đã làm đúng chuẩn ở điểm nào.
-`:''}BA ĐÃ XỬ LÝ THẾ NÀO:
-- 4 đến 6 gạch đầu dòng bằng tiếng Việt. Mỗi gạch trích một cụm tiếng Anh ngắn trong hội thoại rồi giải thích kỹ thuật BA đằng sau.
+BÀI NÀY DẠY GÌ:
+- 1 đến 2 gạch tiếng Việt: học xong bài này người học làm được gì, vì sao nên học lúc này.
+LÝ THUYẾT TRONG HỘI THOẠI:
+- Tên kiến thức: giải thích từ đầu bằng tiếng Việt dễ hiểu cho người chưa biết gì, kèm một ví dụ đời thường; trích câu thoại thể hiện nó và nói nhân vật đã làm đúng ở điểm nào.
+BA ĐÃ XỬ LÝ THẾ NÀO:
+- 4 đến 6 gạch tiếng Việt. Mỗi gạch trích một cụm tiếng Anh ngắn trong hội thoại rồi giải thích kỹ thuật BA đằng sau.
 GIẢI PHÁP CÔNG NGHỆ TRONG HỘI THOẠI:
-- Tên giải pháp: khi nào nên dùng; khi nào không nên; rủi ro thực tế; một câu nên hỏi nhà cung cấp (tiếng Việt).
+- Tên giải pháp: nó là gì; khi nào nên dùng; khi nào không nên; rủi ro thực tế; một câu nên hỏi nhà cung cấp. (Bỏ cả mục này nếu hội thoại không có công nghệ.)
 THUẬT NGỮ:
 - thuật ngữ tiếng Anh: nghĩa tiếng Việt (8 đến 12 mục)
 CÂU HỎI TỰ KIỂM TRA:
 - 4 câu hỏi tiếng Việt về nội dung và lý thuyết trong hội thoại, ưu tiên câu tình huống. Mỗi câu kèm đáp án ngắn sau dấu →`;
 }
-$('#gCopy').onclick=()=>copy(genPrompt(),'Đã sao chép lời nhắc. Dán vào một cuộc trò chuyện mới của Claude.');
+$('#gCopy').onclick=()=>{copy(genPrompt(reuseWords(),true),'Đã sao chép lời nhắc. Dán vào claude.ai, xong quay lại đây dán kết quả.');pasteReset();setGm('paste')};
+/* Đang tạo bài, đang ôn hoặc đang chờ gia sư thì phần tài khoản không được tải lại trang */
+let GENING=false;
+window.MB_BUSY=()=>GENING||!$('#rev').hidden&&(rv.mode==='card'&&!!rv.cur||rv.mode==='quiz'&&!!rv.qz&&rv.qz.stage!=='end')||$('#tSend').disabled||!$('#gen').hidden&&!$('#gmPaste').hidden;
+const waitBack=()=>new Promise(ok=>{const c=()=>{if(document.visibilityState==='visible'&&navigator.onLine!==false){clearInterval(i);setTimeout(ok,800)}},i=setInterval(c,500);c()});
+/* Điện thoại cắt kết nối khi tắt màn hình hoặc chuyển app: chờ quay lại rồi tự gọi lại */
+async function genCall(prompt,say){
+  for(let k=0;;k++){
+    try{
+      const raw=cleanAI(await gemini(prompt,false,120000)),p=splitDoc(raw);
+      if(p.dlg.split(/\r?\n/).filter(l=>SPK.test(l)).length>=5)return p;
+      if(k>=2)throw new Error('AI trả về không đúng định dạng, hãy bấm tạo lại.');
+      say('Kết quả chưa đúng định dạng, đang tạo lại…');
+    }catch(e){
+      if(k>=2||e.name!=='TypeError')throw e;
+      say('Mất kết nối giữa chừng, đang thử lại…');await waitBack();
+    }
+  }
+}
+const seeMsg=()=>$('#gMsg').scrollIntoView({block:'center'});
 $('#gAI').onclick=async()=>{
   const m=$('#gMsg'),b=$('#gAI');
-  if(!hasAI()){m.textContent='Chưa có key Gemini. Bấm Cài đặt ở đầu trang để thêm key miễn phí, hoặc bấm Sao chép lời nhắc rồi dán vào Claude.';return}
-  b.disabled=true;m.textContent='Đang tạo, khoảng 10 đến 30 giây…';const RW=reuseWords();
+  if(!hasAI()){m.innerHTML='<b>Thiết bị này chưa có key Gemini</b> nên chưa tạo được. <button type="button" class="lnk" data-g="ai">Thêm key</button> hoặc, nếu máy khác đã có key, trên máy đó vào Cài đặt → Tài khoản và bật <b>Dùng chung key Gemini</b>.';seeMsg();return}
+  if(GENING)return;
+  GENING=true;b.disabled=true;const say=s=>m.textContent=s;say('Đang tạo, khoảng 20 đến 60 giây. Cứ để ứng dụng mở tới khi xong.');seeMsg();
+  const RW=reuseWords();let lock=null;try{lock=await navigator.wakeLock.request('screen')}catch(e){}
   try{
-    const raw=(await gemini(genPrompt(RW),false)).replace(/```[a-z]*\n?/gi,'').replace(/\*\*/g,'').trim();
-    const p=splitDoc(raw);
-    if(p.dlg.split(/\r?\n/).filter(l=>l.trim()).length<5)throw new Error('Kết quả không đúng định dạng, hãy bấm tạo lại.');
-    setConv(p.dlg,p.notes);m.textContent='';go('read');toast(RW.length?`Đã tạo hội thoại mới, dùng lại ${usedIn(RW,p.dlg).length}/${RW.length} từ cần ôn`:'Đã tạo hội thoại mới');
-  }catch(e){m.textContent=e.status?aiErr(e):e.name==='TypeError'?'Không kết nối được tới Gemini, kiểm tra mạng.':(e.message||'Lỗi không rõ')}
-  b.disabled=false;
+    const p=await genCall(genPrompt(RW),say);
+    setConv(fixTitle(p.dlg),p.notes,p.vi);m.textContent='';setRd('en');go('read');
+    toast(RW.length?`Đã tạo hội thoại mới, dùng lại ${usedIn(RW,p.dlg).length}/${RW.length} từ cần ôn`:'Đã tạo hội thoại mới');
+  }catch(e){m.textContent=e.status?aiErr(e):e.name==='TypeError'?'Không kết nối được tới Gemini, kiểm tra mạng rồi bấm tạo lại.':(e.message||'Lỗi không rõ');seeMsg()}
+  finally{GENING=false;b.disabled=false;try{lock&&lock.release()}catch(e){}}
 };
+/* ---- dán hội thoại có sẵn, cả bản tiếng Việt và bài học ---- */
+let pId='';
+function setGm(k){document.querySelectorAll('.gmtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.gm===k));$('#gmAi').hidden=k!=='ai';$('#gmPaste').hidden=k!=='paste'}
+document.querySelector('.gmtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-gm]');if(b)setGm(b.dataset.gm)});
+function pasteReset(){pId='';for(const k of ['pEn','pVi','pLs'])$('#'+k).value='';$('#pMsg').textContent='';$('#pEdit').hidden=true;$('#pSteps').hidden=false}
+function pasteEdit(x){pasteReset();pId=x.id;$('#pEn').value=x.d;$('#pVi').value=x.v||'';$('#pLs').value=x.n||'';$('#pSteps').hidden=true;$('#pEdit').hidden=false;$('#pEdit').textContent='Đang sửa: '+x.title;setGm('paste');$('#gen').scrollIntoView({block:'start'})}
+/* dán cả câu trả lời vào ô đầu thì tự chia về 3 ô */
+$('#pEn').addEventListener('input',()=>{
+  const p=splitDoc(cleanAI($('#pEn').value));if(!p.vi&&!p.notes)return;
+  $('#pEn').value=p.dlg;if(p.vi)$('#pVi').value=p.vi;if(p.notes)$('#pLs').value=p.notes;
+  $('#pMsg').textContent='Đã tự tách: hội thoại'+(p.vi?', bản tiếng Việt':'')+(p.notes?', bài học':'')+'.';
+});
+function pasteSave(read){
+  const d=fixTitle(cleanAI($('#pEn').value)),v=cleanAI($('#pVi').value),n=cleanAI($('#pLs').value);
+  if(!d){$('#pMsg').textContent='Cần có hội thoại tiếng Anh.';$('#pEn').focus();return}
+  const id=hash(d),old=LIB.find(x=>x.id===id),was=pId,isCur=!isSample&&(hash(text)===was||hash(text)===id);
+  const nn=n||(!was&&old?old.n:''),vv=v||(!was&&old&&old.v?old.v:'');
+  if(was&&was!==id)LIB=LIB.filter(x=>x.id!==was);
+  if(read||isCur)setConv(d,nn,vv);else libAdd(d,nn,vv);
+  const ok=LIB.some(x=>x.id===id&&x.d===d);pasteReset();
+  if(read){setRd('en');go('read')}
+  toast(ok?(was?'Đã lưu thay đổi':'Đã lưu hội thoại vào danh sách'):'Chưa lưu được, bộ nhớ trình duyệt đã đầy.');
+}
+$('#pGo').onclick=()=>pasteSave(true);$('#pSave').onclick=()=>pasteSave(false);$('#pClr').onclick=()=>{pasteReset();$('#pEn').focus()};
 
 /* ===== lộ trình ===== */
 let PLAN={};try{PLAN=JSON.parse(get('dt_plan')||'{}')||{}}catch(e){PLAN={}}
@@ -1459,7 +1550,6 @@ const wkCount=i=>WEEKS[i].tasks.reduce((n,_,j)=>n+(PLAN['w'+i+'t'+j]?1:0),0);
 const passed=i=>(+SCORE['w'+i+'p']||0)>=8;
 function curIdx(){const i=WEEKS.findIndex((w,k)=>!passed(k));return i<0?WEEKS.length-1:i}
 function curWeek(){return WEEKS[curIdx()]}
-const theoryOf=w=>w.ba.join('\n');
 function weekHtml(w,i){
   const sv=k=>SCORE[k]!==undefined&&SCORE[k]!==''?esc(String(SCORE[k])):'';
   return `<p><span class="mod">${esc(w.mod)}</span></p><p>${esc(w.goal)}</p>
@@ -1540,7 +1630,7 @@ $('#weeks').addEventListener('input',e=>{
 function planClick(e){
   const b=e.target.closest('button[data-a]');if(!b)return;
   const i=+b.dataset.i,a=b.dataset.a,w=b.dataset.src==='x'?EXTRA[i]:WEEKS[i];
-  if(a==='gen')openGen(w.scen,w.tech,b.dataset.src==='w'?theoryOf(w):'',w.ind);
+  if(a==='gen')openGen(w);
   else if(a==='phr')addPhrases(w.ph,w.t);
   else if(a==='ask'){pendingQ=w.q;$('#tMode').value='qa';go('tutor')}
 }
@@ -1867,7 +1957,6 @@ body.nosp #doc .sp{display:none}
 #doc .ln.speaking{background:var(--accbg);border-radius:0 8px 8px 0}
 .empty-st{color:var(--mute);padding:32px 0;text-align:center}
 .lab{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
-#ed textarea{min-height:156px;border-radius:8px;background:var(--card);font-size:15px}
 #notes{max-width:none;margin-top:24px}
 .nt{border:1px solid var(--vien);border-radius:8px}
 .nt>summary{min-height:48px;font-weight:600;font-size:15px}
@@ -2142,6 +2231,16 @@ details.mach .mb{padding:0 12px 10px}
 .rt button.mid{border-color:var(--warn);color:var(--warn)}
 .rt button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
 .back{margin-bottom:12px;padding:0 8px}
+.gmem{margin:0 0 16px;padding:12px 16px;background:var(--bg);border-radius:10px;font-size:14px;line-height:1.5}
+.gmem ul{margin:6px 0 0;padding-left:18px}.gmem li{margin:2px 0;color:var(--mute)}
+.lnk{border:0;background:none;padding:0;min-height:0;color:var(--acc);font-size:inherit;font-weight:600;text-decoration:underline}
+#gmPaste[hidden],#gmAi[hidden]{display:none}
+.psteps{margin:0 0 16px;padding-left:20px;font-size:14px;line-height:1.6;color:var(--mute)}.psteps[hidden]{display:none}.psteps b{color:var(--ink)}
+.pedit{margin:0 0 12px;font-weight:600;color:var(--acc)}
+.pform label{display:block;margin:12px 0 6px;font-size:13px;font-weight:600}.pform .opt{font-weight:400;color:var(--mute)}
+.pform textarea{width:100%;min-height:110px;padding:12px;border:1px solid var(--vien);background:var(--card);color:var(--ink);font-size:15px;line-height:1.5;resize:vertical}
+.pform textarea.big{min-height:180px}
+#gmPaste .bar{margin:14px 0 8px}
 .rm{margin:4px 0 0;font-size:15px;line-height:1.5;font-weight:600;color:var(--ink)}
 .rm .pos{font-weight:400}
 .rt.sm{margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))!important}
@@ -2431,18 +2530,40 @@ img.logo{width:auto;height:40px;border-radius:0;background:none;border:0;object-
     for(let i=0;i<ops.length;i+=400){const b=firebase.firestore().batch();for(const [ref,d] of ops.slice(i,i+400))b.set(ref,d);await b.commit()}
     return ops.length;
   }
+  /* key Gemini: chỉ lên tài khoản khi người dùng tự bật; bản đặt sau cùng được dùng */
+  let keyOn=false;
+  const keyRef=()=>firebase.firestore().collection('users').doc(USER.uid).collection('data').doc('key');
+  async function putKey(){const t=Date.now();await keyRef().set({k:LSg('dt_key'),m:LSg('dt_model'),ms:LSg('dt_models'),t});LSs('dt_kt',String(t))}
+  async function syncKey(){
+    const o=await keyRef().get(),d=o.exists?o.data():{};keyOn=!!d.k;$('#acKey').checked=keyOn;
+    if(!keyOn||d.k===LSg('dt_key'))return false;
+    if((+LSg('dt_kt')||0)>(d.t||0)){if(LSg('dt_key'))await putKey();return false}
+    LSs('dt_key',d.k);LSs('dt_model',d.m||'');LSs('dt_models',d.ms||'');LSs('dt_kt',String(d.t||1));return true;
+  }
+  $('#acKey').onchange=async e=>{
+    const on=e.target.checked;
+    if(on&&!LSg('dt_key')){e.target.checked=false;setMsg('Máy này chưa có key Gemini. Hãy bật ở máy đã có key.',true);return}
+    try{if(on)await putKey();else await keyRef().set({off:true,t:Date.now()});keyOn=on;setMsg(on?'Đã bật dùng chung key. Mở lại ứng dụng trên máy khác để nhận.':'Đã xóa key khỏi tài khoản.')}
+    catch(x){e.target.checked=keyOn;setMsg(errText(x),true)}
+  };
+  /* đang gõ, đang tạo bài hoặc đang ôn thì chưa gộp, để không tải lại trang giữa chừng và không ghi đè dữ liệu cũ */
+  const hold=opt=>(window.MB_BUSY&&window.MB_BUSY())||!(opt.startup||opt.manual)&&(/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')||!!document.querySelector('dialog[open]'));
   async function syncNow(opt={}){
     if(!USER||busy||needReload||navigator.onLine===false)return;
+    if(hold(opt)){if(opt.manual)setMsg('Đang tạo bài hoặc đang ôn dở, sẽ lưu khi xong.');again(opt);return}
     busy=true;setMsg('Đang lưu lên tài khoản…');
     try{
       const base=firebase.firestore().collection('users').doc(USER.uid);
       const fresh=!M.last;dedupe();stamp();
-      const {R,otherSig}=await pull(base);
+      const bk=JSON.stringify([M.st,M.s]),{R,otherSig}=await pull(base);
+      let gotKey=false;try{gotKey=await syncKey()}catch(e){}
+      if(hold(opt)){[M.st,M.s]=JSON.parse(bk);saveM();setMsg();again(opt);return}
+      stamp();
       let {out,changed}=merge(R,fresh);
       if(changed){const before=LSg('dt_words');dedupe();if(LSg('dt_words')!==before){stamp();({out}=merge({},false))}}
       await push(base,out,otherSig);
       M.last=Date.now();saveM();setMsg();
-      if(changed)onRemote(opt.startup||opt.manual);
+      if(changed||gotKey)onRemote(opt.startup||opt.manual);
     }catch(e){setMsg(errText(e)+' App sẽ thử lại sau.',true)}
     finally{busy=false}
   }
@@ -2475,6 +2596,7 @@ img.logo{width:auto;height:40px;border-radius:0;background:none;border:0;object-
   $('#acB').onclick=()=>USER?openAcct():signIn();
   $('#acIn').onclick=signIn;$('#acOut').onclick=signOut;$('#acSync').onclick=()=>syncNow({manual:true});
   /* ---- khi nào lưu ---- */
+  let ag=0;const again=opt=>{clearTimeout(ag);ag=setTimeout(()=>syncNow(opt.startup?{startup:true}:{}),10000)};
   let deb=0;const soon=ms=>{if(!USER)return;clearTimeout(deb);deb=setTimeout(()=>syncNow(),ms)};
   Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this===localStorage&&SYNCED.has(k)&&k!=='dt_pos')soon(8000)};
   Storage.prototype.removeItem=function(k){rawDel.call(this,k);if(this===localStorage&&SYNCED.has(k))soon(8000)};
