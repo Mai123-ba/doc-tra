@@ -115,7 +115,7 @@ a{color:var(--acc)}
   <div class="pform">
     <label for="pEn">Hội thoại tiếng Anh</label>
     <textarea id="pEn" class="big" spellcheck="false" placeholder="Dán cả câu trả lời của Claude, hoặc chỉ phần tiếng Anh. Mỗi lượt lời một dòng, dạng  Tên (Vai trò): lời thoại"></textarea>
-    <label for="pVi">Bản tiếng Việt <span class="opt">không bắt buộc, để trống thì dùng Google Dịch</span></label>
+    <label for="pVi">Bản tiếng Việt <span class="opt">không bắt buộc, để trống thì ứng dụng tự dịch</span></label>
     <textarea id="pVi" spellcheck="false" placeholder="Mỗi lượt lời một dòng, cùng thứ tự với bản tiếng Anh"></textarea>
     <label for="pLs">Bài học <span class="opt">không bắt buộc</span></label>
     <textarea id="pLs" spellcheck="false" placeholder="Kiến thức, thuật ngữ, câu hỏi tự kiểm tra"></textarea>
@@ -259,7 +259,7 @@ dialog .chk input{width:20px;height:20px;accent-color:var(--pri)}
   <select id="model"><option value="">Chưa có, bấm Kiểm tra và lưu</option></select>
   <p class="tag">Khi model này hết lượt miễn phí, app tự chuyển sang Flash-Lite rồi Gemma (khoảng 14.400 lượt mỗi ngày). Không cần tạo key mới. Nếu ô Model chưa có Gemma, bấm Kiểm tra và lưu một lần để cập nhật danh sách.</p>
   <label class="chk"><input type="checkbox" id="aiAll"> Dùng AI tự động khi tra cụm từ và câu</label>
-  <p class="tag sub">Từ lẻ luôn tra bằng từ điển miễn phí (Google Dịch, Free Dictionary, Wiktionary), không tốn lượt AI. Muốn AI giải thích một từ thì bấm Giải thích bằng AI trong ô tra.</p>
+  <p class="tag sub">Từ lẻ luôn tra bằng từ điển miễn phí, không tốn lượt AI. Muốn AI giải thích một từ thì bấm Giải thích bằng AI trong ô tra.</p>
   <div class="note info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Key chỉ lưu trên trình duyệt này và chỉ gửi tới Google, trừ khi bạn bật Dùng chung key ở mục Tài khoản. Không lưu key trên máy dùng chung. Gói miễn phí giới hạn số lượt mỗi ngày, và Google có thể dùng dữ liệu gói miễn phí để cải thiện sản phẩm.</span></div>
 </div>
 <div class="dsec" id="s-pf" hidden>
@@ -450,10 +450,10 @@ async function renderVi(){
   const it=curItem(),own=it&&it.v?it.v.split(/\r?\n/).filter(l=>l.trim()&&!/^\s*#/.test(l)):[];
   if(own.length){
     const same=own.length===L.length;
-    box.innerHTML='<p class="tag vinote">Bản dịch đi kèm hội thoại.</p>'+own.map((l,i)=>{const m=l.match(SPK),e=same?L[i]:null,sp=e&&e.querySelector('.sp');return `<div class="${e?e.className:'ln'}">${sp?sp.outerHTML:m?`<b class="sp">${esc(m[1].trim())}</b>`:''}<div class="tx vi">${esc(m&&(sp||!e)?m[2]:l.trim())}</div></div>`}).join('');
+    box.innerHTML=own.map((l,i)=>{const m=l.match(SPK),e=same?L[i]:null,sp=e&&e.querySelector('.sp');return `<div class="${e?e.className:'ln'}">${sp?sp.outerHTML:m?`<b class="sp">${esc(m[1].trim())}</b>`:''}<div class="tx vi">${esc(m&&(sp||!e)?m[2]:l.trim())}</div></div>`}).join('');
     return;
   }
-  box.innerHTML='<p class="tag vinote">Bản dịch máy (Google Dịch) để đọc hiểu nhanh. Nghĩa chính xác của từng từ, bạn bôi đen ở tab Tiếng Anh.</p>'+L.map((l,i)=>{const sp=l.querySelector('.sp');return `<div class="${l.className}" data-i="${i}">${sp?sp.outerHTML:''}<div class="tx vi">…</div></div>`}).join('');
+  box.innerHTML=L.map((l,i)=>{const sp=l.querySelector('.sp');return `<div class="${l.className}" data-i="${i}">${sp?sp.outerHTML:''}<div class="tx vi">…</div></div>`}).join('');
   const jobs=L.map((l,i)=>async()=>{
     const s=l.querySelector('.tx').textContent.slice(0,500),el=box.querySelector(`[data-i="${i}"] .tx`);
     try{const r=await translate(s);if(el&&viFor===key)el.textContent=r.tr||s}
@@ -634,21 +634,23 @@ function parseVi(t){
 }
 async function wiktVi(w){
   const k=norm(w);
-  if(offHas('v',k))return offGet('v',k)||null;
+  if(offHas('u',k))return offGet('u',k)||null;
   if(isOff())return null;
   const page=async x=>{const r=await fetch('https://en.wiktionary.org/w/api.php?action=parse&format=json&origin=*&prop=wikitext&redirects=1&page='+encodeURIComponent(x));if(!r.ok)return '';const j=await r.json();return (j.parse&&j.parse.wikitext&&j.parse.wikitext['*'])||''};
   let out=[];
   try{
-    for(const x of [...new Set([String(w).trim(),k])]){
-      let s=await page(x);if(!s)continue;
-      const i=s.search(/^==English==\s*$/m);if(i<0)continue;
+    /* từ đứng đầu câu viết hoa: trang "good" mới có nghĩa, trang "Good" thì không */
+    const Q=[...new Set([k,String(w).trim()])];
+    for(let n=0;n<Q.length&&n<3&&!out.length;n++){
+      let s=await page(Q[n]);if(!s)continue;
+      const i=s.search(/^==\s*English\s*==\s*$/m);if(i<0)continue;
       s=s.slice(i+11);const j=s.search(/^==[^=]/m);if(j>=0)s=s.slice(0,j);
-      out=parseVi(s);
-      if(!out.length&&/\{\{(see translation subpage|trans-see)/i.test(s)){const sub=await page(x+'/translations');if(sub)out=parseVi(sub)}
-      break;
+      out=parseVi(s);if(out.length)break;
+      if(/\{\{see translation subpage/i.test(s)){const sub=await page(Q[n]+'/translations');if(sub)out=parseVi(sub)}
+      const see=s.match(/\{\{trans-see\|([^|{}]+)\}\}/);if(see&&!Q.includes(see[1]))Q.push(see[1]);
     }
   }catch(e){return null}
-  offPut('v',k,out.length?out:null);
+  offPut('u',k,out.length?out:null);
   return out.length?out:null;
 }
 /* Dự phòng khi Free Dictionary không có từ: định nghĩa tiếng Anh từ Wiktionary (miễn phí) */
@@ -748,9 +750,9 @@ async function freeLookup(q,ctx){
   const meaning=hit?hit.term:v0?v0.terms.slice(0,3).join(', '):(g0?g0.terms.slice(0,3).join(', '):t.tr);
   const msrc=hit?(hit.src==='w'?'w':'g'):v0?'w':'g';
   const viS=vi.map(g=>({pos:vpos(g.pos),gloss:g.gloss,terms:g.terms,best:hit&&hit.src==='w'?g.terms.includes(hit.term):g===v0}));
-  const defs=d?d.defs.slice().sort((a,b)=>(npos(b.pos)===posEn)-(npos(a.pos)===posEn)):[];
+  const defs=d?d.defs.filter(x=>x.def&&!/^\([^)]*\)[\s.:;]*$/.test(x.def.trim())).slice().sort((a,b)=>(npos(b.pos)===posEn)-(npos(a.pos)===posEn)):[];
   const ex=defs.find(x=>x.ex);
-  return {type:single?'word':'phrase',eng:4,vi:viS,msrc,term,ipa:d?d.ipa:'',audio:d?d.audio:'',pos:vpos(posEn),posGuess:!!posEn&&!hit,ctxHit:hit?hit.term:'',
+  return {type:single?'word':'phrase',eng:5,vi:viS,msrc,term,ipa:d?d.ipa:'',audio:d?d.audio:'',pos:vpos(posEn),posGuess:!!posEn&&!hit,ctxHit:hit?hit.term:'',
     meaning,literal:t.tr,senses,phrase:ph,phraseVi:pv?pv.tr:'',ctxVi:c?c.tr:'',defs:defs.map(x=>({pos:vpos(x.pos),def:x.def,ex:x.ex})),dsrc:d?d.src||'Free Dictionary':'',example:ex?ex.ex:''};
 }
 
@@ -866,34 +868,33 @@ function showItem(it,cached,note){
   L.push(`<div class="hd"><div class="term">${esc(it.term)}</div></div>`);
   L.push(`<div class="meta"><span class="ty">${it.type==='sentence'?'câu':it.type==='phrase'?'cụm':'từ'}</span>${it.ipa?`<span class="ipa">${esc(it.ipa)}</span>`:''}<button class="ic gh" data-a="say" aria-label="Nghe phát âm" title="Nghe phát âm">${IC.say}</button>${it.pos?`<span class="pos">${esc(it.pos)}</span>`:''}</div>`);
   if(aiWait===it.id)L.push(`<p class="aiw">AI đang giải thích theo ngữ cảnh…</p>`);
-  const src=it.ai?'':it.msrc==='w'?' · Wiktionary':it.msrc==='g'||it.eng===3?' · Google Dịch, tham khảo':'';
-  if(it.meaning)L.push(`${E?`<p class="mlb">${it.ai?'Nghĩa trong câu này (AI)':it.ctxHit?'Nghĩa trong câu này':'Nghĩa hay gặp'}<span class="src">${src}</span></p>`:''}<p class="mean">${esc(it.meaning)}</p>`);
-  if(it.translation)L.push(`<p class="mlb">Dịch máy<span class="src"> · Google Dịch, tham khảo</span></p><p class="mean">${esc(it.translation)}</p>`);
+  if(it.meaning)L.push(`${E?`<p class="mlb">${it.ai?'Nghĩa trong câu này (AI)':it.ctxHit?'Nghĩa trong câu này':'Nghĩa hay gặp'}</p>`:''}<p class="mean">${esc(it.meaning)}</p>`);
+  if(it.translation)L.push(`<p class="mlb">Bản dịch</p><p class="mean">${esc(it.translation)}</p>`);
   if(it.context)L.push(`<div class="blk"><h4>Trong câu này</h4><p>${esc(it.context)}</p></div>`);
-  const D1=[];for(const d of it.defs||[])if(!D1.some(x=>x.pos===d.pos))D1.push(d);
-  if(D1.length)L.push(`<h4>Định nghĩa tiếng Anh <span class="src">· ${esc(it.dsrc||'Free Dictionary')}</span></h4><ul class="defs">${D1.map(d=>`<li><span class="pos">${esc(d.pos)}</span> ${esc(d.def)}${d.ex?`<br><i class="dim">“${esc(d.ex)}”</i>`:''}</li>`).join('')}</ul>`);
+  const D1=[];for(const d of it.defs||[])if(!/^\([^)]*\)[\s.:;]*$/.test(String(d.def).trim())&&!D1.some(x=>x.pos===d.pos))D1.push(d);
+  if(D1.length)L.push(`<h4>Định nghĩa tiếng Anh</h4><ul class="defs">${D1.map(d=>`<li><span class="pos">${esc(d.pos)}</span> ${esc(d.def)}${d.ex?`<br><i class="dim">“${esc(d.ex)}”</i>`:''}</li>`).join('')}</ul>`);
   else if(it.example)L.push(`<h4>Ví dụ</h4><p class="ex">${esc(it.example)}${it.exVi?`<br><span>${esc(it.exVi)}</span>`:''}</p>`);
-  if(it.vi&&it.vi.length)L.push(`<h4>Nghĩa tiếng Việt <span class="src">· Wiktionary</span></h4><div class="sgs">${it.vi.map(s=>`<div class="sg${s.best?' best':''}"><span class="pos">${esc(s.pos||'nghĩa')}</span><span>${s.gloss?`<span class="dim">${esc(s.gloss)}:</span> `:''}${s.terms.map(x=>norm(x)===norm(it.ctxHit)?`<b>${esc(x)}</b>`:esc(x)).join(', ')}</span></div>`).join('')}</div>`);
-  else if(it.eng>=4&&it.type!=='sentence')L.push(`<p class="dim" style="font-size:13px;margin-top:10px">Wiktionary chưa có nghĩa tiếng Việt cho ${it.type==='word'?'từ':'cụm'} này. Xem phần dịch máy bên dưới.</p>`);
+  if(it.vi&&it.vi.length)L.push(`<h4>Nghĩa tiếng Việt</h4><div class="sgs">${it.vi.map(s=>`<div class="sg${s.best?' best':''}"><span class="pos">${esc(s.pos||'nghĩa')}</span><span>${s.gloss?`<span class="dim">${esc(s.gloss)}:</span> `:''}${s.terms.map(x=>norm(x)===norm(it.ctxHit)?`<b>${esc(x)}</b>`:esc(x)).join(', ')}</span></div>`).join('')}</div>`);
   if(it.note)L.push(`<h4>Ghi chú</h4><p>${esc(it.note)}</p>`);
   const M=[];
   if(it.senses&&it.senses.length)M.push(`<div class="sgs">${it.senses.map(s=>`<div class="sg${s.best&&it.msrc!=='w'?' best':''}"><span class="pos">${esc(s.pos)}</span><span>${s.terms.map(x=>norm(x)===norm(it.ctxHit)?`<b>${esc(x)}</b>`:esc(x)).join(', ')}</span></div>`).join('')}</div>`);
-  if(it.literal&&E)M.push(`<p class="dim" style="font-size:13px;margin-top:6px">Google dịch riêng từ này: ${esc(it.literal)}</p>`);
+  if(it.literal&&E)M.push(`<p class="dim" style="font-size:13px;margin-top:6px">Dịch riêng từ này: ${esc(it.literal)}</p>`);
   if(it.phrase&&it.phraseVi&&!it.context)M.push(`<p style="margin-top:6px"><i>Trong cụm:</i> <b>${esc(it.phrase)}</b> → ${esc(it.phraseVi)}</p>`);
   if(it.ctxVi)M.push(`<p style="margin-top:6px"><i>Cả câu:</i> ${esc(it.ctxVi)}</p>`);
-  if(M.length)L.push(`<details class="acc mach"${it.eng>=4&&(it.vi||[]).length?'':' open'}><summary>Dịch máy · Google (tham khảo, có thể sai)</summary><div class="mb">${M.join('')}</div></details>`);
+  if(M.length)L.push(`<details class="acc mach"${it.eng>=4&&(it.vi||[]).length?'':' open'}><summary>${(it.vi||[]).length?'Nghĩa khác và bản dịch câu':'Nghĩa tiếng Việt và bản dịch câu'}</summary><div class="mb">${M.join('')}</div></details>`);
   L.push(`<div class="more" ${it.more?'':'hidden'}>${esc(it.more)}</div>`);
-  if(E&&!it.context)L.push(`<p class="guess">${it.ctxHit?'Nghĩa in đậm là nghĩa khớp với bản dịch cả câu.':'Chưa tìm được nghĩa khớp với câu, máy đoán theo các từ đứng cạnh.'} Cần chắc chắn thì bấm Giải thích bằng AI.</p>`);
+  if(E&&!it.context&&!it.ctxHit&&it.type!=='sentence')L.push(`<p class="guess">Nghĩa này có thể chưa khớp với câu. Cần chắc chắn thì bấm Giải thích bằng AI.</p>`);
   L.push(`<div class="acts"><button class="saved" type="button" disabled>✓ ${cached?'Đã có trong sổ từ':'Đã lưu vào sổ từ'}</button><button class="sec" data-a="more">${it.more?'Giải thích lại':(it.context?'Giải thích thêm':'Giải thích bằng AI')}</button>${cached?'<button class="gh" data-a="redo">Tra lại theo câu này</button>':''}</div>`);
   if(note)L.push(`<p class="ok2">${esc(note)}</p>`);
   pb.innerHTML=L.join('');
 }
+const KEEPF=['ease','ivl','due','rv','lapse','cls','stk','lr','lq','lrv'];   /* lịch ôn, giữ nguyên khi tra lại */
 async function lookup(q,ctx,rect,force){
   place(rect);
   const nq=norm(q);let stale=null;
   if(!force){
     const hit=words.find(w=>norm(w.q)===nq||norm(w.term)===nq);
-    if(hit&&(hit.eng>=4||hit.ai||hit.context||hit.note||hit.type==='sentence')){hit._ctx=ctx;showItem(hit,true);return}
+    if(hit&&(hit.eng>=5||hit.ai||hit.context||hit.note||hit.type==='sentence')){hit._ctx=ctx;showItem(hit,true);return}
     if(hit){force=true;stale=hit}
   }
   const my=++reqId;showLoading(q);
@@ -912,7 +913,7 @@ async function lookup(q,ctx,rect,force){
   const old=words.find(w=>w.id===it.id)||stale;
   if(stale&&stale.id!==it.id){const i=words.indexOf(stale);if(i>=0)words.splice(i,1)}
   if(old&&old.more&&!force)it.more=old.more;
-  if(old)for(const k of ['ease','ivl','due','rv','lapse'])if(old[k]!==undefined)it[k]=old[k];
+  if(old)for(const k of KEEPF)if(old[k]!==undefined)it[k]=old[k];
   saveWord(it);
   if(aiP&&!it.ai){
     aiWait=it.id;if(my===reqId)showItem(it,false,note);
@@ -944,7 +945,7 @@ async function runPending(){
   for(const w of P){
     try{
       const r=await freeLookup(w.q,w.ctx);
-      const keep={};for(const k of ['ease','ivl','due','rv','lapse','cls','lr','t','more'])if(w[k]!==undefined)keep[k]=w[k];
+      const keep={};for(const k of [...KEEPF,'t','more'])if(w[k]!==undefined)keep[k]=w[k];
       const nw=Object.assign({q:w.q,ctx:w.ctx,more:''},r,keep);nw.id='w'+hash(norm(nw.term));
       const i=words.indexOf(w);if(i>=0)words.splice(i,1);
       const j=words.findIndex(x=>x.id===nw.id);if(j>=0)words.splice(j,1);
@@ -954,6 +955,22 @@ async function runPending(){
   save();renderList();pendBusy=false;
   if(n)toast(`Đã tra xong ${n} từ chờ tra`);
 }
+/* Từ đã lưu trước đây chỉ có nghĩa dịch máy: tra lại một lần, có nghĩa từ điển thì thay, lịch ôn giữ nguyên */
+async function upgradeWords(){
+  if(isOff())return;let n=0,seen=0;
+  for(const id of words.filter(w=>w.type==='word'&&!w.ai&&!w.pending&&(w.eng||0)<5).map(w=>w.id)){
+    while(window.MB_BUSY&&window.MB_BUSY())await new Promise(r=>setTimeout(r,5000));
+    const g=()=>words.find(x=>x.id===id);let w=g();if(!w)continue;
+    const v=await wiktVi(w.q||w.term);if(!offHas('u',norm(w.q||w.term)))break;
+    let r=null;if(v||w.msrc==='w'||(w.eng||0)<4)try{r=await freeLookup(w.q||w.term,w.ctx||'')}catch(e){break}
+    w=g();if(!w)continue;
+    if(r&&r.meaning&&r.msrc==='w'){for(const k of ['meaning','pos','posGuess','vi','msrc','senses','ctxHit','defs'])w[k]=r[k];if(!w.ipa&&r.ipa)w.ipa=r.ipa;n++}
+    w.eng=5;seen++;
+  }
+  if(seen){save();renderList();if(!$('#rev').hidden&&rv.mode==='list')renderReview()}
+  if(n)toast(`Đã cập nhật nghĩa từ điển cho ${n} từ trong Sổ từ`);
+}
+setTimeout(upgradeWords,6000);
 addEventListener('online',()=>{document.body.classList.remove('offline');showEng();setTimeout(runPending,1500)});
 addEventListener('offline',offUI);
 function offUI(){document.body.classList.add('offline');$('#eng').textContent='Offline';$('#chip').title='Đang không có mạng. Bài đã tải trước vẫn tra được.'}
@@ -983,7 +1000,7 @@ $('#offB').onclick=async()=>{
       if(m.length<3||STOP.has(m)||seen.has(m))continue;seen.add(m);
       if(!offHas('t',m))jobs.push(()=>translate(m));
       if(!offHas('d',m))jobs.push(()=>dictLookup(m));
-      if(!offHas('v',m))jobs.push(()=>wiktVi(m));}}
+      if(!offHas('u',m))jobs.push(()=>wiktVi(m));}}
   offRun={stop:false};b.classList.add('run');let done=0,fail=0;const N=jobs.length;
   const tick=()=>{lb.textContent=`Đang tải ${done}/${N} · bấm để dừng`};tick();
   const worker=async()=>{while(jobs.length&&!offRun.stop){const f=jobs.shift();try{await f()}catch(e){fail++}done++;tick();await new Promise(r=>setTimeout(r,120))}};
@@ -1660,7 +1677,7 @@ const RG={
 const dayTxt=due=>{const d=new Date(due||0);d.setHours(0,0,0,0);const n=Math.round((+d-sod())/864e5);return n<=0?'đến hạn hôm nay':n===1?'ôn vào ngày mai':`ôn sau ${n} ngày`};
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const markCtx=w=>esc(w.ctx).replace(new RegExp('('+reEsc(esc(w.q||w.term))+')','i'),'<mark>$1</mark>');
-const ansHtml=w=>`<p class="mean">${esc(mean(w))}</p>${w.pos?`<p class="dim">${esc(w.pos)}</p>`:''}${w.vi&&w.vi.length?`<div class="sgs">${w.vi.map(s=>`<div class="sg${s.best?' best':''}"><span class="pos">${esc(s.pos||'nghĩa')}</span><span>${s.gloss?`<span class="dim">${esc(s.gloss)}:</span> `:''}${esc(s.terms.join(', '))}</span></div>`).join('')}</div>`:w.senses&&w.senses.length?`<div class="sgs">${w.senses.map(s=>`<div class="sg${s.best?' best':''}"><span class="pos">${esc(s.pos)}</span><span>${esc(s.terms.join(', '))}</span></div>`).join('')}</div><p class="dim" style="font-size:12px">Dịch máy Google, tham khảo</p>`:''}${w.context?`<p><i>Trong câu:</i> ${esc(w.context)}</p>`:''}${w.ctxVi?`<p><i>Dịch câu:</i> ${esc(w.ctxVi)}</p>`:''}${w.example?`<p><i>Ví dụ:</i> ${esc(w.example)}${w.exVi?' — '+esc(w.exVi):''}</p>`:''}${w.note?`<p><i>Ghi chú:</i> ${esc(w.note)}</p>`:''}${w.more?`<p class="mo">${esc(w.more)}</p>`:''}`;
+const ansHtml=w=>`<p class="mean">${esc(mean(w))}</p>${w.pos?`<p class="dim">${esc(w.pos)}</p>`:''}${w.vi&&w.vi.length?`<div class="sgs">${w.vi.map(s=>`<div class="sg${s.best?' best':''}"><span class="pos">${esc(s.pos||'nghĩa')}</span><span>${s.gloss?`<span class="dim">${esc(s.gloss)}:</span> `:''}${esc(s.terms.join(', '))}</span></div>`).join('')}</div>`:w.senses&&w.senses.length?`<div class="sgs">${w.senses.map(s=>`<div class="sg${s.best?' best':''}"><span class="pos">${esc(s.pos)}</span><span>${esc(s.terms.join(', '))}</span></div>`).join('')}</div>`:''}${w.context?`<p><i>Trong câu:</i> ${esc(w.context)}</p>`:''}${w.ctxVi?`<p><i>Dịch câu:</i> ${esc(w.ctxVi)}</p>`:''}${w.example?`<p><i>Ví dụ:</i> ${esc(w.example)}${w.exVi?' — '+esc(w.exVi):''}</p>`:''}${w.note?`<p><i>Ghi chú:</i> ${esc(w.note)}</p>`:''}${w.more?`<p class="mo">${esc(w.more)}</p>`:''}`;
 const rateHtml=(w,sm)=>`${sm?'':'<p class="rq">Phân loại từ này</p>'}<div class="rt${sm?' sm':''}">${FREQ.map((f,g)=>`<button data-g="${g}" class="${CLC[g]}">${CLS[g]}<small>${f}</small></button>`).join('')}</div>`;
 /* đáp án ngắn: loại từ + nghĩa */
 const briefHtml=w=>mean(w)?`<p class="rm">${w.pos?`<span class="pos">${esc(w.pos)}</span> `:''}${esc(mean(w))}</p>`:'';
