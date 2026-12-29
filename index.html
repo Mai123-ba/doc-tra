@@ -245,7 +245,7 @@ dialog .chk input{width:20px;height:20px;accent-color:var(--pri)}
 <div id="toast" role="status" hidden><span id="tt"></span><button id="tu">Hoàn tác</button></div>
 
 <dialog id="set" aria-label="Cài đặt">
-<div class="dh"><h1>Cài đặt <small class="ver">bản 16 · 29/12/2026</small></h1><button class="ic gh" id="bClose" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="dh"><h1>Cài đặt <small class="ver">bản 17 · 29/12/2026</small></h1><button class="ic gh" id="bClose" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="dbody">
 <nav class="dnav" role="tablist" aria-label="Mục cài đặt"><button type="button" role="tab" data-s="ai" aria-selected="true">Gemini AI</button><button type="button" role="tab" data-s="pf" aria-selected="false">Hồ sơ học viên</button><button type="button" role="tab" data-s="sy" aria-selected="false">Tài khoản</button><button type="button" role="tab" data-s="bk" aria-selected="false">Sao lưu và khôi phục</button></nav>
 <div class="dsec" id="s-ai">
@@ -758,7 +758,7 @@ async function freeLookup(q,ctx){
 
 /* ---------- AI engine (Gemini) ---------- */
 /* Model Flash bản mới mặc định "suy nghĩ" trước khi trả lời nên chậm; tra từ không cần nên tắt hoặc giảm */
-const thinkCfg=m=>/2\.5-flash/.test(m)?{thinkingBudget:0}:/gemini-3/.test(m)?{thinkingLevel:'low'}:null;
+const thinkCfg=(m,fast)=>/2\.5-flash/.test(m)?{thinkingBudget:0}:/flash-lite/.test(m)||fast&&/gemini-3(\.[0-6])?-flash/.test(m)?{thinkingLevel:'minimal'}:/gemini-[3-9]/.test(m)?{thinkingLevel:'low'}:null;
 /* Lượt miễn phí tính theo dự án Google và theo từng model, làm mới lúc 0 giờ giờ Thái Bình Dương (15:00 giờ Việt Nam).
    Khi một model hết lượt, app tự chuyển sang model khác cùng key, không cần tạo key mới. */
 const GEMMA='models/gemma-3-27b-it';
@@ -767,12 +767,31 @@ const nextReset=()=>{const d=new Date();d.setUTCHours(8,0,0,0);if(d<=new Date())
 const isExh=m=>(EXH[m]||0)>Date.now();
 function chain(kind){
   let ms=[];try{ms=JSON.parse(get('dt_models')||'[]')}catch(e){}
-  const lite=ms.filter(m=>/lite/.test(m)&&/gemini/.test(m)).sort((a,b)=>ver(b)-ver(a));
+  const lite=ms.filter(m=>/lite/.test(m)&&/gemini/.test(m)&&!/image|tts|live|audio/.test(m)).sort((a,b)=>ver(b)-ver(a));
+  if(kind==='fast')for(const m of ['models/gemini-3.5-flash-lite','models/gemini-2.5-flash-lite'])if(!lite.includes(m))ver(m)>ver(lite[0]||'')?lite.unshift(m):lite.push(m);
   if(!lite.length)lite.push('models/gemini-2.5-flash-lite');
   const gem=ms.filter(m=>/gemma-3-27b/.test(m));if(!gem.length)gem.push(GEMMA);
-  let c=kind==='audio'?[MODEL,...lite].filter(m=>!/gemma/.test(m)):kind==='look'?[...gem,...lite,MODEL]:[MODEL,...lite,...gem];
+  let c=kind==='audio'?[MODEL,...lite].filter(m=>!/gemma/.test(m)):kind==='fast'?[...lite,MODEL,...gem]:kind==='look'?[...gem,...lite,MODEL]:[MODEL,...lite,...gem];
   c=[...new Set(c.filter(Boolean))];
   return c.filter(m=>!isExh(m)).concat(c.filter(isExh));
+}
+const noteQuota=(m,e)=>{EXH[m]=e.status===404?Date.now()+7*864e5:/day|ngày|daily|PerDay/i.test(e.message)?nextReset():Date.now()+60000;put('dt_exh',JSON.stringify(EXH))};
+/* Việc cần nhanh: gọi model nhẹ trước; sau 5 giây chưa xong thì gọi thêm model kế tiếp song song, cái nào xong trước thì dùng */
+function fastAI(prompt,parse,cap){
+  const ms=chain('fast'),body={contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:.7}};
+  return new Promise((ok,no)=>{
+    let k=0,run=0,done=false,last=null,tm=0;const acs=[];
+    const end=(f,v)=>{if(done)return;done=true;clearTimeout(tm);clearTimeout(all);acs.forEach(a=>a.abort());f(v)};
+    const all=setTimeout(()=>end(no,last||Object.assign(new Error('AI trả lời quá lâu.'),{status:408})),cap);
+    const next=()=>{
+      if(done)return;clearTimeout(tm);
+      if(k>=ms.length){if(!run)end(no,last||new Error('Không gọi được AI.'));return}
+      const m=ms[k++],ac=new AbortController();acs.push(ac);run++;tm=setTimeout(next,5000);
+      gpost(body,cap,m,ac,true).then(j=>{const T=(((j.candidates||[])[0]||{}).content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();const v=parse(T);lastModel=m;end(ok,v)})
+        .catch(e=>{run--;if(done)return;last=e;if(e.status===429||e.status===404)noteQuota(m,e);if(e.status===403){end(no,e);return}next()});
+    };
+    next();
+  });
 }
 let lastModel='';
 async function callAI(body,ms,kind){
@@ -788,9 +807,9 @@ async function callAI(body,ms,kind){
   }
   throw err||new Error('Không gọi được AI.');
 }
-async function gpost(body,ms,model){
+async function gpost(body,ms,model,ctl,fast){
   const M=model||MODEL;
-  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);
+  const ac=ctl||new AbortController(),tm=setTimeout(()=>ac.abort(),ms);
   try{
     if(/gemma/.test(M)){
       body=JSON.parse(JSON.stringify(body));
@@ -798,7 +817,7 @@ async function gpost(body,ms,model){
       if(body.generationConfig){delete body.generationConfig.responseMimeType}
     }
     const send=b=>fetch(`https://generativelanguage.googleapis.com/v1beta/${M}:generateContent?key=${encodeURIComponent(KEY)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:ac.signal});
-    const tc=thinkCfg(M);let b=body;
+    const tc=thinkCfg(M,fast);let b=body;
     if(tc){b=JSON.parse(JSON.stringify(body));b.generationConfig=Object.assign({},b.generationConfig,{thinkingConfig:tc})}
     let r=await send(b);
     if(r.status===400&&tc)r=await send(body);
@@ -1729,7 +1748,7 @@ async function rdFill(){
     const day=new Date().toDateString();let c={};try{c=JSON.parse(get('dt_rdn')||'{}')}catch(e){}if(c.d!==day)c={d:day,n:0};
     const live=new Set(U.map(w=>w.id)),keep=STK.filter(d=>d.ids.filter(id=>live.has(id)).length*2>=d.ids.length);if(keep.length!==STK.length){STK=keep;rdSave()}
     const has=new Set(STK.flatMap(d=>d.ids)),rest=U.filter(w=>!has.has(w.id));
-    while(STK.length<3&&c.n<3&&rest.length>1){
+    while(STK.length<3&&c.n<6&&rest.length>1){
       if(window.MB_BUSY())return;
       const G=rest.splice(0,RN);if(G.length<2)break;
       c.n++;put('dt_rdn',JSON.stringify(c));
@@ -1738,7 +1757,7 @@ async function rdFill(){
   }catch(e){}
   finally{rdBusy=false;if(!$('#rev').hidden&&rv.mode==='list')renderReview()}
 }
-setTimeout(rdFill,20000);addEventListener('online',()=>setTimeout(rdFill,8000));
+setTimeout(rdFill,4000);addEventListener('online',()=>setTimeout(rdFill,8000));
 function quizStart(L){
   const C=L.filter(canRev);let W=C.slice(0,RN),st=null;
   const hit=rdBest(W.map(w=>w.id)),A0=W.filter(shortTerm);
@@ -1756,7 +1775,9 @@ function quizStart(L){
   const A=S.filter(shortTerm);
   if(st){const on=new Set(z.ids);z.ai=JSON.parse(JSON.stringify(st.L)).map(o=>Object.assign(o,{g:o.g.filter(g=>on.has(g.id))}));z.gen='ok';z.st=st.t}
   else if(hasAI()&&!isOff()&&A.length>1){z.gen='run';
-    revDialog(A).then(l=>{z.ai=l;z.gen='ok'},()=>{z.gen='fail'}).then(()=>{if(rv.qz===z&&z.stage==='dlg'&&!z.d&&rv.mode==='quiz'&&!$('#rev').hidden)renderReview()});}
+    revDialog(A).then(l=>{
+      if(z.d){STK.push({ids:[...new Set(l.flatMap(o=>o.g.map(g=>g.id)))],L:l,t:Date.now()});rdSave();return}   /* người học không chờ: để dành cho buổi sau */
+      z.ai=l;z.gen='ok'},()=>{if(!z.d)z.gen='fail'}).then(()=>{if(rv.qz===z&&z.stage==='dlg'&&!z.d&&rv.mode==='quiz'&&!$('#rev').hidden)renderReview()});}
   renderReview();
 }
 function qWord(){const z=rv.qz;return z.stage==='flip'?byId(z.fl[z.fi]):null}
@@ -1782,7 +1803,7 @@ ${z.fs?`<div class="fback">${briefHtml(w)}${w.ctxVi?`<p class="dim">${esc(w.ctxV
 }
 /* bước 2: hội thoại có chỗ trống */
 async function revDialog(W){
-  const raw=cleanAI(await gemini(`Viết một hội thoại công việc ngắn bằng tiếng Anh để một người Việt làm nghề BA ôn từ vựng. Trình độ ${LVL}. Có 2 đến 3 đồng nghiệp trong một dự án phần mềm, cùng nói về một chuyện từ đầu đến cuối.
+  return fastAI(`Viết một hội thoại công việc ngắn bằng tiếng Anh để một người Việt làm nghề BA ôn từ vựng. Trình độ ${LVL}. Có 2 đến 3 đồng nghiệp trong một dự án phần mềm, cùng nói về một chuyện từ đầu đến cuối.
 Các từ cần ôn:
 ${W.map((w,i)=>`${i+1}. ${w.term}${w.ctx?` (đã gặp trong câu: ${w.ctx.replace(/\s+/g,' ').slice(0,160)})`:''}`).join('\n')}
 Quy tắc:
@@ -1792,7 +1813,9 @@ Quy tắc:
 - Các từ này sẽ bị che để người học chọn từ điền vào, nên câu phải đủ gợi ý và mỗi chỗ trống chỉ hợp với đúng một từ trong danh sách.
 - Sau mỗi câu ghi ||| rồi bản dịch tiếng Việt tự nhiên.
 Chỉ trả về các dòng theo dạng, không lời dẫn:
-Tên: câu tiếng Anh ||| câu tiếng Việt`,false,60000));
+Tên: câu tiếng Anh ||| câu tiếng Việt`,x=>revParse(cleanAI(x),W),30000);
+}
+function revParse(raw,W){
   const L=[],seen=new Set();
   for(const l of raw.split(/\r?\n/)){
     const [en,vi='']=l.split('|||'),m=en.match(SPK);if(!m)continue;
